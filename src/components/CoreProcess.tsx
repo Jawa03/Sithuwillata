@@ -28,19 +28,19 @@ export default function CoreProcess() {
   const { t } = useLanguage();
   const steps = STEP_META.map((meta, i) => ({ ...meta, ...t.coreProcess.steps[i] }));
   return (
-    <section id="about" className="bg-brand-cream py-24 sm:py-32">
+    <section id="how-we-work" className="scroll-mt-24 bg-brand-cream py-24 sm:py-32">
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
             <span className="eyebrow">{t.coreProcess.eyebrow}</span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-brand-charcoal sm:text-5xl lg:text-6xl">
+            <h2 className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.08] tracking-tight text-brand-charcoal sm:text-5xl lg:text-6xl">
               {t.coreProcess.heading}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-brand-charcoal/65">
+            <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-brand-charcoal/70">
               {renderRich(t.coreProcess.intro)}
             </p>
           </Reveal>
@@ -70,7 +70,7 @@ export default function CoreProcess() {
                   <h3 className="font-display text-2xl font-semibold leading-snug text-brand-charcoal">
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-brand-charcoal/60">
+                  <p className="mt-3 text-pretty text-[15px] leading-relaxed text-brand-charcoal/70">
                     {step.text}
                   </p>
                 </div>

@@ -14,8 +14,8 @@ export default function SupportedBy() {
         </Reveal>
 
         {/* Marquee strip of supporter "logo" boxes */}
-        <div className="relative mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <div className="flex w-max animate-marquee gap-4">
+        <div className="group relative mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <div className="flex w-max animate-marquee gap-4 group-hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[...supporters, ...supporters].map((name, i) => (
               <div
                 key={`${name}-${i}`}

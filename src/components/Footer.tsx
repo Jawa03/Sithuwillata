@@ -28,82 +28,64 @@ const SOCIALS = [
 export default function Footer() {
   const { t } = useLanguage();
   return (
-    <footer id="contact" className="bg-brand-charcoal-deep text-white">
-      {/* Big CTA band */}
-      <div className="border-b border-white/10">
-        <div className="container-x py-16 sm:py-20">
-          <Reveal>
-            <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-              <h2 className="max-w-2xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-                {t.footer.ctaPre}
-                <span className="text-brand-yellow">{t.footer.ctaAccent}</span>
-              </h2>
-              <Link to="/#partner" className="btn-primary shrink-0 text-base">
-                {t.footer.getInvolved}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M5 12h14M13 6l6 6-6 6"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </div>
-
-      {/* Link columns */}
-      <div className="container-x py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+    <footer
+      id="contact"
+      className="scroll-mt-24 wash-dark text-white"
+    >
+      <div className="container-x py-16 sm:py-20">
+        <div className="grid gap-12 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
           <div className="max-w-xs">
             <Logo variant="light" />
-            <p className="mt-5 text-sm leading-relaxed text-white/55">
+            <p className="mt-6 text-sm leading-relaxed text-white/65">
               {t.footer.tagline}
             </p>
+            <div className="mt-7 flex items-center gap-3">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.name}
+                  href="#"
+                  aria-label={s.name}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-yellow hover:text-brand-ink focus-visible:ring-offset-brand-charcoal-deep"
+                >
+                  <s.icon />
+                </a>
+              ))}
+            </div>
           </div>
 
           {t.footer.columns.map((col) => (
-            <div key={col.title}>
+            <Reveal key={col.title}>
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">
                 {col.title}
               </h3>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-5 space-y-3.5">
                 {col.links.map((link) => (
                   <li key={link}>
                     <Link
                       to={LINK_MAP[link] ?? "/"}
-                      className="text-sm text-white/65 transition-colors hover:text-white"
+                      className="group inline-flex items-center gap-2 rounded-sm text-sm text-white/70 transition-colors hover:text-white focus-visible:ring-offset-brand-charcoal-deep"
                     >
+                      <span className="h-px w-0 bg-brand-yellow transition-all duration-300 group-hover:w-4" />
                       {link}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           ))}
         </div>
 
-        {/* Socials + bottom bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="text-xs text-white/45">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+          <p className="text-xs text-white/55">
             &copy; {new Date().getFullYear()} Sithuwillata Athwalak.{" "}
-            {t.footer.madeWith}
+            {t.footer.madeWith}{" "}
+            <Link to="/admin" className="transition-colors hover:text-white/80">
+              Admin
+            </Link>
           </p>
-          <div className="flex items-center gap-3">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.name}
-                href="#"
-                aria-label={s.name}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 hover:bg-brand-yellow hover:text-brand-ink"
-              >
-                <s.icon />
-              </a>
-            ))}
-          </div>
+          <p className="text-xs text-white/45">
+            {t.logo.sub}
+          </p>
         </div>
       </div>
     </footer>

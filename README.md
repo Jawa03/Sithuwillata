@@ -8,9 +8,28 @@ Built with **React + Vite + TypeScript + Tailwind CSS + Framer Motion + GSAP**. 
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build → dist/
+npm run dev      # site on http://localhost:5173 + CMS API on :5174 (together)
+npm run build    # production build → dist/ (prerendered pages)
+npm start        # serve the built site + CMS from one server → http://localhost:5174
 ```
+
+## Content Manager (CMS)
+
+The site has a built-in admin dashboard at **`/admin`** where you can edit the
+hero text, projects, gallery photos, impact numbers, and featured story, upload
+images from your device, view newsletter subscribers, and change your password.
+Changes save to `server/data/content.json` and show on the website immediately
+(no rebuild needed).
+
+- **First login:** username `admin`, password `admin123` — change it right away
+  in the dashboard's **Settings** tab. (Override the defaults for a fresh
+  install with the `ADMIN_USER` / `ADMIN_PASSWORD` env vars.)
+- Uploaded images are stored in `server/uploads/` and served at `/uploads/...`.
+- `server/data/` and `server/uploads/` are git-ignored runtime state — **back
+  them up** when moving hosts.
+- In production, run `npm run build` once, then keep `npm start` running
+  (e.g. with pm2); it serves the prerendered site, the API, and uploads from
+  one Node process.
 
 ## Brand colours (from the logo)
 
@@ -31,4 +50,5 @@ npm run build    # production build → dist/
 
 Navbar (transparent → solid, "Get Involved" mega menu) · Hero (video) · Supported By strip · Core Process (3 steps) · Impact Model (2 columns) · Featured Story · Impact Numbers (GSAP count-up) · Partner With Us (3 CTAs) · Newsletter · Footer.
 
-> Homepage UI only. No backend / database wired up yet (the newsletter form just shows a thank-you state locally).
+> The newsletter form posts to the CMS (`/api/subscribe`); signups appear in
+> the dashboard's **Subscribers** tab.

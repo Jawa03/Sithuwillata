@@ -2,6 +2,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage, renderRich } from "../i18n";
+import { useContent } from "../content";
+import { ArrowRight } from "./icons";
 
 const HERO_SLIDE_INTERVAL_MS = 5500;
 
@@ -22,6 +24,7 @@ const HERO_SLIDES = [
 
 export default function Hero() {
   const { t } = useLanguage();
+  const { hero, stats } = useContent();
   const ref = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [activeSlide, setActiveSlide] = useState(0);
@@ -29,29 +32,27 @@ export default function Hero() {
     target: ref,
     offset: ["start start", "end start"],
   });
-  // Subtle parallax: content drifts up & fades as you scroll past the hero.
-  const yText = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const yText = useTransform(scrollYProgress, [0, 1], ["0%", "38%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
   const scaleBg = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
-
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setActiveSlide((current) => (current + 1) % HERO_SLIDES.length);
     }, HERO_SLIDE_INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [shouldReduceMotion, activeSlide]);
 
-    return () => window.clearInterval(timer);
-  }, [shouldReduceMotion]);
+  const floatStats = stats.slice(0, 2);
 
   return (
     <section
       id="top"
       ref={ref}
-      className="bg-brand-cream px-3 pb-3 pt-20 sm:px-4 sm:pb-4 lg:px-5"
+      className="bg-brand-cream px-3 pb-3 pt-24 sm:px-4 sm:pb-4 sm:pt-28 lg:px-5"
     >
-      {/* Rounded, inset image card (same layout as the reference hero) */}
-      <div className="relative h-[86svh] min-h-[600px] w-full overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
+      <div className="relative h-[90svh] min-h-[620px] w-full overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem]">
         {/* Background slideshow */}
         <motion.div style={{ scale: scaleBg }} className="absolute inset-0">
           {HERO_SLIDES.map((slide, index) => (
@@ -73,35 +74,34 @@ export default function Hero() {
           ))}
         </motion.div>
 
-        {/* Light-touch overlays: keep the photo vivid, darken only the
-            bottom-left where the headline sits so it stays legible. */}
+        {/* Overlays: keep the photo vivid, darken bottom-left for legibility */}
         <div className="absolute inset-0 bg-brand-charcoal-deep/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal-deep/85 via-brand-charcoal-deep/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal-deep/90 via-brand-charcoal-deep/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-charcoal-deep/45 to-transparent" />
 
         {/* Hero content */}
         <motion.div
           style={{ y: yText, opacity }}
-          className="relative flex h-full flex-col justify-end p-8 sm:p-12 lg:p-16"
+          className="relative flex h-full flex-col justify-end p-7 sm:p-12 lg:p-16"
         >
           <div className="max-w-3xl">
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-white/90 backdrop-blur"
+              className="chip-dark"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-yellow" />
-              {t.hero.badge}
+              {hero.badge}
             </motion.span>
 
             <motion.h1
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-[2.7rem] font-semibold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl"
+              className="mt-6 h-display text-hero text-white"
             >
-              {t.hero.titlePre}
-              <span className="text-brand-yellow">{t.hero.titleAccent}</span>
+              {hero.titlePre}
+              <span className="text-brand-yellow">{hero.titleAccent}</span>
             </motion.h1>
 
             <motion.p
@@ -110,25 +110,68 @@ export default function Hero() {
               transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl"
             >
-              {renderRich(t.hero.subtitle)}
+              {renderRich(hero.subtitle)}
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-9 flex flex-wrap items-center gap-4"
+              className="mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center"
             >
               <Link to="/#partner" className="btn-primary text-base">
                 {t.hero.donate}
-                <ArrowIcon />
+                <ArrowRight />
               </Link>
-              <Link to="/#partner" className="btn-ghost-light text-base">
+              <Link to="/impact" className="btn-ghost-light text-base">
                 {t.hero.volunteer}
               </Link>
             </motion.div>
+
+            {/* Slide indicators */}
+            <div className="mt-8 flex items-center gap-2" role="tablist" aria-label="Hero slideshow">
+              {HERO_SLIDES.map((slide, index) => (
+                <button
+                  key={slide.src}
+                  role="tab"
+                  aria-selected={activeSlide === index}
+                  aria-label={`Slide ${index + 1}`}
+                  onClick={() => setActiveSlide(index)}
+                  className="group/dot flex h-8 items-center"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-500 ease-out-expo ${
+                      activeSlide === index
+                        ? "w-8 bg-brand-yellow"
+                        : "w-3 bg-white/40 group-hover/dot:bg-white/70"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
         </motion.div>
+
+        {/* Floating glass stat cards */}
+        <div className="pointer-events-none absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col gap-4 lg:flex">
+          {floatStats.map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 + i * 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="w-52 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl"
+            >
+              <p className="font-display text-4xl font-bold text-brand-yellow">
+                {stat.value.toLocaleString("en-US")}
+                {stat.suffix}
+              </p>
+              <p className="mt-1 text-sm font-medium text-white/85">
+                {stat.label}
+              </p>
+            </motion.div>
+          ))}
+        </div>
 
         {/* Scroll cue */}
         <motion.div
@@ -150,19 +193,5 @@ export default function Hero() {
         </motion.div>
       </div>
     </section>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M5 12h14M13 6l6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

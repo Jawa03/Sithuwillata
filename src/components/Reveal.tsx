@@ -1,36 +1,112 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
+
+type Direction = "up" | "down" | "left" | "right" | "none";
 
 type RevealProps = {
   children: ReactNode;
   /** delay in seconds */
   delay?: number;
-  /** vertical travel in px */
-  y?: number;
+  /** vertical / horizontal travel in px */
+  distance?: number;
+  direction?: Direction;
   className?: string;
-  as?: "div" | "span" | "li" | "section";
+  once?: boolean;
 };
 
 /**
- * Scroll-triggered fade-up used across the page to mimic New Story's
- * smooth, staggered entrance animations.
+ * Scroll-triggered entrance used across the site. Supports a travel
+ * direction so different sections can reveal with their own personality.
  */
 export default function Reveal({
   children,
   delay = 0,
-  y = 28,
+  distance = 28,
+  direction = "up",
   className = "",
+  once = true,
 }: RevealProps) {
+  const offset: Record<Direction, { x?: number; y?: number }> = {
+    up: { y: distance },
+    down: { y: -distance },
+    left: { x: distance },
+    right: { x: -distance },
+    none: {},
+  };
+
+  const variants: Variants = {
+    hidden: { opacity: 0, ...offset[direction] },
+    show: {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
+
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{
-        duration: 0.8,
-        delay,
-        ease: [0.16, 1, 0.3, 1],
+      variants={variants}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once, margin: "-80px" }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Staggered container — direct children marked with `data-stagger`
+ * (or wrapped in <RevealItem>) animate in sequence.
+ */
+export function RevealGroup({
+  children,
+  className = "",
+  stagger = 0.1,
+  once = true,
+}: {
+  children: ReactNode;
+  className?: string;
+  stagger?: number;
+  once?: boolean;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once, margin: "-80px" }}
+      variants={{
+        hidden: {},
+        show: { transition: { staggerChildren: stagger } },
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function RevealItem({
+  children,
+  className = "",
+  distance = 28,
+}: {
+  children: ReactNode;
+  className?: string;
+  distance?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      variants={{
+        hidden: { opacity: 0, y: distance },
+        show: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+        },
       }}
     >
       {children}

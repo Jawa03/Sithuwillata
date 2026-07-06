@@ -24,6 +24,23 @@
     background-color: var(--brand-yellow);
     color: #2a2a28;
   }
+
+  /* Visible keyboard focus everywhere, without flashing on mouse clicks */
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [tabindex] {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow
+           focus-visible:ring-offset-2 focus-visible:ring-offset-brand-cream;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 @layer components {
@@ -32,27 +49,30 @@
     @apply mx-auto w-full max-w-container px-6 sm:px-8 lg:px-12;
   }
 
-  /* Pill buttons (New Story uses fully-rounded buttons) */
+  /* Pill buttons (fully-rounded, elevated micro-interactions) */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
            text-sm font-semibold tracking-wide transition-all duration-300 ease-out-expo
            focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
-           focus-visible:ring-brand-yellow;
+           focus-visible:ring-brand-yellow
+           active:translate-y-0 active:scale-[0.98]
+           disabled:pointer-events-none disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply btn bg-brand-yellow text-brand-ink shadow-lg shadow-brand-yellow/30
+    @apply btn bg-brand-yellow text-brand-ink shadow-glow
            hover:bg-brand-yellow-deep hover:shadow-xl hover:shadow-brand-yellow/40
            hover:-translate-y-0.5;
   }
 
   .btn-dark {
-    @apply btn bg-brand-charcoal text-white hover:bg-brand-charcoal-deep hover:-translate-y-0.5;
+    @apply btn bg-brand-charcoal text-white shadow-soft
+           hover:bg-brand-charcoal-deep hover:-translate-y-0.5 hover:shadow-lift;
   }
 
   .btn-light {
-    @apply btn bg-white text-brand-charcoal ring-1 ring-brand-charcoal/15
-           hover:ring-brand-charcoal/30 hover:-translate-y-0.5;
+    @apply btn bg-white text-brand-charcoal ring-1 ring-brand-charcoal/15 shadow-soft
+           hover:ring-brand-charcoal/30 hover:-translate-y-0.5 hover:shadow-lift;
   }
 
   .btn-ghost-light {
@@ -62,8 +82,71 @@
 
   /* Eyebrow / kicker label */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase
-           tracking-[0.22em] text-brand-yellow-deep;
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase
+           tracking-[0.22em] text-brand-ochre;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow;
+  }
+
+  /* Eyebrow variant that sits inside a pill chip (used on dark heroes) */
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-charcoal/10
+           bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em]
+           text-brand-ochre backdrop-blur;
+  }
+  .chip-dark {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15
+           bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em]
+           text-white/90 backdrop-blur;
+  }
+  .chip::before,
+  .chip-dark::before {
+    content: "";
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow;
+  }
+
+  /* Section display heading — the workhorse serif headline */
+  .h-display {
+    @apply text-balance font-display font-semibold leading-[1.06] tracking-tight;
+  }
+
+  /* Fine hairline card used across the site */
+  .card-surface {
+    @apply rounded-3xl border border-brand-charcoal/5 bg-white shadow-card;
+  }
+
+  /* Subtle grain-free warm gradient wash for dark sections */
+  .wash-dark {
+    background:
+      radial-gradient(120% 90% at 15% 0%, rgba(244, 180, 0, 0.16), transparent 55%),
+      radial-gradient(90% 80% at 100% 100%, rgba(244, 180, 0, 0.1), transparent 50%),
+      #33332f;
+  }
+}
+
+@layer utilities {
+  /* Fluid type scale — clamps between mobile and desktop for perfect scaling */
+  .text-hero {
+    font-size: clamp(2.25rem, 6.5vw, 5rem);
+  }
+  .text-section {
+    font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Hide scrollbars on horizontal scroll rails while keeping them scrollable */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 

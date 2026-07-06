@@ -5,6 +5,10 @@ node_modules/
 dist/
 dist-ssr/
 
+# CMS runtime state (content, admin account, uploads)
+server/data/
+server/uploads/
+
 # logs
 *.log
 npm-debug.log*

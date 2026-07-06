@@ -1,57 +1,21 @@
 /**
  * Brand logo for Sithuwillata Athwalak.
  *
- * This renders an SVG re-creation of the brand mark (two cupping hands
- * cradling a "spark of hope") plus the English wordmark, built entirely from
- * the logo colours so it looks right with no external asset.
+ * Uses the official logo mark (two cupping hands) from /public/images, paired
+ * with the English wordmark for a clean horizontal lockup. On dark backgrounds
+ * the mark sits on a soft badge so the charcoal hand stays legible.
  */
 
 import { Link } from "react-router-dom";
 import { useLanguage } from "../i18n";
 
 type LogoProps = {
-  /** "light" = for dark backgrounds (hero video). "dark" = for light backgrounds. */
+  /** "light" = for dark backgrounds (footer). "dark" = for light backgrounds. */
   variant?: "light" | "dark";
   /** Show the text wordmark next to the mark. */
   showText?: boolean;
   className?: string;
 };
-
-function BrandMark({ variant = "dark" }: { variant?: "light" | "dark" }) {
-  // On a dark background the charcoal hand would vanish, so it becomes white.
-  const handColor = variant === "light" ? "#FFFFFF" : "#4A4A48";
-  return (
-    <svg
-      viewBox="0 0 64 64"
-      className="h-10 w-10 shrink-0"
-      fill="none"
-      aria-hidden="true"
-    >
-      {/* lower cupping hand */}
-      <path
-        d="M13 35 C13 50 22 58 32 58 C42 58 51 50 51 35"
-        stroke={handColor}
-        strokeWidth="6"
-        strokeLinecap="round"
-        fill="none"
-      />
-      {/* second hand, slightly offset, in brand yellow */}
-      <path
-        d="M19 31 C19 43 25 49 32 49 C39 49 45 43 45 31"
-        stroke="#F4B400"
-        strokeWidth="5"
-        strokeLinecap="round"
-        fill="none"
-        opacity="0.55"
-      />
-      {/* spark of hope / brighter future */}
-      <path
-        d="M32 6 C33.6 18 36 22.4 49 24.6 C36 26.8 33.6 31.2 32 43 C30.4 31.2 28 26.8 15 24.6 C28 22.4 30.4 18 32 6 Z"
-        fill="#F4B400"
-      />
-    </svg>
-  );
-}
 
 export default function Logo({
   variant = "dark",
@@ -69,8 +33,21 @@ export default function Logo({
       className={`group flex items-center gap-3 ${className}`}
       aria-label="Sithuwillata Athwalak home"
     >
-      <span className="transition-transform duration-500 ease-out-expo group-hover:-rotate-6">
-        <BrandMark variant={variant} />
+      <span
+        className={`flex shrink-0 items-center justify-center transition-transform duration-500 ease-out-expo group-hover:-rotate-6 ${
+          variant === "light"
+            ? "h-11 w-11 rounded-2xl bg-white p-1.5 shadow-soft"
+            : ""
+        }`}
+      >
+        <img
+          src="/images/logo-mark.png"
+          alt=""
+          aria-hidden="true"
+          width={49}
+          height={44}
+          className={variant === "light" ? "h-8 w-auto" : "h-10 w-auto"}
+        />
       </span>
       {showText && (
         <span className="flex flex-col leading-none">
@@ -80,7 +57,7 @@ export default function Logo({
             {t.logo.title}
           </span>
           <span
-            className={`mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] ${subColor}`}
+            className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${subColor}`}
           >
             {t.logo.sub}
           </span>

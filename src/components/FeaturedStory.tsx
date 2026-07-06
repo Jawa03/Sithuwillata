@@ -1,11 +1,14 @@
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import { useLanguage } from "../i18n";
+import { useContent } from "../content";
+import { Quote } from "./icons";
 
 export default function FeaturedStory() {
   const { t } = useLanguage();
+  const { story } = useContent();
   return (
-    <section className="relative overflow-hidden bg-brand-charcoal py-24 sm:py-32">
+    <section className="relative overflow-hidden wash-dark py-24 sm:py-32">
       {/* soft glow accents */}
       <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-brand-yellow/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-brand-yellow/10 blur-3xl" />
@@ -20,11 +23,11 @@ export default function FeaturedStory() {
               </span>
             </Reveal>
             <Reveal delay={0.05}>
-              <QuoteMark />
+              <Quote className="mt-6 text-brand-yellow" size={56} />
             </Reveal>
             <Reveal delay={0.1}>
               <blockquote className="mt-2 font-display text-3xl font-medium leading-[1.25] tracking-tight text-white sm:text-4xl lg:text-[2.7rem]">
-                {t.featuredStory.quote}
+                {story.quote}
               </blockquote>
             </Reveal>
 
@@ -32,15 +35,15 @@ export default function FeaturedStory() {
               <div className="mt-8 flex items-center gap-4">
                 <span className="h-px w-12 bg-brand-yellow" />
                 <div>
-                  <p className="text-base font-semibold text-white">{t.featuredStory.name}</p>
-                  <p className="text-sm text-white/55">{t.featuredStory.place}</p>
+                  <p className="text-base font-semibold text-white">{story.name}</p>
+                  <p className="text-sm text-white/65">{story.place}</p>
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.24}>
               <p className="mt-8 max-w-lg text-lg leading-relaxed text-white/70">
-                {t.featuredStory.body}
+                {story.body}
               </p>
             </Reveal>
           </div>
@@ -53,7 +56,7 @@ export default function FeaturedStory() {
               className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2.5rem] shadow-2xl"
             >
               <img
-                src="/images/prep/prep-sorting-supplies.jpg"
+                src={story.image}
                 alt="A student supported by Sithuwillata Athwalak"
                 loading="lazy"
                 className="h-full w-full object-cover"
@@ -61,7 +64,7 @@ export default function FeaturedStory() {
               <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal-deep/40 to-transparent" />
               <div className="absolute bottom-5 left-5 rounded-2xl bg-white/10 px-5 py-3 backdrop-blur-md">
                 <p className="text-sm font-semibold text-white">
-                  {t.featuredStory.badge}
+                  {story.badge}
                 </p>
               </div>
             </motion.div>
@@ -69,22 +72,5 @@ export default function FeaturedStory() {
         </div>
       </div>
     </section>
-  );
-}
-
-function QuoteMark() {
-  return (
-    <svg
-      width="56"
-      height="56"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="mt-6 text-brand-yellow"
-    >
-      <path
-        d="M9.5 6C6.5 7 5 9.5 5 13v5h5v-5H7.5c0-2 .8-3.5 2.5-4.2L9.5 6zm9 0c-3 1-4.5 3.5-4.5 7v5h5v-5h-2.5c0-2 .8-3.5 2.5-4.2L18.5 6z"
-        fill="currentColor"
-      />
-    </svg>
   );
 }

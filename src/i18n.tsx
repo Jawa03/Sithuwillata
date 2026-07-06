@@ -257,6 +257,147 @@ export const translations = {
       "Empowering rural children through education, with learning resources, school donation projects, seminars, and community support.",
     madeWith: "Made with kindness in Sri Lanka.",
   },
+  donateBanner: {
+    eyebrow: "Your kindness, their future",
+    title: "A small gift today becomes",
+    titleAccent: "a lifetime of learning.",
+    intro:
+      "Every rupee you give buys books, pencils, and hope for a child who simply wants the chance to learn. Stand with them today.",
+    donate: "Donate Now",
+    volunteer: "Volunteer With Us",
+  },
+  homeStory: {
+    eyebrow: "Our story",
+    title: "It started with a single box of books.",
+    body: "Sithuwillata Athwalak began as a handful of friends packing school supplies at a kitchen table. Today it is a growing movement of volunteers, donors, and teachers reaching children in the villages that need it most — carrying learning, dignity, and belief directly to their classrooms.",
+    points: [
+      "Community-led, volunteer-powered, fully transparent",
+      "Every kit hand-packed and delivered in person",
+      "Working across four districts and growing",
+    ],
+    cta: "Read our journey",
+    statValue: 500,
+    statSuffix: "+",
+    statLabel: "children reached and counting",
+  },
+  homeProjects: {
+    eyebrow: "On the ground",
+    title: "Where your support goes.",
+    intro:
+      "From the Pettah market at dawn to rural schoolyards, follow the journey of a single donation.",
+    cta: "See all projects",
+    view: "View project",
+  },
+  journey: {
+    eyebrow: "Our journey",
+    title: "Milestones on the road to equal education.",
+    intro:
+      "A young movement, growing one classroom at a time. Here is how far your kindness has carried us.",
+    milestones: [
+      {
+        year: "2021",
+        title: "The first kitchen-table drive",
+        text: "A small group of friends packed the very first boxes of books and stationery for a village school.",
+      },
+      {
+        year: "2022",
+        title: "Volunteers answer the call",
+        text: "Word spread. Over a hundred volunteers joined packing days, sorting supplies late into the night.",
+      },
+      {
+        year: "2023",
+        title: "Reaching new districts",
+        text: "We carried kits beyond Colombo into rural outstation districts, delivering directly to classrooms.",
+      },
+      {
+        year: "Today",
+        title: "A growing movement",
+        text: "500+ children supported, 25+ schools reached — and a community determined to reach thousands more.",
+      },
+    ],
+  },
+  testimonials: {
+    eyebrow: "In their words",
+    title: "The people at the heart of it.",
+    intro:
+      "Students, volunteers, and teachers on what a little support really means.",
+    items: [
+      {
+        quote:
+          "Receiving school supplies gave me the confidence to begin the new term with hope. I felt like someone believed in me.",
+        name: "Nimasha",
+        role: "Student, Grade 6",
+        image: "/images/prep/prep-boy-wrapping.jpg",
+      },
+      {
+        quote:
+          "Packing kits through the night with strangers who became family — that is where I found my purpose.",
+        name: "Dilan",
+        role: "Volunteer since 2022",
+        image: "/images/prep/prep-night-packing.jpg",
+      },
+      {
+        quote:
+          "For many of my students, this is the first complete set of supplies they have ever owned. It changes how they see school.",
+        name: "Mrs. Perera",
+        role: "Teacher, rural district",
+        image: "/images/prep/prep-sorting-supplies.jpg",
+      },
+    ],
+  },
+  aboutPage: {
+    missionEyebrow: "Why we exist",
+    missionTitle: "Every child deserves the tools to learn.",
+    missionBody:
+      "In rural Sri Lanka, talented children fall behind for want of something as simple as a book or a pencil. We exist to close that gap — carrying resources, encouragement, and opportunity to the classrooms the world too often overlooks.",
+    values: {
+      eyebrow: "What we stand for",
+      title: "The values that guide every kit we pack.",
+      items: [
+        {
+          title: "Dignity first",
+          text: "We give in a way that honours every child — complete kits, delivered in person, with warmth.",
+        },
+        {
+          title: "Radical transparency",
+          text: "Donors see exactly where their kindness goes, from the market stall to the classroom.",
+        },
+        {
+          title: "Community-led",
+          text: "Local teachers and families tell us what is needed. We simply help make it happen.",
+        },
+        {
+          title: "Built to last",
+          text: "Beyond supplies, we invest in mentoring and confidence that outlasts a single term.",
+        },
+      ],
+    },
+    founder: {
+      eyebrow: "A note from our founder",
+      quote:
+        "We don't hand out charity. We hand a child the belief that their future is worth investing in — and then we help them build it.",
+      name: "The Founding Team",
+      role: "Sithuwillata Athwalak",
+    },
+  },
+  impactPage: {
+    districtsEyebrow: "Across the island",
+    districtsTitle: "Reaching the villages that need it most.",
+    districtsIntro:
+      "Our volunteers travel beyond the cities to deliver support directly, district by district.",
+    districts: [
+      { name: "Colombo", detail: "Sourcing & packing hub" },
+      { name: "Gampaha", detail: "School supply drives" },
+      { name: "Kandy", detail: "Rural classroom visits" },
+      { name: "Anuradhapura", detail: "Outstation deliveries" },
+    ],
+    beforeAfter: {
+      eyebrow: "Real change",
+      title: "From empty desks to ready-to-learn.",
+      intro:
+        "The same classrooms, transformed by a community that refused to look away.",
+    },
+  },
   logo: {
     title: "Sithuwillata Athwalak",
     sub: "Empowering rural children through education",

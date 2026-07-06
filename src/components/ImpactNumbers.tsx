@@ -1,100 +1,66 @@
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import Reveal from "./Reveal";
+import Reveal, { RevealGroup, RevealItem } from "./Reveal";
+import Counter from "./Counter";
+import SectionHeading from "./SectionHeading";
 import { useLanguage } from "../i18n";
-
-const STAT_META = [
-  { value: 500, suffix: "+", image: "/images/prep/prep-packing-green.jpg" },
-  { value: 25, suffix: "+", image: "/images/prep/prep-market-stall.jpg" },
-  { value: 100, suffix: "+", image: "/images/prep/prep-boy-wrapping.jpg" },
-  { value: 15, suffix: "+", image: "/images/prep/prep-books-box.jpg" },
-  { value: 4, suffix: "+", image: "/images/prep/prep-pettah-street.jpg" },
-];
+import { useContent } from "../content";
 
 /**
- * GSAP-driven count-up that fires when the number scrolls into view.
+ * Impact metrics — a large featured lead figure paired with a supporting
+ * grid of photo-backed stat tiles. Numbers count up on scroll.
  */
-function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [played, setPlayed] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || played) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setPlayed(true);
-          const obj = { n: 0 };
-          gsap.to(obj, {
-            n: value,
-            duration: 2,
-            ease: "power2.out",
-            onUpdate: () => {
-              el.textContent = Math.round(obj.n).toString();
-            },
-          });
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.4 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [value, played]);
-
-  return (
-    <span className="tabular-nums">
-      <span ref={ref}>0</span>
-      {suffix}
-    </span>
-  );
-}
-
 export default function ImpactNumbers() {
   const { t } = useLanguage();
-  const stats = STAT_META.map((meta, i) => ({ ...meta, label: t.impactNumbers.stats[i] }));
-  return (
-    <section id="impact" className="bg-brand-cream py-24 sm:py-32">
-      <div className="container-x">
-        <div className="mx-auto max-w-2xl text-center">
-          <Reveal>
-            <span className="eyebrow">{t.impactNumbers.eyebrow}</span>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-brand-charcoal sm:text-5xl lg:text-6xl">
-              {t.impactNumbers.heading}
-            </h2>
-          </Reveal>
-        </div>
+  const { stats } = useContent();
+  const [lead, ...rest] = stats;
 
-        <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-5 lg:mt-20 lg:grid-cols-5">
-          {stats.map((stat, i) => (
-            <Reveal
-              key={stat.label}
-              delay={i * 0.08}
-              className={i === 4 ? "col-span-2 lg:col-span-1" : ""}
-            >
-              <div className="group relative h-full overflow-hidden rounded-3xl bg-brand-charcoal">
+  return (
+    <section id="impact" className="scroll-mt-24 bg-white py-24 sm:py-32">
+      <div className="container-x">
+        <SectionHeading
+          eyebrow={t.impactNumbers.eyebrow}
+          title={t.impactNumbers.heading}
+          align="left"
+        />
+
+        <div className="mt-14 grid gap-5 lg:grid-cols-[1.1fr_1.4fr] lg:gap-6">
+          {/* Lead metric */}
+          {lead && (
+            <Reveal>
+              <div className="group relative flex h-full min-h-[280px] flex-col justify-between overflow-hidden rounded-[2rem] wash-dark p-8 sm:p-10">
                 <img
-                  src={stat.image}
-                  alt={stat.label}
+                  src={lead.image}
+                  alt=""
+                  aria-hidden="true"
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-30 transition-all duration-700 ease-out-expo group-hover:scale-110 group-hover:opacity-40"
+                  className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 ease-out-expo group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal-deep via-brand-charcoal/70 to-transparent" />
-                <div className="relative flex h-full flex-col justify-end p-6 sm:p-7 min-h-[210px]">
-                  <span className="font-display text-5xl font-bold tracking-tight text-brand-yellow sm:text-[3.4rem]">
-                    <Counter value={stat.value} suffix={stat.suffix} />
-                  </span>
-                  <span className="mt-2 text-sm font-medium leading-snug text-white/85">
-                    {stat.label}
-                  </span>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal-deep via-brand-charcoal-deep/60 to-transparent" />
+                <p className="relative text-sm font-semibold uppercase tracking-[0.2em] text-brand-yellow">
+                  {lead.label}
+                </p>
+                <p className="relative font-display text-7xl font-bold tracking-tight text-white sm:text-8xl">
+                  <Counter value={lead.value} suffix={lead.suffix} />
+                </p>
               </div>
             </Reveal>
-          ))}
+          )}
+
+          {/* Supporting metrics grid */}
+          <RevealGroup className="grid grid-cols-2 gap-5 sm:gap-6">
+            {rest.map((stat) => (
+              <RevealItem key={stat.label} className="h-full">
+                <div className="group relative flex h-full min-h-[130px] flex-col justify-between overflow-hidden rounded-[1.75rem] border border-brand-charcoal/5 bg-brand-cream p-6 shadow-soft sm:p-7">
+                  <p className="font-display text-4xl font-bold tracking-tight text-brand-charcoal sm:text-5xl">
+                    <Counter value={stat.value} suffix={stat.suffix} />
+                  </p>
+                  <p className="mt-2 text-sm font-medium leading-snug text-brand-charcoal/60">
+                    {stat.label}
+                  </p>
+                  <span className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-brand-yellow/10 blur-xl transition-opacity duration-500 group-hover:opacity-100" />
+                </div>
+              </RevealItem>
+            ))}
+          </RevealGroup>
         </div>
       </div>
     </section>

@@ -24,12 +24,12 @@ export default function ImpactModel() {
   const { t } = useLanguage();
   const CARDS = CARD_META.map((meta, i) => ({ ...meta, ...t.impactModel.cards[i] }));
   return (
-    <section id="projects" className="bg-white py-24 sm:py-32">
+    <section id="vision-mission" className="scroll-mt-24 bg-white py-24 sm:py-32">
       <div className="container-x">
         <Reveal>
           <div className="mb-14 max-w-2xl">
             <span className="eyebrow">{t.impactModel.eyebrow}</span>
-            <h2 className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-brand-charcoal sm:text-5xl">
+            <h2 className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.08] tracking-tight text-brand-charcoal sm:text-5xl">
               {t.impactModel.heading}
             </h2>
           </div>
