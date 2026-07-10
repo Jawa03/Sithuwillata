@@ -2,45 +2,51 @@ import { useState } from "react";
 import Reveal from "./Reveal";
 import { useLanguage } from "../i18n";
 
+type Status = "idle" | "sending" | "success" | "error";
+
 export default function Newsletter() {
   const { t } = useLanguage();
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Store the signup in the CMS; show the thank-you either way so a
-    // static preview (no API) still feels right.
-    fetch("/api/subscribe", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ firstName, email }),
-    }).catch(() => {});
-    setSubmitted(true);
+    if (status === "sending") return;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ firstName, email }),
+      });
+      setStatus(res.ok ? "success" : "error");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
-    <section id="newsletter" className="scroll-mt-24 bg-brand-cream py-24 sm:py-28">
+    <section id="newsletter" className="scroll-mt-24 bg-brand-cream section">
       <div className="container-x">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-brand-yellow px-6 py-12 sm:rounded-[2.5rem] sm:px-14 sm:py-16 lg:px-20">
+          <div className="relative overflow-hidden rounded-[2rem] bg-brand-maroon px-6 py-12 sm:px-14 sm:py-16 lg:px-20">
             <div className="relative grid items-center gap-10 lg:grid-cols-2">
               <div>
-                <h2 className="text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-brand-ink sm:text-5xl">
+                <h2 className="text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-brand-cream sm:text-5xl">
                   {t.newsletter.heading}
                 </h2>
-                <p className="mt-5 max-w-md text-lg leading-relaxed text-brand-ink/70">
+                <p className="mt-5 max-w-md text-body-lg text-brand-cream/70">
                   {t.newsletter.intro}
                 </p>
               </div>
 
               <div aria-live="polite">
-                {submitted ? (
+                {status === "success" ? (
                   <div className="animate-fade-up rounded-3xl bg-brand-ink px-8 py-10 text-center">
                     <span
                       aria-hidden="true"
-                      className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-yellow/15 text-brand-yellow"
+                      className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-cream/15 text-brand-cream"
                     >
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                         <path
@@ -52,7 +58,7 @@ export default function Newsletter() {
                         />
                       </svg>
                     </span>
-                    <p className="mt-4 font-display text-2xl font-semibold text-brand-yellow">
+                    <p className="mt-4 font-display text-2xl font-semibold text-brand-cream">
                       {t.newsletter.thanksTitle}
                     </p>
                     <p className="mt-2 text-white/80">
@@ -76,7 +82,7 @@ export default function Newsletter() {
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
                         placeholder={t.newsletter.firstName}
-                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-maroon placeholder:text-brand-maroon/50 focus:outline-none focus:ring-2 focus:ring-brand-maroon"
                       />
                       <label className="sr-only" htmlFor="newsletter-email">
                         {t.newsletter.email}
@@ -89,12 +95,24 @@ export default function Newsletter() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t.newsletter.email}
-                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-maroon placeholder:text-brand-maroon/50 focus:outline-none focus:ring-2 focus:ring-brand-maroon"
                       />
                     </div>
-                    <button type="submit" className="btn-dark mt-3 w-full text-base">
-                      {t.newsletter.subscribe}
+                    <button
+                      type="submit"
+                      disabled={status === "sending"}
+                      className="btn-dark mt-3 w-full text-base"
+                    >
+                      {status === "sending" ? "Subscribing…" : t.newsletter.subscribe}
                     </button>
+                    {status === "error" && (
+                      <p
+                        role="alert"
+                        className="mt-3 rounded-2xl bg-brand-maroon/5 px-4 py-3 text-center text-sm font-medium text-brand-maroon"
+                      >
+                        Something went wrong. Please try again in a moment.
+                      </p>
+                    )}
                   </form>
                 )}
               </div>

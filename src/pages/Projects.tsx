@@ -42,7 +42,7 @@ export default function Projects() {
         image="/images/prep/prep-sorting-supplies.jpg"
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="bg-white section-tight">
         <div className="container-x">
           {/* Filter bar */}
           <div className="mb-12 flex flex-wrap items-center gap-2 sm:gap-3">
@@ -52,23 +52,23 @@ export default function Projects() {
                 <button
                   key={f}
                   onClick={() => setFilter(f)}
-                  className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+                  className={`relative isolate rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
                     isActive
-                      ? "text-brand-ink"
-                      : "text-brand-charcoal/60 hover:text-brand-charcoal"
+                      ? "text-brand-cream"
+                      : "text-brand-maroon/60 hover:text-brand-maroon"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="filter-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-brand-yellow shadow-glow"
+                      className="absolute inset-0 -z-10 rounded-full bg-brand-maroon"
                       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                     />
                   )}
                   {f}
                   <span
                     className={`ml-1.5 text-xs ${
-                      isActive ? "text-brand-ink/60" : "text-brand-charcoal/40"
+                      isActive ? "text-brand-cream/60" : "text-brand-maroon/40"
                     }`}
                   >
                     {counts[f] ?? 0}
@@ -79,12 +79,12 @@ export default function Projects() {
           </div>
 
           {filtered.length === 0 ? (
-            <div className="mx-auto max-w-md rounded-3xl border border-dashed border-brand-charcoal/15 bg-brand-cream/60 px-8 py-16 text-center">
-              <p className="font-display text-xl font-semibold text-brand-charcoal">
+            <div className="mx-auto max-w-md rounded-3xl border border-dashed border-brand-maroon/15 bg-brand-cream/60 px-8 py-16 text-center">
+              <p className="font-display text-xl font-semibold text-brand-maroon">
                 Nothing here just yet
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/70">
-                No {filter.toLowerCase()} projects right now — try another filter
+              <p className="mt-2 text-sm leading-relaxed text-brand-maroon/70">
+                No {filter.toLowerCase()} projects right now. Try another filter
                 or check back soon.
               </p>
             </div>
@@ -151,7 +151,7 @@ function ProjectModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[60] flex items-end justify-center bg-brand-charcoal-deep/60 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-[60] flex items-end justify-center bg-brand-ink/60 p-0 backdrop-blur-sm sm:items-center sm:p-6"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -168,7 +168,7 @@ function ProjectModal({
             <button
               onClick={onClose}
               aria-label="Close"
-              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-charcoal shadow-soft backdrop-blur transition-colors hover:bg-white"
+              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand-maroon shadow-soft backdrop-blur transition-colors hover:bg-white"
             >
               <Close size={20} />
             </button>
@@ -178,24 +178,24 @@ function ProjectModal({
                 alt={project.title}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal-deep/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/50 to-transparent" />
               <span
                 className={`absolute left-5 top-5 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-soft ${
-                  TAG_STYLES[project.tag] ?? "bg-white text-brand-charcoal"
+                  TAG_STYLES[project.tag] ?? "bg-white text-brand-maroon"
                 }`}
               >
                 {project.tag}
               </span>
             </div>
             <div className="max-h-[45vh] overflow-y-auto p-7 sm:p-9">
-              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-ochre">
+              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-maroon">
                 <MapPin size={14} />
                 {project.place}
               </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold text-brand-charcoal">
+              <h2 className="mt-3 font-display text-3xl font-semibold text-brand-maroon">
                 {project.title}
               </h2>
-              <p className="mt-4 text-pretty text-[15px] leading-relaxed text-brand-charcoal/75">
+              <p className="mt-4 text-pretty text-[15px] leading-relaxed text-brand-maroon/75">
                 {project.text}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">

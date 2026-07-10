@@ -15,7 +15,7 @@ export default function FeaturedProjects() {
   if (featured.length === 0) return null;
 
   return (
-    <section className="bg-white py-24 sm:py-32">
+    <section className="bg-white section">
       <div className="container-x">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
@@ -23,12 +23,12 @@ export default function FeaturedProjects() {
               <span className="eyebrow">{p.eyebrow}</span>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="mt-5 h-display text-section text-brand-charcoal">
+              <h2 className="mt-5 h-display text-section text-brand-maroon">
                 {p.title}
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-5 text-pretty text-lg leading-relaxed text-brand-charcoal/70">
+              <p className="mt-5 text-pretty text-body-lg text-brand-maroon/70">
                 {p.intro}
               </p>
             </Reveal>
@@ -44,7 +44,7 @@ export default function FeaturedProjects() {
           </Reveal>
         </div>
 
-        <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {featured.map((project, i) => (
             <RevealItem key={`${project.title}-${i}`} className="h-full">
               <ProjectCard project={project} />

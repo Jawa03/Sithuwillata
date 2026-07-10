@@ -2,12 +2,12 @@ import Hero from "../components/Hero";
 import TrustBand from "../components/TrustBand";
 import HomeStory from "../components/HomeStory";
 import FeaturedProjects from "../components/FeaturedProjects";
-import Journey from "../components/Journey";
 import Testimonials from "../components/Testimonials";
 import PartnerWithUs from "../components/PartnerWithUs";
-import DonateBanner from "../components/DonateBanner";
 import Newsletter from "../components/Newsletter";
 
+// Deliberately calm: intro → belief & trust → story → work → voices → act.
+// Deeper detail (journey, how we work, vision & mission) lives on inner pages.
 export default function Home() {
   return (
     <>
@@ -15,10 +15,8 @@ export default function Home() {
       <TrustBand />
       <HomeStory />
       <FeaturedProjects />
-      <Journey />
       <Testimonials />
       <PartnerWithUs />
-      <DonateBanner />
       <Newsletter />
     </>
   );

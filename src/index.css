@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --brand-yellow: #f4b400;
-    --brand-charcoal: #4a4a48;
-    --brand-cream: #fff8e5;
+    --brand-maroon: #5e1118;
+    --brand-ink: #2f0a0d;
+    --brand-cream: #fbf5f1;
   }
 
   html {
@@ -16,13 +16,13 @@
   }
 
   body {
-    @apply bg-brand-cream text-brand-charcoal font-sans antialiased;
+    @apply bg-brand-cream text-brand-maroon font-sans antialiased;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: var(--brand-yellow);
-    color: #2a2a28;
+    background-color: var(--brand-maroon);
+    color: #fbf5f1;
   }
 
   /* Visible keyboard focus everywhere, without flashing on mouse clicks */
@@ -32,7 +32,7 @@
   textarea,
   select,
   [tabindex] {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-maroon
            focus-visible:ring-offset-2 focus-visible:ring-offset-brand-cream;
   }
 
@@ -49,90 +49,91 @@
     @apply mx-auto w-full max-w-container px-6 sm:px-8 lg:px-12;
   }
 
-  /* Pill buttons (fully-rounded, elevated micro-interactions) */
+  /* One vertical rhythm for every page section — generous, calm spacing */
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .section-tight {
+    @apply py-14 sm:py-20;
+  }
+
+  /* Pill buttons — quiet, confident micro-interactions */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
            text-sm font-semibold tracking-wide transition-all duration-300 ease-out-expo
            focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
-           focus-visible:ring-brand-yellow
-           active:translate-y-0 active:scale-[0.98]
+           focus-visible:ring-brand-maroon
+           active:translate-y-0 active:scale-[0.99]
            disabled:pointer-events-none disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply btn bg-brand-yellow text-brand-ink shadow-glow
-           hover:bg-brand-yellow-deep hover:shadow-xl hover:shadow-brand-yellow/40
-           hover:-translate-y-0.5;
+    @apply btn bg-brand-maroon text-brand-cream shadow-soft
+           hover:bg-brand-maroon-deep hover:shadow-lift;
   }
 
   .btn-dark {
-    @apply btn bg-brand-charcoal text-white shadow-soft
-           hover:bg-brand-charcoal-deep hover:-translate-y-0.5 hover:shadow-lift;
+    @apply btn bg-brand-maroon text-brand-cream shadow-soft
+           hover:bg-brand-maroon-deep hover:shadow-lift;
   }
 
   .btn-light {
-    @apply btn bg-white text-brand-charcoal ring-1 ring-brand-charcoal/15 shadow-soft
-           hover:ring-brand-charcoal/30 hover:-translate-y-0.5 hover:shadow-lift;
+    @apply btn bg-white text-brand-maroon ring-1 ring-brand-maroon/15 shadow-soft
+           hover:ring-brand-maroon/35 hover:shadow-lift;
   }
 
   .btn-ghost-light {
     @apply btn bg-white/10 text-white ring-1 ring-white/40 backdrop-blur
-           hover:bg-white/20 hover:-translate-y-0.5;
+           hover:bg-white/20;
   }
 
-  /* Eyebrow / kicker label */
+  /* Eyebrow / kicker label — plain small caps, as in the brand deck's
+     "PHASE 01" markers */
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase
-           tracking-[0.22em] text-brand-ochre;
-  }
-  .eyebrow::before {
-    content: "";
-    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow;
+    @apply inline-flex items-center text-[11px] font-semibold uppercase
+           tracking-[0.3em] text-brand-maroon/60;
   }
 
-  /* Eyebrow variant that sits inside a pill chip (used on dark heroes) */
-  .chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-brand-charcoal/10
-           bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em]
-           text-brand-ochre backdrop-blur;
-  }
+  /* Eyebrow variant for dark / photographic backgrounds */
   .chip-dark {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/15
-           bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em]
-           text-white/90 backdrop-blur;
-  }
-  .chip::before,
-  .chip-dark::before {
-    content: "";
-    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow;
+    @apply inline-flex items-center text-[11px] font-semibold uppercase
+           tracking-[0.3em] text-white/85;
   }
 
-  /* Section display heading — the workhorse serif headline */
+  /* Section display heading — oversized, tight grotesque against small body copy */
   .h-display {
-    @apply text-balance font-display font-semibold leading-[1.06] tracking-tight;
+    @apply text-balance font-display font-medium leading-[1.04] tracking-[-0.02em];
   }
 
   /* Fine hairline card used across the site */
   .card-surface {
-    @apply rounded-3xl border border-brand-charcoal/5 bg-white shadow-card;
+    @apply rounded-3xl border border-brand-maroon/10 bg-white shadow-card;
   }
 
-  /* Subtle grain-free warm gradient wash for dark sections */
+  /* Deep maroon canvas for dark statement sections */
   .wash-dark {
     background:
-      radial-gradient(120% 90% at 15% 0%, rgba(244, 180, 0, 0.16), transparent 55%),
-      radial-gradient(90% 80% at 100% 100%, rgba(244, 180, 0, 0.1), transparent 50%),
-      #33332f;
+      radial-gradient(120% 90% at 15% 0%, rgba(251, 245, 241, 0.06), transparent 55%),
+      #480d12;
   }
 }
 
 @layer utilities {
-  /* Fluid type scale — clamps between mobile and desktop for perfect scaling */
+  /* Fluid type scale — oversized display against small supporting copy,
+     matching the brand deck's proportions */
   .text-hero {
-    font-size: clamp(2.25rem, 6.5vw, 5rem);
+    font-size: clamp(2.75rem, 6vw, 5.25rem);
   }
   .text-section {
-    font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+    font-size: clamp(2.3rem, 4.8vw, 4.2rem);
+  }
+  .text-statement {
+    font-size: clamp(2rem, 4.2vw, 3.7rem);
+  }
+  /* Supporting copy — deliberately modest so the display type carries */
+  .text-body-lg {
+    font-size: 1.0625rem;
+    line-height: 1.65;
   }
   .text-balance {
     text-wrap: balance;
@@ -150,18 +151,18 @@
   }
 }
 
-/* Thin, premium scrollbar */
+/* Thin, quiet scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #fff8e5;
+  background: #fbf5f1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d8d2c0;
+  background: #e2cfc6;
   border-radius: 9999px;
-  border: 2px solid #fff8e5;
+  border: 2px solid #fbf5f1;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4a4a48;
+  background: #5e1118;
 }

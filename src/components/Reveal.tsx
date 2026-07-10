@@ -21,7 +21,7 @@ type RevealProps = {
 export default function Reveal({
   children,
   delay = 0,
-  distance = 28,
+  distance = 18,
   direction = "up",
   className = "",
   once = true,
@@ -40,7 +40,7 @@ export default function Reveal({
       opacity: 1,
       x: 0,
       y: 0,
-      transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] },
+      transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] },
     },
   };
 
@@ -91,7 +91,7 @@ export function RevealGroup({
 export function RevealItem({
   children,
   className = "",
-  distance = 28,
+  distance = 18,
 }: {
   children: ReactNode;
   className?: string;
@@ -105,7 +105,7 @@ export function RevealItem({
         show: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+          transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
         },
       }}
     >

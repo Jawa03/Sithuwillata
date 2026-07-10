@@ -79,10 +79,19 @@ export function Users({ className = "", size = 24 }: IconProps) {
   );
 }
 
-export function Sparkle({ className = "", size = 24 }: IconProps) {
+export function Eye({ className = "", size = 24 }: IconProps) {
   return (
-    <svg {...base(size)} fill="currentColor" className={className}>
-      <path d="M12 2c.7 6.2 1.8 7.3 8 8-6.2.7-7.3 1.8-8 8-.7-6.2-1.8-7.3-8-8 6.2-.7 7.3-1.8 8-8z" />
+    <svg
+      {...base(size)}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+      <circle cx="12" cy="12" r="2.8" />
     </svg>
   );
 }

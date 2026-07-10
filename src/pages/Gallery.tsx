@@ -42,17 +42,18 @@ export default function Gallery() {
         eyebrow={t.pages.gallery.eyebrow}
         title={t.pages.gallery.title}
         subtitle={t.pages.gallery.subtitle}
+        image="/images/prep/prep-shopping.jpg"
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="bg-white section-tight">
         <div className="container-x">
           {gallery.length === 0 ? (
-            <div className="mx-auto max-w-md rounded-3xl border border-dashed border-brand-charcoal/15 bg-brand-cream/60 px-8 py-16 text-center">
-              <p className="font-display text-xl font-semibold text-brand-charcoal">
+            <div className="mx-auto max-w-md rounded-3xl border border-dashed border-brand-maroon/15 bg-brand-cream/60 px-8 py-16 text-center">
+              <p className="font-display text-xl font-semibold text-brand-maroon">
                 Photos on the way
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/70">
-                We're gathering moments from our latest visits — check back soon.
+              <p className="mt-2 text-sm leading-relaxed text-brand-maroon/70">
+                We're gathering moments from our latest visits. Check back soon.
               </p>
             </div>
           ) : (
@@ -61,7 +62,7 @@ export default function Gallery() {
                 <Reveal key={`${img.src}-${i}`} delay={(i % 3) * 0.06}>
                   <figure
                     onClick={() => setIndex(i)}
-                    className="group relative cursor-pointer overflow-hidden rounded-[1.5rem] border border-brand-charcoal/5 bg-brand-cream-deep shadow-card"
+                    className="group relative cursor-pointer overflow-hidden rounded-2xl border border-brand-maroon/5 bg-brand-cream-deep shadow-card"
                   >
                     <img
                       src={img.src}
@@ -70,13 +71,13 @@ export default function Gallery() {
                       decoding="async"
                       className="w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-brand-charcoal-deep/0 transition-colors duration-300 group-hover:bg-brand-charcoal-deep/15" />
+                    <div className="absolute inset-0 bg-brand-ink/0 transition-colors duration-300 group-hover:bg-brand-ink/15" />
                     {/* zoom cue */}
-                    <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-brand-charcoal opacity-0 shadow-soft backdrop-blur transition-all duration-300 group-hover:opacity-100">
+                    <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-brand-maroon opacity-0 shadow-soft backdrop-blur transition-all duration-300 group-hover:opacity-100">
                       <ExpandIcon />
                     </span>
                     {img.caption && (
-                      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-charcoal-deep/85 to-transparent p-5 pt-12 text-sm font-medium text-white transition-all duration-300 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
+                      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-ink/85 to-transparent p-5 pt-12 text-sm font-medium text-white transition-all duration-300 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
                         {img.caption}
                       </figcaption>
                     )}
@@ -98,7 +99,7 @@ export default function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-brand-charcoal-deep/85 p-4 backdrop-blur-md sm:p-8"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-brand-ink/85 p-4 backdrop-blur-md sm:p-8"
             onClick={close}
             role="dialog"
             aria-modal="true"

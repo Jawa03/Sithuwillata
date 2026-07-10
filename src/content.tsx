@@ -60,19 +60,19 @@ export type SiteContent = {
 
 export const DEFAULT_CONTENT: SiteContent = {
   hero: {
-    badge: "For rural Sri Lankan children",
-    titlePre: "Empowering Rural Children Through ",
-    titleAccent: "Education.",
+    badge: "Sithuwillata Athwelak",
+    titlePre: "Potential is everywhere. ",
+    titleAccent: "Opportunity should be too.",
     subtitle:
-      "We improve rural children's access to quality **education, learning resources, and personal development opportunities**.",
+      "We work alongside rural Sri Lankan communities to create **opportunities through education**, helping every child learn, grow and realise what they're capable of.",
   },
   story: {
     quote:
       "Receiving school supplies gave me confidence to begin the new term with hope.",
     name: "A Student",
     place: "Sri Lanka",
-    body: "Through the support of kind donors and volunteers, children receive the tools they need to continue learning with dignity.",
-    badge: "A hand for learning",
+    body: "With the right tools and people who believe in them, children begin the term ready to learn, with a confidence that carries far beyond the classroom.",
+    badge: "Ready to learn",
     image: "/images/prep/prep-sorting-supplies.jpg",
   },
   stats: [
@@ -87,42 +87,42 @@ export const DEFAULT_CONTENT: SiteContent = {
       tag: "Ongoing",
       title: "School Supply Drive",
       place: "Pettah Market, Colombo",
-      text: "Sourcing books, stationery, and colour pencils in bulk to assemble ready-to-learn kits for children starting the new term.",
+      text: "Sourcing books, stationery and colour pencils in bulk to assemble ready-to-learn kits for children starting the new term.",
       image: "/images/prep/prep-sorting-supplies.jpg",
     },
     {
       tag: "Ongoing",
       title: "Packing & Wrapping Days",
       place: "Volunteer Hub",
-      text: "Volunteers gather to count, wrap, and label every parcel by hand so each child receives a complete, personal kit.",
+      text: "Volunteers gather to count, wrap and label every parcel by hand, so each child receives a complete, personal kit.",
       image: "/images/prep/prep-wrapping-parcels.jpg",
     },
     {
       tag: "Completed",
       title: "Stationery Sourcing Run",
       place: "Pettah, Colombo",
-      text: "A full day in the market choosing the right supplies — crayons, exercise books, and pencil cases the children love.",
+      text: "A full day in the market choosing the right supplies: crayons, exercise books and pencil cases children are proud to carry.",
       image: "/images/prep/prep-market-counter.jpg",
     },
     {
       tag: "Completed",
       title: "Overnight Packing Marathon",
       place: "Volunteer Hub",
-      text: "The team worked late into the night sorting donations into hundreds of boxes ready for delivery to rural schools.",
+      text: "The team worked late into the night sorting donations into hundreds of boxes, ready for delivery to rural schools.",
       image: "/images/prep/prep-night-packing.jpg",
     },
     {
       tag: "Upcoming",
       title: "Rural School Delivery",
       place: "Outstation Districts",
-      text: "Transporting the prepared kits and supplies directly to schools and handing them to children with care.",
+      text: "Transporting the prepared kits directly to schools and handing them to each child in person.",
       image: "/images/prep/prep-trolley-supplies.jpg",
     },
     {
       tag: "Upcoming",
       title: "Volunteer School Visits",
       place: "Nationwide",
-      text: "Regular visits where volunteers mentor students, run activities, and deliver donated supplies in person.",
+      text: "Regular visits where volunteers mentor students, run activities and deliver donated supplies in person.",
       image: "/images/prep/prep-packing-green.jpg",
     },
   ],
@@ -138,7 +138,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     { src: "/images/prep/prep-boy-wrapping.jpg", caption: "A volunteer wraps the finished parcels" },
     { src: "/images/prep/prep-books-box.jpg", caption: "Boxed and labelled for delivery" },
     { src: "/images/prep/prep-shopping.jpg", caption: "Picking out colour pencils and crayons" },
-    { src: "/images/prep/prep-pencil-cases.jpg", caption: "Pencil cases the children love" },
+    { src: "/images/prep/prep-pencil-cases.jpg", caption: "Pencil cases children are proud to carry" },
   ],
 };
 

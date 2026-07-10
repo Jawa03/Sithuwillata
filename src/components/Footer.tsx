@@ -45,7 +45,7 @@ export default function Footer() {
                   key={s.name}
                   href="#"
                   aria-label={s.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-yellow hover:text-brand-ink focus-visible:ring-offset-brand-charcoal-deep"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 hover:bg-brand-cream hover:text-brand-maroon focus-visible:ring-offset-brand-ink"
                 >
                   <s.icon />
                 </a>
@@ -55,7 +55,7 @@ export default function Footer() {
 
           {t.footer.columns.map((col) => (
             <Reveal key={col.title}>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-cream/80">
                 {col.title}
               </h3>
               <ul className="mt-5 space-y-3.5">
@@ -63,9 +63,8 @@ export default function Footer() {
                   <li key={link}>
                     <Link
                       to={LINK_MAP[link] ?? "/"}
-                      className="group inline-flex items-center gap-2 rounded-sm text-sm text-white/70 transition-colors hover:text-white focus-visible:ring-offset-brand-charcoal-deep"
+                      className="group inline-flex items-center gap-2 rounded-sm text-sm text-white/70 transition-colors hover:text-white focus-visible:ring-offset-brand-ink"
                     >
-                      <span className="h-px w-0 bg-brand-yellow transition-all duration-300 group-hover:w-4" />
                       {link}
                     </Link>
                   </li>

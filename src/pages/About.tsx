@@ -1,11 +1,10 @@
 import PageHeader from "../components/PageHeader";
-import { AboutMission, Values, Founder } from "../components/AboutSections";
+import { AboutMission, Pillars, Values, Founder } from "../components/AboutSections";
 import ImpactModel from "../components/ImpactModel";
-import CoreProcess from "../components/CoreProcess";
-import Journey from "../components/Journey";
 import DonateBanner from "../components/DonateBanner";
 import { useLanguage } from "../i18n";
 
+// One clear arc: belief → vision & mission → pillars → values → closing quote.
 export default function About() {
   const { t } = useLanguage();
   return (
@@ -18,10 +17,9 @@ export default function About() {
       />
       <AboutMission />
       <ImpactModel />
-      <CoreProcess />
+      <Pillars />
       <Values />
       <Founder />
-      <Journey />
       <DonateBanner image="/images/prep/prep-shopping.jpg" />
     </>
   );

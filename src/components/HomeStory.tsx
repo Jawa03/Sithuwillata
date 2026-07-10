@@ -16,17 +16,16 @@ export default function HomeStory() {
   const s = t.homeStory;
 
   return (
-    <section className="bg-brand-cream py-24 sm:py-32">
+    <section className="bg-brand-cream section">
       <div className="container-x">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Imagery with overlapping accents */}
           <Reveal direction="right" className="relative order-1">
             <div className="relative">
-              <div className="absolute -left-4 -top-4 h-24 w-24 rounded-3xl border-2 border-brand-yellow/40 sm:-left-6 sm:-top-6" />
               <motion.div
                 whileHover={{ scale: 1.01 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-lift"
+                className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-lift"
               >
                 <img
                   src={story.image}
@@ -34,7 +33,7 @@ export default function HomeStory() {
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal-deep/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/30 to-transparent" />
               </motion.div>
 
               {/* Overlapping stat card */}
@@ -43,12 +42,12 @@ export default function HomeStory() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -bottom-6 -right-4 rounded-3xl border border-brand-charcoal/5 bg-white p-6 shadow-lift sm:-right-6"
+                className="absolute -bottom-6 -right-4 rounded-3xl border border-brand-maroon/5 bg-white p-6 shadow-lift sm:-right-6"
               >
-                <p className="font-display text-4xl font-bold text-brand-charcoal">
+                <p className="font-display text-4xl font-medium text-brand-maroon">
                   <Counter value={s.statValue} suffix={s.statSuffix} />
                 </p>
-                <p className="mt-1 max-w-[9rem] text-sm font-medium leading-snug text-brand-charcoal/60">
+                <p className="mt-1 max-w-[9rem] text-sm font-medium leading-snug text-brand-maroon/60">
                   {s.statLabel}
                 </p>
               </motion.div>
@@ -61,12 +60,12 @@ export default function HomeStory() {
               <span className="eyebrow">{s.eyebrow}</span>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="mt-5 h-display text-section text-brand-charcoal">
+              <h2 className="mt-5 h-display text-section text-brand-maroon">
                 {s.title}
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed text-brand-charcoal/70">
+              <p className="mt-6 max-w-lg text-pretty text-body-lg text-brand-maroon/70">
                 {s.body}
               </p>
             </Reveal>
@@ -75,10 +74,10 @@ export default function HomeStory() {
               <ul className="mt-8 space-y-4">
                 {s.points.map((point) => (
                   <li key={point} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-yellow/20 text-brand-yellow-deep">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-maroon/20 text-brand-maroon-deep">
                       <Check size={14} />
                     </span>
-                    <span className="text-[15px] font-medium text-brand-charcoal/80">
+                    <span className="text-[15px] font-medium text-brand-maroon/80">
                       {point}
                     </span>
                   </li>
