@@ -64,7 +64,7 @@ export default function Navbar() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className={`flex h-16 items-center justify-between rounded-full border pl-5 pr-3 transition-all duration-500 ease-out-expo sm:pl-6 ${
             scrolled || mobileOpen
-              ? "border-brand-maroon/8 bg-white/80 shadow-glass backdrop-blur-xl"
+              ? "border-brand-charcoal/8 bg-white/80 shadow-glass backdrop-blur-xl"
               : "border-white/40 bg-white/55 shadow-soft backdrop-blur-lg"
           }`}
         >
@@ -78,10 +78,10 @@ export default function Navbar() {
                 to={l.href}
                 end={l.href === "/"}
                 className={({ isActive }) =>
-                  `relative rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-brand-maroon ${
+                  `relative rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-brand-charcoal ${
                     isActive
-                      ? "text-brand-maroon"
-                      : "text-brand-maroon/70"
+                      ? "text-brand-charcoal"
+                      : "text-brand-charcoal/70"
                   }`
                 }
               >
@@ -91,7 +91,7 @@ export default function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-0 -z-10 rounded-full bg-brand-maroon/[0.06]"
+                        className="absolute inset-0 -z-10 rounded-full bg-brand-charcoal/[0.06]"
                         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                       />
                     )}
@@ -103,7 +103,7 @@ export default function Navbar() {
             {/* Get Involved trigger + mega menu */}
             <div className="relative ml-1" onMouseEnter={() => setMegaOpen(true)}>
               <button
-                className="flex items-center gap-1.5 rounded-full bg-brand-maroon px-5 py-2.5 text-sm font-semibold text-brand-cream transition-colors duration-300 hover:bg-brand-maroon-deep"
+                className="flex items-center gap-1.5 rounded-full bg-brand-yellow px-5 py-2.5 text-sm font-semibold text-brand-ink transition-colors duration-300 hover:bg-brand-yellow-deep"
                 onClick={() => setMegaOpen((v) => !v)}
                 aria-expanded={megaOpen}
                 aria-haspopup="true"
@@ -121,7 +121,7 @@ export default function Navbar() {
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                     className="absolute right-0 top-[calc(100%+16px)] w-[640px] origin-top-right"
                   >
-                    <div className="overflow-hidden rounded-3xl border border-brand-maroon/5 bg-white/95 p-3 shadow-lift backdrop-blur-xl">
+                    <div className="overflow-hidden rounded-3xl border border-brand-charcoal/5 bg-white/95 p-3 shadow-lift backdrop-blur-xl">
                       <div className="grid grid-cols-2 gap-2">
                         {getInvolved.map((card) => (
                           <Link
@@ -130,21 +130,21 @@ export default function Navbar() {
                             onClick={() => setMegaOpen(false)}
                             className="group flex items-start gap-3 rounded-2xl p-4 transition-colors hover:bg-brand-cream"
                           >
-                            <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-maroon/15 text-brand-maroon-deep transition-colors duration-300 group-hover:bg-brand-maroon group-hover:text-brand-cream">
+                            <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-yellow/20 text-brand-ochre transition-colors duration-300 group-hover:bg-brand-yellow group-hover:text-brand-ink">
                               <card.Icon size={20} />
                             </span>
                             <span>
-                              <span className="block text-sm font-semibold text-brand-maroon">
+                              <span className="block text-sm font-semibold text-brand-charcoal">
                                 {card.title}
                               </span>
-                              <span className="mt-0.5 block text-xs leading-relaxed text-brand-maroon/65">
+                              <span className="mt-0.5 block text-xs leading-relaxed text-brand-charcoal/65">
                                 {card.desc}
                               </span>
                             </span>
                           </Link>
                         ))}
                       </div>
-                      <div className="mt-2 flex items-center justify-between rounded-2xl bg-brand-maroon px-5 py-4">
+                      <div className="mt-2 flex items-center justify-between rounded-2xl bg-brand-charcoal px-5 py-4">
                         <span className="text-sm text-white/90">
                           {t.nav.megaTagline}
                         </span>
@@ -165,7 +165,7 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <button
-            className="flex h-11 w-11 items-center justify-center rounded-full text-brand-maroon transition-colors hover:bg-brand-maroon/[0.06] lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-brand-charcoal transition-colors hover:bg-brand-charcoal/[0.06] lg:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
@@ -187,7 +187,7 @@ export default function Navbar() {
             id="mobile-menu"
             className="container-x mt-2 !px-0 lg:hidden"
           >
-            <div className="overflow-hidden rounded-3xl border border-brand-maroon/8 bg-white/95 shadow-glass backdrop-blur-xl">
+            <div className="overflow-hidden rounded-3xl border border-brand-charcoal/8 bg-white/95 shadow-glass backdrop-blur-xl">
               <div className="flex max-h-[calc(100dvh-6rem)] flex-col gap-1 overflow-y-auto p-4">
                 {navLinks.map((l) => (
                   <NavLink
@@ -198,15 +198,15 @@ export default function Navbar() {
                     className={({ isActive }) =>
                       `rounded-2xl px-4 py-3 text-base font-medium transition-colors hover:bg-brand-cream ${
                         isActive
-                          ? "bg-brand-cream font-semibold text-brand-maroon"
-                          : "text-brand-maroon"
+                          ? "bg-brand-cream font-semibold text-brand-charcoal"
+                          : "text-brand-charcoal"
                       }`
                     }
                   >
                     {l.label}
                   </NavLink>
                 ))}
-                <p className="px-4 text-xs font-semibold uppercase tracking-widest text-brand-maroon/40">
+                <p className="px-4 text-xs font-semibold uppercase tracking-widest text-brand-charcoal/40">
                   {t.nav.getInvolvedHeading}
                 </p>
                 {getInvolved.map((card) => (
@@ -216,10 +216,10 @@ export default function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-brand-cream"
                   >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-maroon/15 text-brand-maroon-deep">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-yellow/20 text-brand-ochre">
                       <card.Icon size={18} />
                     </span>
-                    <span className="text-sm font-medium text-brand-maroon">
+                    <span className="text-sm font-medium text-brand-charcoal">
                       {card.title}
                     </span>
                   </Link>

@@ -45,7 +45,7 @@ export default function Footer() {
                   key={s.name}
                   href="#"
                   aria-label={s.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 hover:bg-brand-cream hover:text-brand-maroon focus-visible:ring-offset-brand-ink"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 hover:bg-brand-yellow hover:text-brand-ink focus-visible:ring-offset-brand-ink"
                 >
                   <s.icon />
                 </a>
@@ -55,7 +55,7 @@ export default function Footer() {
 
           {t.footer.columns.map((col) => (
             <Reveal key={col.title}>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-cream/80">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-yellow">
                 {col.title}
               </h3>
               <ul className="mt-5 space-y-3.5">

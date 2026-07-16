@@ -42,12 +42,12 @@ export default function HomeStory() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -bottom-6 -right-4 rounded-3xl border border-brand-maroon/5 bg-white p-6 shadow-lift sm:-right-6"
+                className="absolute -bottom-6 -right-4 rounded-3xl border border-brand-charcoal/5 bg-white p-6 shadow-lift sm:-right-6"
               >
-                <p className="font-display text-4xl font-medium text-brand-maroon">
+                <p className="font-display text-3xl font-semibold text-brand-charcoal">
                   <Counter value={s.statValue} suffix={s.statSuffix} />
                 </p>
-                <p className="mt-1 max-w-[9rem] text-sm font-medium leading-snug text-brand-maroon/60">
+                <p className="mt-1 max-w-[9rem] text-sm font-medium leading-snug text-brand-charcoal/60">
                   {s.statLabel}
                 </p>
               </motion.div>
@@ -60,12 +60,12 @@ export default function HomeStory() {
               <span className="eyebrow">{s.eyebrow}</span>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="mt-5 h-display text-section text-brand-maroon">
+              <h2 className="mt-5 h-display text-section text-brand-charcoal">
                 {s.title}
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-6 max-w-lg text-pretty text-body-lg text-brand-maroon/70">
+              <p className="mt-6 max-w-lg text-pretty text-body-lg text-brand-charcoal/70">
                 {s.body}
               </p>
             </Reveal>
@@ -74,10 +74,10 @@ export default function HomeStory() {
               <ul className="mt-8 space-y-4">
                 {s.points.map((point) => (
                   <li key={point} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-maroon/20 text-brand-maroon-deep">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-yellow/30 text-brand-ochre">
                       <Check size={14} />
                     </span>
-                    <span className="text-[15px] font-medium text-brand-maroon/80">
+                    <span className="text-[15px] font-medium text-brand-charcoal/80">
                       {point}
                     </span>
                   </li>

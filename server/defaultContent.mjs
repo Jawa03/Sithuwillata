@@ -8,22 +8,22 @@ export const DEFAULT_CONTENT = {
     titlePre: "Potential is everywhere. ",
     titleAccent: "Opportunity should be too.",
     subtitle:
-      "We work alongside rural Sri Lankan communities to create **opportunities through education**, helping every child learn, grow and realise what they're capable of.",
+      "We buy school supplies wholesale at Pettah market, pack them into kits by hand, and put each one **directly into the hands of a child** in a rural Sri Lankan school.",
   },
   story: {
     quote:
       "Receiving school supplies gave me confidence to begin the new term with hope.",
     name: "A Student",
     place: "Sri Lanka",
-    body: "With the right tools and people who believe in them, children begin the term ready to learn, with a confidence that carries far beyond the classroom.",
+    body: "A complete kit — exercise books, pencils, a bag that isn't torn — changes how a child walks through the school gate on the first day of term. That moment is what we pack for.",
     badge: "Ready to learn",
     image: "/images/prep/prep-sorting-supplies.jpg",
   },
   stats: [
-    { value: 500, suffix: "+", label: "Students Supported", image: "/images/prep/prep-packing-green.jpg" },
-    { value: 25, suffix: "+", label: "Schools Reached", image: "/images/prep/prep-market-stall.jpg" },
+    { value: 750, suffix: "+", label: "Students Supported", image: "/images/prep/prep-packing-green.jpg" },
+    { value: 10, suffix: "+", label: "Schools Reached", image: "/images/prep/prep-market-stall.jpg" },
     { value: 100, suffix: "+", label: "Volunteers", image: "/images/prep/prep-boy-wrapping.jpg" },
-    { value: 15, suffix: "+", label: "Projects Completed", image: "/images/prep/prep-books-box.jpg" },
+    { value: 10, suffix: "+", label: "Projects Completed", image: "/images/prep/prep-books-box.jpg" },
     { value: 4, suffix: "+", label: "Districts Reached", image: "/images/prep/prep-pettah-street.jpg" },
   ],
   projects: [

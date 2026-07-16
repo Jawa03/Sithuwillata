@@ -39,15 +39,15 @@ export default function CoreProcess() {
                     className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/30 to-transparent" />
-                  <span className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-maroon font-display text-lg font-semibold text-brand-cream">
+                  <span className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-yellow font-display text-lg font-semibold text-brand-ink">
                     {step.no}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-7 lg:p-8">
-                  <h3 className="font-display text-2xl font-semibold leading-snug text-brand-maroon">
+                  <h3 className="font-display text-xl font-semibold leading-snug text-brand-charcoal">
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-pretty text-[15px] leading-relaxed text-brand-maroon/70">
+                  <p className="mt-3 text-pretty text-[15px] leading-relaxed text-brand-charcoal/70">
                     {step.text}
                   </p>
                 </div>

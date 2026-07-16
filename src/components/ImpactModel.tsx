@@ -6,12 +6,12 @@ import { ArrowRight } from "./icons";
 
 /**
  * Vision & Mission — two calm statement cards straight from the brand
- * articulation: a soft blush panel and a deep maroon panel, no imagery,
+ * articulation: a soft cream panel and a deep charcoal panel, no imagery,
  * letting the words carry the weight.
  */
 const CARD_META = [
-  { id: "vision", href: "/about", theme: "blush" as const },
-  { id: "mission", href: "/#partner", theme: "maroon" as const },
+  { id: "vision", href: "/about", theme: "cream" as const },
+  { id: "mission", href: "/#partner", theme: "dark" as const },
 ];
 
 export default function ImpactModel() {
@@ -28,27 +28,27 @@ export default function ImpactModel() {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-7">
           {CARDS.map((card, i) => {
-            const isMaroon = card.theme === "maroon";
+            const isDark = card.theme === "dark";
             return (
               <Reveal key={card.id} delay={i * 0.08} className="h-full">
                 <div
                   className={`flex h-full min-h-[360px] flex-col justify-between rounded-[2rem] p-9 sm:p-11 ${
-                    isMaroon
-                      ? "bg-brand-maroon"
-                      : "border border-brand-maroon/10 bg-brand-blush"
+                    isDark
+                      ? "wash-dark"
+                      : "border border-brand-charcoal/10 bg-brand-cream-deep"
                   }`}
                 >
                   <span
-                    className={`text-xs font-semibold uppercase tracking-[0.24em] ${
-                      isMaroon ? "text-brand-cream/70" : "text-brand-maroon/60"
+                    className={`text-xs font-semibold uppercase tracking-[0.16em] ${
+                      isDark ? "text-brand-yellow" : "text-brand-ochre"
                     }`}
                   >
                     {card.label}
                   </span>
                   <div className="mt-10">
                     <p
-                      className={`h-display text-2xl sm:text-3xl ${
-                        isMaroon ? "text-brand-cream" : "text-brand-maroon"
+                      className={`h-display text-xl sm:text-2xl ${
+                        isDark ? "text-brand-cream" : "text-brand-charcoal"
                       }`}
                     >
                       {renderRich(card.text)}
@@ -56,7 +56,7 @@ export default function ImpactModel() {
                     <Link
                       to={card.href}
                       className={`mt-9 inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300 hover:gap-3 ${
-                        isMaroon ? "text-brand-cream" : "text-brand-maroon"
+                        isDark ? "text-brand-yellow" : "text-brand-ochre"
                       }`}
                     >
                       {card.cta}

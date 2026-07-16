@@ -16,12 +16,12 @@ export function AboutMission() {
             <span className="eyebrow justify-center">{a.missionEyebrow}</span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-6 h-display text-section text-brand-maroon">
+            <h2 className="mt-6 h-display text-section text-brand-charcoal">
               {a.missionTitle}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-7 text-pretty text-body-lg text-brand-maroon/70">
+            <p className="mt-7 text-pretty text-body-lg text-brand-charcoal/70">
               {a.missionBody}
             </p>
           </Reveal>
@@ -75,17 +75,17 @@ export function Pillars() {
         >
           {p.items.map((item, i) => (
             <motion.div key={item.title} variants={pillarPanel} className="h-full">
-              <div className="flex h-full flex-col rounded-[2rem] border border-brand-maroon/10 bg-brand-blush p-8 sm:p-9">
+              <div className="flex h-full flex-col rounded-[2rem] border border-brand-charcoal/10 bg-brand-cream-deep p-8 sm:p-9">
                 <motion.span
                   variants={pillarPlaque}
-                  className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-maroon/50"
+                  className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-ochre"
                 >
                   Pillar {String(i + 1).padStart(2, "0")}
                 </motion.span>
-                <h3 className="mt-5 h-display text-2xl text-brand-maroon sm:text-3xl">
+                <h3 className="mt-5 h-display text-xl text-brand-charcoal sm:text-2xl">
                   {item.title}
                 </h3>
-                <p className="mt-4 text-pretty text-[15px] leading-relaxed text-brand-maroon/70">
+                <p className="mt-4 text-pretty text-[15px] leading-relaxed text-brand-charcoal/70">
                   {item.text}
                 </p>
               </div>
@@ -113,14 +113,14 @@ export function Values() {
         <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <RevealItem key={item.title} className="h-full">
-              <div className="flex h-full flex-col rounded-3xl border border-brand-maroon/10 bg-white p-7 shadow-card">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-blush text-brand-maroon">
+              <div className="flex h-full flex-col rounded-3xl border border-brand-charcoal/10 bg-white p-7 shadow-card">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-yellow/20 text-brand-ochre">
                   <item.Icon size={26} />
                 </span>
-                <h3 className="mt-6 font-display text-xl font-semibold text-brand-maroon">
+                <h3 className="mt-6 font-display text-xl font-semibold text-brand-charcoal">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-pretty text-sm leading-relaxed text-brand-maroon/70">
+                <p className="mt-2.5 text-pretty text-sm leading-relaxed text-brand-charcoal/70">
                   {item.text}
                 </p>
               </div>
@@ -132,7 +132,7 @@ export function Values() {
   );
 }
 
-/** Closing belief — a full-width maroon quote band. */
+/** Closing belief — a full-width dark quote band. */
 export function Founder() {
   const { t } = useLanguage();
   const f = t.aboutPage.founder;
@@ -141,8 +141,8 @@ export function Founder() {
       <div className="container-x">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] wash-dark px-8 py-16 sm:px-14 sm:py-20 lg:px-20">
-            <Quote className="text-brand-cream/60" size={48} />
-            <blockquote className="mt-6 max-w-3xl h-display text-3xl text-brand-cream sm:text-4xl">
+            <Quote className="text-brand-yellow/80" size={48} />
+            <blockquote className="mt-6 max-w-3xl h-display text-2xl text-brand-cream sm:text-3xl">
               {f.quote}
             </blockquote>
             <div className="mt-9">

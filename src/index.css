@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --brand-maroon: #5e1118;
-    --brand-ink: #2f0a0d;
-    --brand-cream: #fbf5f1;
+    --brand-yellow: #f4b400;
+    --brand-charcoal: #4a4a48;
+    --brand-cream: #fff8e5;
   }
 
   html {
@@ -16,13 +16,13 @@
   }
 
   body {
-    @apply bg-brand-cream text-brand-maroon font-sans antialiased;
+    @apply bg-brand-cream text-brand-charcoal font-sans antialiased;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: var(--brand-maroon);
-    color: #fbf5f1;
+    background-color: var(--brand-yellow);
+    color: #2a2a28;
   }
 
   /* Visible keyboard focus everywhere, without flashing on mouse clicks */
@@ -32,7 +32,7 @@
   textarea,
   select,
   [tabindex] {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-maroon
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow
            focus-visible:ring-offset-2 focus-visible:ring-offset-brand-cream;
   }
 
@@ -62,24 +62,24 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
            text-sm font-semibold tracking-wide transition-all duration-300 ease-out-expo
            focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
-           focus-visible:ring-brand-maroon
+           focus-visible:ring-brand-yellow
            active:translate-y-0 active:scale-[0.99]
            disabled:pointer-events-none disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply btn bg-brand-maroon text-brand-cream shadow-soft
-           hover:bg-brand-maroon-deep hover:shadow-lift;
+    @apply btn bg-brand-yellow text-brand-ink shadow-glow
+           hover:bg-brand-yellow-deep hover:shadow-lift;
   }
 
   .btn-dark {
-    @apply btn bg-brand-maroon text-brand-cream shadow-soft
-           hover:bg-brand-maroon-deep hover:shadow-lift;
+    @apply btn bg-brand-charcoal text-white shadow-soft
+           hover:bg-brand-charcoal-deep hover:shadow-lift;
   }
 
   .btn-light {
-    @apply btn bg-white text-brand-maroon ring-1 ring-brand-maroon/15 shadow-soft
-           hover:ring-brand-maroon/35 hover:shadow-lift;
+    @apply btn bg-white text-brand-charcoal ring-1 ring-brand-charcoal/15 shadow-soft
+           hover:ring-brand-charcoal/35 hover:shadow-lift;
   }
 
   .btn-ghost-light {
@@ -87,50 +87,58 @@
            hover:bg-white/20;
   }
 
-  /* Eyebrow / kicker label — plain small caps, as in the brand deck's
-     "PHASE 01" markers */
+  /* Eyebrow / kicker label — small caps with the brand-yellow marker dot */
   .eyebrow {
-    @apply inline-flex items-center text-[11px] font-semibold uppercase
-           tracking-[0.3em] text-brand-maroon/60;
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase
+           tracking-[0.16em] text-brand-ochre;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow;
   }
 
   /* Eyebrow variant for dark / photographic backgrounds */
   .chip-dark {
-    @apply inline-flex items-center text-[11px] font-semibold uppercase
-           tracking-[0.3em] text-white/85;
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase
+           tracking-[0.16em] text-white/90;
+  }
+  .chip-dark::before {
+    content: "";
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow;
   }
 
-  /* Section display heading — oversized, tight grotesque against small body copy */
+  /* Section display heading — editorial serif, comfortably sized */
   .h-display {
-    @apply text-balance font-display font-medium leading-[1.04] tracking-[-0.02em];
+    @apply text-balance font-display font-semibold leading-[1.15] tracking-tight;
   }
 
   /* Fine hairline card used across the site */
   .card-surface {
-    @apply rounded-3xl border border-brand-maroon/10 bg-white shadow-card;
+    @apply rounded-3xl border border-brand-charcoal/10 bg-white shadow-card;
   }
 
-  /* Deep maroon canvas for dark statement sections */
+  /* Deep charcoal canvas with a warm yellow wash for dark statement sections */
   .wash-dark {
     background:
-      radial-gradient(120% 90% at 15% 0%, rgba(251, 245, 241, 0.06), transparent 55%),
-      #480d12;
+      radial-gradient(120% 90% at 15% 0%, rgba(244, 180, 0, 0.14), transparent 55%),
+      radial-gradient(90% 80% at 100% 100%, rgba(244, 180, 0, 0.08), transparent 50%),
+      #33332f;
   }
 }
 
 @layer utilities {
-  /* Fluid type scale — oversized display against small supporting copy,
-     matching the brand deck's proportions */
+  /* Fluid type scale — sized like a magazine, not a poster. Headings should
+     lead the eye, not fill the viewport. */
   .text-hero {
-    font-size: clamp(2.75rem, 6vw, 5.25rem);
+    font-size: clamp(2.1rem, 4.5vw, 3.6rem);
   }
   .text-section {
-    font-size: clamp(2.3rem, 4.8vw, 4.2rem);
+    font-size: clamp(1.65rem, 3vw, 2.5rem);
   }
   .text-statement {
-    font-size: clamp(2rem, 4.2vw, 3.7rem);
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
   }
-  /* Supporting copy — deliberately modest so the display type carries */
+  /* Supporting copy */
   .text-body-lg {
     font-size: 1.0625rem;
     line-height: 1.65;
@@ -156,13 +164,13 @@
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #fbf5f1;
+  background: #fff8e5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #e2cfc6;
+  background: #d8d2c0;
   border-radius: 9999px;
-  border: 2px solid #fbf5f1;
+  border: 2px solid #fff8e5;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #5e1118;
+  background: #4a4a48;
 }

@@ -6,7 +6,7 @@ import { api } from "./api";
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-brand-maroon/50">
+      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-brand-charcoal/50">
         {label}
       </span>
       {children}
@@ -15,7 +15,7 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 }
 
 const inputClass =
-  "w-full rounded-xl border border-brand-maroon/10 bg-white px-4 py-2.5 text-sm text-brand-maroon placeholder:text-brand-maroon/35 focus:outline-none focus:ring-2 focus:ring-brand-maroon";
+  "w-full rounded-xl border border-brand-charcoal/10 bg-white px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-brand-charcoal/35 focus:outline-none focus:ring-2 focus:ring-brand-charcoal";
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${inputClass} ${props.className ?? ""}`} />;
@@ -67,11 +67,11 @@ export function ImagePicker({
   return (
     <div>
       <div className="flex items-start gap-3">
-        <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-brand-maroon/10 bg-brand-cream">
+        <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-brand-charcoal/10 bg-brand-cream">
           {value ? (
             <img src={value} alt="" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full items-center justify-center text-[10px] text-brand-maroon/40">
+            <div className="flex h-full items-center justify-center text-[10px] text-brand-charcoal/40">
               No image
             </div>
           )}
@@ -86,7 +86,7 @@ export function ImagePicker({
             type="button"
             disabled={uploading}
             onClick={() => fileRef.current?.click()}
-            className="rounded-full bg-brand-maroon px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-ink disabled:opacity-50"
+            className="rounded-full bg-brand-charcoal px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-ink disabled:opacity-50"
           >
             {uploading ? "Uploading…" : "Upload image"}
           </button>
@@ -121,9 +121,9 @@ export function ItemCard({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-brand-maroon/10 bg-white p-5">
+    <div className="rounded-2xl border border-brand-charcoal/10 bg-white p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="truncate text-sm font-semibold text-brand-maroon">
+        <p className="truncate text-sm font-semibold text-brand-charcoal">
           {index + 1}. {title || "Untitled"}
         </p>
         <div className="flex shrink-0 items-center gap-1">
@@ -170,7 +170,7 @@ function IconButton({
       className={`flex h-8 w-8 items-center justify-center rounded-lg text-sm font-semibold transition-colors disabled:opacity-30 ${
         danger
           ? "bg-red-50 text-red-600 hover:bg-red-100"
-          : "bg-brand-cream text-brand-maroon hover:bg-brand-cream-deep"
+          : "bg-brand-cream text-brand-charcoal hover:bg-brand-cream-deep"
       }`}
     >
       {children}
@@ -183,7 +183,7 @@ export function AddButton({ onClick, children }: { onClick: () => void; children
     <button
       type="button"
       onClick={onClick}
-      className="w-full rounded-2xl border-2 border-dashed border-brand-maroon/15 py-4 text-sm font-semibold text-brand-maroon/60 transition-colors hover:border-brand-maroon hover:text-brand-maroon-deep"
+      className="w-full rounded-2xl border-2 border-dashed border-brand-charcoal/15 py-4 text-sm font-semibold text-brand-charcoal/60 transition-colors hover:border-brand-charcoal hover:text-brand-charcoal-deep"
     >
       + {children}
     </button>

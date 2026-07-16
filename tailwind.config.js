@@ -4,23 +4,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        // === Brand colours from the Sithuwillata Athwelak brand articulation ===
+        // === Brand colours derived from the Sithuwillata Athwelak logo ===
         brand: {
-          maroon: "#5E1118", // primary — headings, buttons, accents
-          "maroon-deep": "#480D12", // hover states, dark surfaces
-          ink: "#2F0A0D", // deepest — photo overlays, darkest text
-          cream: "#FBF5F1", // warm off-white page background
-          "cream-deep": "#F4E9E2", // deeper cream for image placeholders
-          blush: "#F8EEEA", // soft blush card fill
+          yellow: "#F4B400", // primary logo yellow
+          "yellow-soft": "#F8C53A",
+          "yellow-deep": "#D99A00",
+          // Darkened golden-brown for small text on cream/white (≥4.5:1 contrast)
+          ochre: "#8A6400",
+          charcoal: "#4A4A48", // logo charcoal grey — headings & body
+          "charcoal-deep": "#33332F", // hover states, dark surfaces
+          ink: "#2A2A28", // deepest — photo overlays, darkest text
+          cream: "#FFF8E5", // soft warm page background
+          "cream-deep": "#FCEFC9", // deeper cream for card fills / placeholders
           white: "#FFFFFF",
         },
       },
       fontFamily: {
-        // One clean grotesque for headings and body — calm, editorial
-        display: ['"Hanken Grotesk"', "system-ui", "sans-serif"],
-        sans: ['"Hanken Grotesk"', "system-ui", "sans-serif"],
-        // Quiet serif reserved for the wordmark and select accents
-        serif: ['"Source Serif 4"', "Georgia", "serif"],
+        // Clean editorial serif for headings (even, upright letterforms)
+        display: ['"Lora"', "Georgia", "serif"],
+        // Clean sans for body / UI
+        sans: ['"Inter"', "system-ui", "sans-serif"],
+        // Serif accents (wordmark, italic highlights) share the display face
+        serif: ['"Lora"', "Georgia", "serif"],
       },
       maxWidth: {
         container: "1280px",
@@ -30,11 +35,12 @@ export default {
         "5xl": "2.75rem",
       },
       boxShadow: {
-        // Soft, warm maroon-tinted shadows — never harsh grey drops
-        soft: "0 10px 32px rgba(94, 17, 24, 0.06)",
-        lift: "0 20px 56px rgba(94, 17, 24, 0.12)",
-        card: "0 1px 3px rgba(94,17,24,0.04), 0 14px 40px rgba(94,17,24,0.06)",
-        glass: "0 12px 40px rgba(94, 17, 24, 0.10)",
+        // Soft, warm charcoal-tinted shadows — never harsh grey drops
+        soft: "0 10px 32px rgba(74, 74, 72, 0.08)",
+        lift: "0 20px 56px rgba(74, 74, 72, 0.14)",
+        card: "0 1px 3px rgba(74,74,72,0.04), 0 14px 40px rgba(74,74,72,0.07)",
+        glow: "0 12px 40px rgba(244, 180, 0, 0.35)",
+        glass: "0 12px 40px rgba(74, 74, 72, 0.10)",
       },
       transitionTimingFunction: {
         "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",

@@ -23,12 +23,12 @@ export default function FeaturedProjects() {
               <span className="eyebrow">{p.eyebrow}</span>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="mt-5 h-display text-section text-brand-maroon">
+              <h2 className="mt-5 h-display text-section text-brand-charcoal">
                 {p.title}
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-5 text-pretty text-body-lg text-brand-maroon/70">
+              <p className="mt-5 text-pretty text-body-lg text-brand-charcoal/70">
                 {p.intro}
               </p>
             </Reveal>

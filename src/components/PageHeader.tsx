@@ -35,13 +35,13 @@ export default function PageHeader({
               </Reveal>
             )}
             <Reveal delay={0.05}>
-              <h1 className="mt-5 h-display text-hero text-brand-maroon">
+              <h1 className="mt-5 h-display text-hero text-brand-charcoal">
                 {renderRich(title)}
               </h1>
             </Reveal>
             {subtitle && (
               <Reveal delay={0.1}>
-                <p className="mt-6 max-w-xl text-pretty text-body-lg text-brand-maroon/70">
+                <p className="mt-6 max-w-xl text-pretty text-body-lg text-brand-charcoal/70">
                   {subtitle}
                 </p>
               </Reveal>

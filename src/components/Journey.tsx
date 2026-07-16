@@ -30,7 +30,7 @@ export default function Journey() {
             viewport={{ once: true, margin: "-120px" }}
             transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformOrigin: "top" }}
-            className="absolute left-4 top-2 h-full w-px bg-gradient-to-b from-brand-cream/70 to-brand-cream/10 sm:left-1/2 sm:-translate-x-1/2"
+            className="absolute left-4 top-2 h-full w-px bg-gradient-to-b from-brand-yellow/70 to-brand-yellow/10 sm:left-1/2 sm:-translate-x-1/2"
           />
 
           <div className="space-y-10 sm:space-y-14">
@@ -45,7 +45,7 @@ export default function Journey() {
                 >
                   {/* node */}
                   <span className="absolute left-4 top-2 z-10 flex h-3.5 w-3.5 -translate-x-1/2 items-center justify-center sm:left-1/2">
-                    <span className="absolute h-3.5 w-3.5 rounded-full bg-brand-cream ring-4 ring-brand-cream/20" />
+                    <span className="absolute h-3.5 w-3.5 rounded-full bg-brand-yellow ring-4 ring-brand-yellow/20" />
                   </span>
 
                   <Reveal direction={left ? "left" : "right"}>
@@ -54,7 +54,7 @@ export default function Journey() {
                         left ? "sm:text-right" : "sm:text-left"
                       }`}
                     >
-                      <span className="font-display text-2xl font-medium text-brand-cream">
+                      <span className="font-display text-lg font-semibold text-brand-yellow">
                         {m.year}
                       </span>
                       <h3 className="mt-2 font-display text-xl font-semibold text-white">

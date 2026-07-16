@@ -23,12 +23,12 @@ export default function TrustBand() {
             <span className="eyebrow justify-center">{b.eyebrow}</span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-6 h-display text-statement text-brand-maroon">
+            <h2 className="mt-6 h-display text-statement text-brand-charcoal">
               {b.statement}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mx-auto mt-6 max-w-xl text-pretty text-body-lg text-brand-maroon/70">
+            <p className="mx-auto mt-6 max-w-xl text-pretty text-body-lg text-brand-charcoal/70">
               {b.support}
             </p>
           </Reveal>
@@ -47,14 +47,14 @@ export default function TrustBand() {
               }
             >
               <div className="text-center md:text-left">
-                <p className="font-display text-4xl font-medium tracking-tight text-brand-maroon sm:text-5xl">
+                <p className="font-display text-3xl font-semibold tracking-tight text-brand-charcoal sm:text-4xl">
                   <Counter
                     value={stat.value}
                     suffix={stat.suffix}
-                    className="text-brand-maroon"
+                    className="text-brand-charcoal"
                   />
                 </p>
-                <p className="mt-3 text-sm font-medium leading-snug text-brand-maroon/60">
+                <p className="mt-3 text-sm font-medium leading-snug text-brand-charcoal/60">
                   {stat.label}
                 </p>
               </div>

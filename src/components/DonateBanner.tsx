@@ -40,7 +40,7 @@ export default function DonateBanner({
             <span className="chip-dark">{c.eyebrow}</span>
             <h2 className="mt-6 h-display text-section text-white">
               {c.title}
-              <span className="font-serif italic text-brand-cream"> {c.titleAccent}</span>
+              <span className="font-serif italic text-brand-yellow"> {c.titleAccent}</span>
             </h2>
             <p className="mt-6 max-w-lg text-body-lg text-white/80">
               {c.intro}

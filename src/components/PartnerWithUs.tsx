@@ -31,20 +31,20 @@ export default function PartnerWithUs() {
               <motion.div
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-brand-maroon/10 bg-brand-blush p-8 transition-shadow duration-500 hover:shadow-lift lg:p-9"
+                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-brand-charcoal/10 bg-brand-cream-deep p-8 transition-shadow duration-500 hover:shadow-lift lg:p-9"
               >
-                <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-maroon text-brand-cream">
+                <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-yellow text-brand-ink">
                   <card.Icon size={28} />
                 </span>
-                <h3 className="relative mt-7 font-display text-3xl font-semibold tracking-tight text-brand-maroon">
+                <h3 className="relative mt-7 font-display text-2xl font-semibold tracking-tight text-brand-charcoal">
                   {card.title}
                 </h3>
-                <p className="relative mt-3 flex-1 text-pretty text-[15px] leading-relaxed text-brand-maroon/70">
+                <p className="relative mt-3 flex-1 text-pretty text-[15px] leading-relaxed text-brand-charcoal/70">
                   {card.text}
                 </p>
                 <Link
                   to={card.href}
-                  className="relative mt-7 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-brand-maroon transition-all duration-300 group-hover:gap-3 group-hover:text-brand-maroon"
+                  className="relative mt-7 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-brand-ochre transition-all duration-300 group-hover:gap-3"
                 >
                   {card.cta}
                   <ArrowRight size={16} />

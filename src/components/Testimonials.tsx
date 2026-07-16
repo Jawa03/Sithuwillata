@@ -35,8 +35,8 @@ export default function Testimonials() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-ink via-brand-ink/60 to-brand-ink/10" />
               <div className="relative">
-                <Quote className="text-brand-cream/70" size={40} />
-                <blockquote className="mt-4 font-display text-2xl font-medium leading-snug text-white sm:text-[1.75rem]">
+                <Quote className="text-brand-yellow" size={40} />
+                <blockquote className="mt-4 font-display text-xl font-medium leading-snug text-white sm:text-2xl">
                   {lead.quote}
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3">
@@ -60,24 +60,24 @@ export default function Testimonials() {
                 <motion.figure
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex h-full flex-col rounded-3xl border border-brand-maroon/5 bg-white p-8 shadow-card"
+                  className="flex h-full flex-col rounded-3xl border border-brand-charcoal/5 bg-white p-8 shadow-card"
                 >
-                  <Quote className="text-brand-maroon/50" size={32} />
-                  <blockquote className="mt-3 flex-1 text-pretty text-lg font-medium leading-relaxed text-brand-maroon/85">
+                  <Quote className="text-brand-yellow" size={32} />
+                  <blockquote className="mt-3 flex-1 text-pretty text-base font-medium leading-relaxed text-brand-charcoal/85">
                     {item.quote}
                   </blockquote>
                   <figcaption className="mt-6 flex items-center gap-4">
                     <span
                       aria-hidden="true"
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-maroon/15 font-display text-lg font-semibold text-brand-maroon"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-yellow/25 font-display text-lg font-semibold text-brand-ochre"
                     >
                       {item.name.charAt(0)}
                     </span>
                     <span>
-                      <span className="block text-sm font-semibold text-brand-maroon">
+                      <span className="block text-sm font-semibold text-brand-charcoal">
                         {item.name}
                       </span>
-                      <span className="block text-xs text-brand-maroon/60">
+                      <span className="block text-xs text-brand-charcoal/60">
                         {item.role}
                       </span>
                     </span>

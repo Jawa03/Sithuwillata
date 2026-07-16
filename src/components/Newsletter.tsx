@@ -30,10 +30,10 @@ export default function Newsletter() {
     <section id="newsletter" className="scroll-mt-24 bg-brand-cream section">
       <div className="container-x">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-brand-maroon px-6 py-12 sm:px-14 sm:py-16 lg:px-20">
+          <div className="relative overflow-hidden rounded-[2rem] wash-dark px-6 py-12 sm:px-14 sm:py-16 lg:px-20">
             <div className="relative grid items-center gap-10 lg:grid-cols-2">
               <div>
-                <h2 className="text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-brand-cream sm:text-5xl">
+                <h2 className="text-balance font-display text-3xl font-semibold leading-[1.15] tracking-tight text-brand-cream sm:text-4xl">
                   {t.newsletter.heading}
                 </h2>
                 <p className="mt-5 max-w-md text-body-lg text-brand-cream/70">
@@ -46,7 +46,7 @@ export default function Newsletter() {
                   <div className="animate-fade-up rounded-3xl bg-brand-ink px-8 py-10 text-center">
                     <span
                       aria-hidden="true"
-                      className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-cream/15 text-brand-cream"
+                      className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-yellow/20 text-brand-yellow"
                     >
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                         <path
@@ -82,7 +82,7 @@ export default function Newsletter() {
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
                         placeholder={t.newsletter.firstName}
-                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-maroon placeholder:text-brand-maroon/50 focus:outline-none focus:ring-2 focus:ring-brand-maroon"
+                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
                       />
                       <label className="sr-only" htmlFor="newsletter-email">
                         {t.newsletter.email}
@@ -95,20 +95,20 @@ export default function Newsletter() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t.newsletter.email}
-                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-maroon placeholder:text-brand-maroon/50 focus:outline-none focus:ring-2 focus:ring-brand-maroon"
+                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={status === "sending"}
-                      className="btn-dark mt-3 w-full text-base"
+                      className="btn-primary mt-3 w-full text-base"
                     >
                       {status === "sending" ? "Subscribing…" : t.newsletter.subscribe}
                     </button>
                     {status === "error" && (
                       <p
                         role="alert"
-                        className="mt-3 rounded-2xl bg-brand-maroon/5 px-4 py-3 text-center text-sm font-medium text-brand-maroon"
+                        className="mt-3 rounded-2xl bg-brand-charcoal/5 px-4 py-3 text-center text-sm font-medium text-brand-charcoal"
                       >
                         Something went wrong. Please try again in a moment.
                       </p>

@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import PageHeader from "../components/PageHeader";
-import Reveal from "../components/Reveal";
 import DonateBanner from "../components/DonateBanner";
 import { useLanguage } from "../i18n";
 import { useContent } from "../content";
@@ -10,14 +9,20 @@ import { Close } from "../components/icons";
 export default function Gallery() {
   const { t } = useLanguage();
   const { gallery } = useContent();
+  const shouldReduceMotion = useReducedMotion();
   const [index, setIndex] = useState<number | null>(null);
+  // +1 when moving to the next image, -1 for the previous — drives the
+  // slide direction inside the lightbox.
+  const [direction, setDirection] = useState(0);
 
   const close = useCallback(() => setIndex(null), []);
   const go = useCallback(
-    (dir: number) =>
+    (dir: number) => {
+      setDirection(dir);
       setIndex((i) =>
         i === null ? i : (i + dir + gallery.length) % gallery.length
-      ),
+      );
+    },
     [gallery.length]
   );
 
@@ -48,21 +53,41 @@ export default function Gallery() {
       <section className="bg-white section-tight">
         <div className="container-x">
           {gallery.length === 0 ? (
-            <div className="mx-auto max-w-md rounded-3xl border border-dashed border-brand-maroon/15 bg-brand-cream/60 px-8 py-16 text-center">
-              <p className="font-display text-xl font-semibold text-brand-maroon">
+            <div className="mx-auto max-w-md rounded-3xl border border-dashed border-brand-charcoal/15 bg-brand-cream/60 px-8 py-16 text-center">
+              <p className="font-display text-xl font-semibold text-brand-charcoal">
                 Photos on the way
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-brand-maroon/70">
+              <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/70">
                 We're gathering moments from our latest visits. Check back soon.
               </p>
             </div>
           ) : (
             <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5 [&>*]:break-inside-avoid">
               {gallery.map((img, i) => (
-                <Reveal key={`${img.src}-${i}`} delay={(i % 3) * 0.06}>
-                  <figure
-                    onClick={() => setIndex(i)}
-                    className="group relative cursor-pointer overflow-hidden rounded-2xl border border-brand-maroon/5 bg-brand-cream-deep shadow-card"
+                <motion.div
+                  key={`${img.src}-${i}`}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: 32, scale: 0.97 }
+                  }
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 90,
+                    damping: 16,
+                    delay: (i % 3) * 0.08,
+                  }}
+                >
+                  <motion.figure
+                    onClick={() => {
+                      setDirection(0);
+                      setIndex(i);
+                    }}
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    className="group relative cursor-pointer overflow-hidden rounded-2xl border border-brand-charcoal/5 bg-brand-cream-deep shadow-card transition-shadow duration-500 hover:shadow-lift"
                   >
                     <img
                       src={img.src}
@@ -73,7 +98,7 @@ export default function Gallery() {
                     />
                     <div className="absolute inset-0 bg-brand-ink/0 transition-colors duration-300 group-hover:bg-brand-ink/15" />
                     {/* zoom cue */}
-                    <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-brand-maroon opacity-0 shadow-soft backdrop-blur transition-all duration-300 group-hover:opacity-100">
+                    <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-brand-charcoal opacity-0 shadow-soft backdrop-blur transition-all duration-300 group-hover:opacity-100">
                       <ExpandIcon />
                     </span>
                     {img.caption && (
@@ -81,8 +106,8 @@ export default function Gallery() {
                         {img.caption}
                       </figcaption>
                     )}
-                  </figure>
-                </Reveal>
+                  </motion.figure>
+                </motion.div>
               ))}
             </div>
           )}
@@ -134,25 +159,48 @@ export default function Gallery() {
               <ArrowIcon dir="right" />
             </button>
 
-            <motion.figure
-              key={gallery[index].src}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[86vh] w-full max-w-4xl"
-            >
-              <img
-                src={gallery[index].src}
-                alt={gallery[index].caption}
-                className="mx-auto max-h-[76vh] w-auto rounded-2xl object-contain shadow-lift"
-              />
-              {gallery[index].caption && (
-                <figcaption className="mt-4 text-center text-sm font-medium text-white/80">
-                  {gallery[index].caption}
-                </figcaption>
-              )}
-            </motion.figure>
+            <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+              <motion.figure
+                key={gallery[index].src}
+                custom={direction}
+                variants={{
+                  enter: (dir: number) =>
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: dir * 64, scale: 0.96 },
+                  center: { opacity: 1, x: 0, scale: 1 },
+                  exit: (dir: number) =>
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: dir * -64, scale: 0.96 },
+                }}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-[86vh] w-full max-w-4xl"
+              >
+                <img
+                  src={gallery[index].src}
+                  alt={gallery[index].caption}
+                  className="mx-auto max-h-[76vh] w-auto rounded-2xl object-contain shadow-lift"
+                />
+                {gallery[index].caption && (
+                  <motion.figcaption
+                    initial={shouldReduceMotion ? undefined : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: 0.15 }}
+                    className="mt-4 text-center text-sm font-medium text-white/80"
+                  >
+                    {gallery[index].caption}
+                    <span className="mt-1 block text-xs text-white/50">
+                      {index + 1} / {gallery.length}
+                    </span>
+                  </motion.figcaption>
+                )}
+              </motion.figure>
+            </AnimatePresence>
           </motion.div>
         )}
       </AnimatePresence>

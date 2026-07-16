@@ -23,9 +23,9 @@ export default function Logo({
   className = "",
 }: LogoProps) {
   const { t } = useLanguage();
-  const titleColor = variant === "light" ? "text-white" : "text-brand-maroon";
+  const titleColor = variant === "light" ? "text-white" : "text-brand-charcoal";
   const subColor =
-    variant === "light" ? "text-white/70" : "text-brand-maroon/60";
+    variant === "light" ? "text-white/70" : "text-brand-charcoal/60";
 
   return (
     <Link

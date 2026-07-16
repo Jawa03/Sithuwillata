@@ -37,7 +37,7 @@ export default function SectionHeading({
       <Reveal delay={0.05}>
         <h2
           className={`mt-5 h-display text-section ${
-            isLight ? "text-white" : "text-brand-maroon"
+            isLight ? "text-white" : "text-brand-charcoal"
           }`}
         >
           {typeof title === "string" ? renderRich(title) : title}
@@ -48,7 +48,7 @@ export default function SectionHeading({
           <p
             className={`mt-6 text-pretty text-body-lg ${
               align === "center" ? "mx-auto max-w-xl" : "max-w-xl"
-            } ${isLight ? "text-white/75" : "text-brand-maroon/70"}`}
+            } ${isLight ? "text-white/75" : "text-brand-charcoal/70"}`}
           >
             {renderRich(intro)}
           </p>

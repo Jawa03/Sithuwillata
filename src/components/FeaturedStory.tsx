@@ -19,10 +19,10 @@ export default function FeaturedStory() {
               </span>
             </Reveal>
             <Reveal delay={0.05}>
-              <Quote className="mt-6 text-brand-maroon/30" size={48} />
+              <Quote className="mt-6 text-brand-yellow" size={48} />
             </Reveal>
             <Reveal delay={0.1}>
-              <blockquote className="mt-2 font-display text-3xl font-medium leading-[1.25] tracking-tight text-brand-maroon sm:text-4xl lg:text-[2.7rem]">
+              <blockquote className="mt-2 font-display text-2xl font-medium leading-[1.3] tracking-tight text-brand-charcoal sm:text-3xl">
                 {story.quote}
               </blockquote>
             </Reveal>
@@ -30,14 +30,14 @@ export default function FeaturedStory() {
             <Reveal delay={0.18}>
               <div className="mt-8 flex items-center gap-4">
                 <div>
-                  <p className="text-base font-semibold text-brand-maroon">{story.name}</p>
-                  <p className="text-sm text-brand-maroon/60">{story.place}</p>
+                  <p className="text-base font-semibold text-brand-charcoal">{story.name}</p>
+                  <p className="text-sm text-brand-charcoal/60">{story.place}</p>
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.24}>
-              <p className="mt-8 max-w-lg text-body-lg text-brand-maroon/70">
+              <p className="mt-8 max-w-lg text-body-lg text-brand-charcoal/70">
                 {story.body}
               </p>
             </Reveal>

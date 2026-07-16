@@ -44,7 +44,7 @@ export default function Admin() {
   if (authed === null) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-brand-cream">
-        <p className="text-sm text-brand-maroon/50">Loading…</p>
+        <p className="text-sm text-brand-charcoal/50">Loading…</p>
       </div>
     );
   }
@@ -86,12 +86,12 @@ function Login({ onSuccess }: { onSuccess: () => void }) {
         </div>
         <form
           onSubmit={submit}
-          className="rounded-3xl border border-brand-maroon/5 bg-white p-8 shadow-[0_24px_60px_rgba(74,74,72,0.1)]"
+          className="rounded-3xl border border-brand-charcoal/5 bg-white p-8 shadow-[0_24px_60px_rgba(74,74,72,0.1)]"
         >
-          <h1 className="font-display text-2xl font-semibold text-brand-maroon">
+          <h1 className="font-display text-2xl font-semibold text-brand-charcoal">
             Content Manager
           </h1>
-          <p className="mt-1 text-sm text-brand-maroon/55">
+          <p className="mt-1 text-sm text-brand-charcoal/55">
             Sign in to update the website.
           </p>
           <div className="mt-6 space-y-4">
@@ -119,7 +119,7 @@ function Login({ onSuccess }: { onSuccess: () => void }) {
           </button>
         </form>
         <p className="mt-6 text-center text-sm">
-          <Link to="/" className="text-brand-maroon/50 hover:text-brand-maroon">
+          <Link to="/" className="text-brand-charcoal/50 hover:text-brand-charcoal">
             ← Back to website
           </Link>
         </p>
@@ -180,19 +180,19 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   return (
     <div className="min-h-screen bg-brand-cream">
       {/* Top bar */}
-      <header className="sticky top-0 z-40 border-b border-brand-maroon/10 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-brand-charcoal/10 bg-white/95 backdrop-blur">
         <div className="container-x flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Logo showText={false} />
             <div className="leading-tight">
-              <p className="text-sm font-bold text-brand-maroon">Content Manager</p>
-              <p className="text-[11px] text-brand-maroon/50">Sithuwillata Athwalak</p>
+              <p className="text-sm font-bold text-brand-charcoal">Content Manager</p>
+              <p className="text-[11px] text-brand-charcoal/50">Sithuwillata Athwalak</p>
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               to="/"
-              className="hidden rounded-full px-4 py-2 text-sm font-medium text-brand-maroon/70 hover:text-brand-maroon sm:block"
+              className="hidden rounded-full px-4 py-2 text-sm font-medium text-brand-charcoal/70 hover:text-brand-charcoal sm:block"
             >
               View website
             </Link>
@@ -207,7 +207,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             )}
             <button
               onClick={logout}
-              className="rounded-full border border-brand-maroon/15 px-4 py-2 text-xs font-semibold text-brand-maroon hover:bg-brand-cream"
+              className="rounded-full border border-brand-charcoal/15 px-4 py-2 text-xs font-semibold text-brand-charcoal hover:bg-brand-cream"
             >
               Sign out
             </button>
@@ -221,8 +221,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
               onClick={() => setTab(t.id)}
               className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors ${
                 tab === t.id
-                  ? "border-brand-maroon text-brand-maroon"
-                  : "border-transparent text-brand-maroon/50 hover:text-brand-maroon"
+                  ? "border-brand-charcoal text-brand-charcoal"
+                  : "border-transparent text-brand-charcoal/50 hover:text-brand-charcoal"
               }`}
             >
               {t.label}
@@ -245,7 +245,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
         )}
 
         {!content && isContentTab ? (
-          <p className="text-sm text-brand-maroon/50">Loading content…</p>
+          <p className="text-sm text-brand-charcoal/50">Loading content…</p>
         ) : (
           <>
             {tab === "hero" && content && (
@@ -275,8 +275,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
 function SectionIntro({ title, text }: { title: string; text: string }) {
   return (
     <div className="mb-6">
-      <h2 className="font-display text-2xl font-semibold text-brand-maroon">{title}</h2>
-      <p className="mt-1 text-sm text-brand-maroon/55">{text}</p>
+      <h2 className="font-display text-2xl font-semibold text-brand-charcoal">{title}</h2>
+      <p className="mt-1 text-sm text-brand-charcoal/55">{text}</p>
     </div>
   );
 }
@@ -297,7 +297,7 @@ function HeroEditor({
         title="Home hero"
         text="The big headline on the home page. Wrap a phrase in **double asterisks** in the subtitle to bold it."
       />
-      <div className="space-y-4 rounded-2xl border border-brand-maroon/10 bg-white p-6">
+      <div className="space-y-4 rounded-2xl border border-brand-charcoal/10 bg-white p-6">
         <Field label="Badge (small pill above the headline)">
           <TextInput value={hero.badge} onChange={(e) => set({ badge: e.target.value })} />
         </Field>
@@ -510,7 +510,7 @@ function StoryEditor({
         title="Featured story"
         text="The quote and photo shown on the Impact page."
       />
-      <div className="space-y-4 rounded-2xl border border-brand-maroon/10 bg-white p-6">
+      <div className="space-y-4 rounded-2xl border border-brand-charcoal/10 bg-white p-6">
         <Field label="Quote">
           <TextArea value={story.quote} onChange={(e) => set({ quote: e.target.value })} />
         </Field>
@@ -556,16 +556,16 @@ function SubscribersPanel() {
         text="People who signed up through the “Follow Our Journey” form on the home page."
       />
       {error && <p className="text-sm font-medium text-red-600">{error}</p>}
-      {!subs && !error && <p className="text-sm text-brand-maroon/50">Loading…</p>}
+      {!subs && !error && <p className="text-sm text-brand-charcoal/50">Loading…</p>}
       {subs && subs.length === 0 && (
-        <p className="rounded-2xl border border-brand-maroon/10 bg-white p-6 text-sm text-brand-maroon/55">
+        <p className="rounded-2xl border border-brand-charcoal/10 bg-white p-6 text-sm text-brand-charcoal/55">
           No subscribers yet.
         </p>
       )}
       {subs && subs.length > 0 && (
-        <div className="overflow-hidden rounded-2xl border border-brand-maroon/10 bg-white">
+        <div className="overflow-hidden rounded-2xl border border-brand-charcoal/10 bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="bg-brand-cream text-xs uppercase tracking-wider text-brand-maroon/50">
+            <thead className="bg-brand-cream text-xs uppercase tracking-wider text-brand-charcoal/50">
               <tr>
                 <th className="px-5 py-3 font-semibold">Name</th>
                 <th className="px-5 py-3 font-semibold">Email</th>
@@ -574,10 +574,10 @@ function SubscribersPanel() {
             </thead>
             <tbody>
               {subs.map((s, i) => (
-                <tr key={i} className="border-t border-brand-maroon/5">
+                <tr key={i} className="border-t border-brand-charcoal/5">
                   <td className="px-5 py-3">{s.firstName || "—"}</td>
                   <td className="px-5 py-3">{s.email}</td>
-                  <td className="px-5 py-3 text-brand-maroon/55">
+                  <td className="px-5 py-3 text-brand-charcoal/55">
                     {new Date(s.date).toLocaleDateString()}
                   </td>
                 </tr>
@@ -623,7 +623,7 @@ function SettingsPanel() {
   return (
     <div>
       <SectionIntro title="Settings" text="Change the password you use to sign in here." />
-      <form onSubmit={submit} className="max-w-md space-y-4 rounded-2xl border border-brand-maroon/10 bg-white p-6">
+      <form onSubmit={submit} className="max-w-md space-y-4 rounded-2xl border border-brand-charcoal/10 bg-white p-6">
         <Field label="Current password">
           <TextInput
             type="password"

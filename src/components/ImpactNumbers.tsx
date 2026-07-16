@@ -35,10 +35,10 @@ export default function ImpactNumbers() {
                   className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 ease-out-expo group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-ink via-brand-ink/60 to-transparent" />
-                <p className="relative text-sm font-semibold uppercase tracking-[0.2em] text-brand-cream/80">
+                <p className="relative text-sm font-semibold uppercase tracking-[0.16em] text-brand-cream/80">
                   {lead.label}
                 </p>
-                <p className="relative font-display text-7xl font-medium tracking-tight text-white sm:text-8xl">
+                <p className="relative font-display text-5xl font-semibold tracking-tight text-brand-yellow sm:text-6xl">
                   <Counter value={lead.value} suffix={lead.suffix} />
                 </p>
               </div>
@@ -49,11 +49,11 @@ export default function ImpactNumbers() {
           <RevealGroup className="grid grid-cols-2 gap-5 sm:gap-6">
             {rest.map((stat) => (
               <RevealItem key={stat.label} className="h-full">
-                <div className="group relative flex h-full min-h-[130px] flex-col justify-between overflow-hidden rounded-3xl border border-brand-maroon/5 bg-brand-cream p-6 shadow-soft sm:p-7">
-                  <p className="font-display text-4xl font-medium tracking-tight text-brand-maroon sm:text-5xl">
+                <div className="group relative flex h-full min-h-[130px] flex-col justify-between overflow-hidden rounded-3xl border border-brand-charcoal/5 bg-brand-cream p-6 shadow-soft sm:p-7">
+                  <p className="font-display text-3xl font-semibold tracking-tight text-brand-charcoal sm:text-4xl">
                     <Counter value={stat.value} suffix={stat.suffix} />
                   </p>
-                  <p className="mt-2 text-sm font-medium leading-snug text-brand-maroon/60">
+                  <p className="mt-2 text-sm font-medium leading-snug text-brand-charcoal/60">
                     {stat.label}
                   </p>
                 </div>

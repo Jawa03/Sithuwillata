@@ -99,7 +99,7 @@ export default function Hero() {
               className="mt-6 h-display text-hero text-white"
             >
               {hero.titlePre}
-              <span className="font-serif italic text-brand-cream">
+              <span className="font-serif italic text-brand-yellow">
                 {hero.titleAccent}
               </span>
             </motion.h1>

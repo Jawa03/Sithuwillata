@@ -39,23 +39,23 @@ export default function Districts() {
                      C54 119 61 111 66 104 C71 96 73 86 74 77
                      C75 71 73 66 72 61 C70 52 66 42 62 35
                      C58 28 52 20 48 15 C45 11 41 6 38 4 Z"
-                  fill="#5E1118"
+                  fill="#4A4A48"
                   fillOpacity="0.07"
-                  stroke="#5E1118"
+                  stroke="#4A4A48"
                   strokeWidth="0.8"
                   strokeOpacity="0.35"
                   strokeLinejoin="round"
                 />
                 {nodes.map((n) => (
                   <g key={n.label}>
-                    <circle cx={n.x} cy={n.y} r="4" fill="#5E1118" opacity="0.15" />
-                    <circle cx={n.x} cy={n.y} r="1.9" fill="#5E1118" />
+                    <circle cx={n.x} cy={n.y} r="4" fill="#F4B400" opacity="0.3" />
+                    <circle cx={n.x} cy={n.y} r="1.9" fill="#D99A00" />
                     <text
                       x={n.labelX}
                       y={n.labelY}
                       fontSize="4.2"
                       fontWeight="600"
-                      fill="#5E1118"
+                      fill="#4A4A48"
                       fillOpacity="0.75"
                       textAnchor={n.anchor}
                     >
@@ -81,16 +81,16 @@ export default function Districts() {
                   <motion.div
                     whileHover={{ y: -4 }}
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex items-start gap-4 rounded-2xl border border-brand-maroon/5 bg-white p-5 shadow-soft"
+                    className="flex items-start gap-4 rounded-2xl border border-brand-charcoal/5 bg-white p-5 shadow-soft"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-maroon/15 text-brand-maroon-deep">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow/20 text-brand-ochre">
                       <MapPin size={18} />
                     </span>
                     <span>
-                      <span className="block font-display text-lg font-semibold text-brand-maroon">
+                      <span className="block font-display text-lg font-semibold text-brand-charcoal">
                         {dist.name}
                       </span>
-                      <span className="mt-0.5 block text-sm text-brand-maroon/60">
+                      <span className="mt-0.5 block text-sm text-brand-charcoal/60">
                         {dist.detail}
                       </span>
                     </span>
