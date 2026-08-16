@@ -21,7 +21,7 @@ export default function Navbar() {
   }));
   const getInvolved = GET_INVOLVED_ICONS.map((Icon, i) => ({
     Icon,
-    href: "/#partner",
+    href: t.nav.getInvolved[i].title === "Volunteer" ? "/volunteer" : "/#partner",
     monetary: GET_INVOLVED_MONETARY[i],
     title: t.nav.getInvolved[i].title,
     desc: t.nav.getInvolved[i].desc,

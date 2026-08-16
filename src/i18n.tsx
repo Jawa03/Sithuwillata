@@ -180,7 +180,7 @@ export const translations = {
           title: "School Supply Drive",
           place: "Pettah Market, Colombo",
           text: "Sourcing books, stationery and colour pencils in bulk to assemble ready-to-learn kits for children starting the new term.",
-          image: "/images/prep/prep-sorting-supplies.jpg",
+          image: "/images/prep/prep-rural-handover-new.jpg",
         },
         {
           tag: "Ongoing",
@@ -194,7 +194,7 @@ export const translations = {
           title: "Stationery Sourcing Run",
           place: "Pettah, Colombo",
           text: "A full day in the market choosing the right supplies: crayons, exercise books and pencil cases children are proud to carry.",
-          image: "/images/prep/prep-market-counter.jpg",
+          image: "/images/prep/prep-pettah-market-new.jpg",
         },
         {
           tag: "Completed",
@@ -224,15 +224,15 @@ export const translations = {
       subtitle:
         "Straight from our camera rolls: haggling in the Pettah market, packing late at the hub, and stacking the finished kits for the road.",
       images: [
-        { src: "/images/prep/prep-sorting-supplies.jpg", caption: "Sorting school supplies for each child" },
+        { src: "/images/prep/prep-rural-handover-new.jpg", caption: "Sorting school supplies for each child" },
         { src: "/images/prep/prep-night-packing.jpg", caption: "Packing late into the night" },
-        { src: "/images/prep/prep-market-counter.jpg", caption: "Sourcing stationery in the Pettah market" },
+        { src: "/images/prep/prep-pettah-market-new.jpg", caption: "Sourcing stationery in the Pettah market" },
         { src: "/images/prep/prep-wrapping-parcels.jpg", caption: "Wrapping parcels by hand" },
         { src: "/images/prep/prep-packing-green.jpg", caption: "Every kit checked and counted" },
         { src: "/images/prep/prep-trolley-supplies.jpg", caption: "Books and supplies ready to move" },
         { src: "/images/prep/prep-market-stall.jpg", caption: "Choosing the right supplies" },
         { src: "/images/prep/prep-pettah-street.jpg", caption: "Carrying donations through Colombo" },
-        { src: "/images/prep/prep-boy-wrapping.jpg", caption: "A volunteer wraps the finished parcels" },
+        { src: "/images/prep/prep-packing-hall-new.jpg", caption: "A volunteer wraps the finished parcels" },
         { src: "/images/prep/prep-books-box.jpg", caption: "Boxed and labelled for delivery" },
         { src: "/images/prep/prep-shopping.jpg", caption: "Picking out colour pencils and crayons" },
         { src: "/images/prep/prep-pencil-cases.jpg", caption: "Pencil cases children are proud to carry" },
@@ -244,7 +244,7 @@ export const translations = {
     ctaAccent: "we create change.",
     getInvolved: "Get Involved",
     columns: [
-      { title: "Meet Us", links: ["About Us", "Team", "Contact"] },
+      { title: "Meet Us", links: ["About Us", "Team"] },
       {
         title: "Learn More",
         links: ["Impact", "Projects", "Gallery", "Stories"],
@@ -265,6 +265,40 @@ export const translations = {
       "Fund the supplies, join a packing night, or ride along on a delivery. Every kit that reaches a classroom starts with someone deciding to pitch in.",
     donate: "Donate Now",
     volunteer: "Volunteer With Us",
+  },
+  volunteerPage: {
+    title: "Volunteer With Us",
+    subtitle:
+      "Share a few details and we’ll draft an email to the team at suhamunthasir92@gmail.com so your application goes straight through.",
+    intro:
+      "We’re always glad to hear from people who want to pack, deliver, organise, photograph, or simply lend a hand where it matters most.",
+    fields: {
+      fullName: "Full Name",
+      email: "Email Address",
+      phone: "Phone / WhatsApp",
+      location: "City / District",
+      helpType: "How would you like to help?",
+      availability: "Availability",
+      experience: "Relevant skills or experience",
+      message: "A short note about why you’d like to volunteer",
+    },
+    options: {
+      helpType: [
+        "Packing and wrapping",
+        "School deliveries",
+        "Fundraising and outreach",
+        "Photography / media",
+        "General volunteer support",
+      ],
+      availability: [
+        "Weekdays",
+        "Weekends",
+        "Evenings",
+        "Flexible",
+      ],
+    },
+    submit: "Email My Application",
+    note: "This opens your email app with the form details filled in and addressed to suhamunthasir92@gmail.com.",
   },
   // No payment gateway. Every gift moves by direct bank transfer, and this
   // is the detail sheet the "Donate" buttons across the site open.
@@ -341,7 +375,7 @@ export const translations = {
           "Receiving school supplies gave me the confidence to begin the new term with hope. I felt like someone believed in me.",
         name: "Nimasha",
         role: "Student, Grade 6",
-        image: "/images/prep/prep-boy-wrapping.jpg",
+        image: "/images/prep/prep-packing-hall-new.jpg",
       },
       {
         quote:
@@ -355,7 +389,7 @@ export const translations = {
           "With a complete set of supplies, my students walk into class ready to learn. It changes how they see school.",
         name: "Mrs. Perera",
         role: "Teacher, rural district",
-        image: "/images/prep/prep-sorting-supplies.jpg",
+        image: "/images/prep/prep-rural-handover-new.jpg",
       },
     ],
   },

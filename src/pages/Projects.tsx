@@ -39,7 +39,7 @@ export default function Projects() {
       <PageHeader
         title={t.pages.projects.title}
         subtitle={t.pages.projects.subtitle}
-        image="/images/prep/prep-sorting-supplies.jpg"
+        image="/images/prep/prep-rural-handover-new.jpg"
       />
 
       <section className="bg-white section-tight">

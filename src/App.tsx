@@ -6,6 +6,7 @@ import Impact from "./pages/Impact";
 import Projects from "./pages/Projects";
 import About from "./pages/About";
 import Gallery from "./pages/Gallery";
+import Volunteer from "./pages/Volunteer";
 import { LanguageProvider } from "./i18n";
 import { ContentProvider } from "./content";
 
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="projects" element={<Projects />} />
             <Route path="about" element={<About />} />
             <Route path="gallery" element={<Gallery />} />
+            <Route path="volunteer" element={<Volunteer />} />
             <Route path="*" element={<Home />} />
           </Route>
         </Routes>

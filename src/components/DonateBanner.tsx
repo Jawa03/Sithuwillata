@@ -11,7 +11,7 @@ import { ArrowRight } from "./icons";
  * donate / volunteer funnel present without feeling pushy.
  */
 export default function DonateBanner({
-  image = "/images/prep/prep-boy-wrapping.jpg",
+  image = "/images/prep/prep-packing-hall-new.jpg",
 }: {
   image?: string;
 }) {
@@ -62,7 +62,7 @@ export default function DonateBanner({
                 {c.donate}
                 <ArrowRight />
               </button>
-              <Link to="/#partner" className="btn-ghost-light text-base">
+              <Link to="/volunteer" className="btn-ghost-light text-base">
                 {c.volunteer}
               </Link>
             </div>

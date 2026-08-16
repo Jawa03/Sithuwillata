@@ -11,7 +11,7 @@ const HERO_SLIDE_INTERVAL_MS = 6500;
 // The charity's own photos, never hotlinked third-party imagery.
 const HERO_SLIDES = [
   {
-    src: "/images/prep/prep-sorting-supplies.jpg",
+    src: "/images/prep/prep-rural-handover-new.jpg",
     objectPosition: "center 68%",
   },
   {

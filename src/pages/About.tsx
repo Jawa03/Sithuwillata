@@ -12,7 +12,7 @@ export default function About() {
       <PageHeader
         title={t.pages.about.title}
         subtitle={t.pages.about.subtitle}
-        image="/images/prep/prep-boy-wrapping.jpg"
+        image="/images/prep/prep-packing-hall-new.jpg"
       />
       <AboutMission />
       <ImpactModel />

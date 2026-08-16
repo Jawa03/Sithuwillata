@@ -17,16 +17,27 @@ const LINK_MAP: Record<string, string> = {
   Gallery: "/gallery",
   Stories: "/impact",
   Donate: "/#partner",
-  Volunteer: "/#partner",
+  Volunteer: "/volunteer",
   "Sponsor Supplies": "/#partner",
   "Partner With Us": "/#partner",
 };
 
 const SOCIALS = [
-  { name: "Instagram", icon: InstagramIcon },
-  { name: "Facebook", icon: FacebookIcon },
-  { name: "TikTok", icon: TikTokIcon },
-  { name: "YouTube", icon: YouTubeIcon },
+  {
+    name: "Instagram",
+    icon: InstagramIcon,
+    href: "https://www.instagram.com/sithuwillata_athwalak?igsh=MWljdGo1aHdiNXQ0cQ==",
+  },
+  {
+    name: "Facebook",
+    icon: FacebookIcon,
+    href: "https://web.facebook.com/Togetherforonepurpose/?_rdc=1&_rdr#",
+  },
+  {
+    name: "WhatsApp",
+    icon: WhatsAppIcon,
+    href: "https://wa.me/94767788238",
+  },
 ];
 
 export default function Footer() {
@@ -48,7 +59,9 @@ export default function Footer() {
               {SOCIALS.map((s) => (
                 <a
                   key={s.name}
-                  href="#"
+                  href={s.href}
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel={s.href.startsWith("http") ? "noreferrer" : undefined}
                   aria-label={s.name}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 hover:bg-brand-yellow hover:text-brand-ink focus-visible:ring-offset-brand-ink"
                 >
@@ -122,17 +135,10 @@ function FacebookIcon() {
     </svg>
   );
 }
-function TikTokIcon() {
+function WhatsAppIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M16 3c.3 2.2 1.6 3.7 3.8 3.9V10c-1.4 0-2.7-.4-3.8-1.1v5.6c0 3.2-2.4 5.5-5.4 5.5-2.9 0-5.1-2.3-5.1-5.1 0-3 2.5-5.2 5.7-4.9v3.1c-.4-.1-.8-.2-1.2-.2-1.2 0-2.2 1-2.2 2.1 0 1.2 1 2.1 2.1 2.1 1.3 0 2.3-1 2.3-2.6V3H16z" />
-    </svg>
-  );
-}
-function YouTubeIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M21.6 8.2c-.2-1.1-.9-1.8-2-2C17.8 6 12 6 12 6s-5.8 0-7.6.2c-1.1.2-1.8.9-2 2C2.2 9.9 2.2 12 2.2 12s0 2.1.2 3.8c.2 1.1.9 1.8 2 2C6.2 18 12 18 12 18s5.8 0 7.6-.2c1.1-.2 1.8-.9 2-2 .2-1.7.2-3.8.2-3.8s0-2.1-.4-3.8zM10 15V9l5 3-5 3z" />
+      <path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.3 0-2.6-.3-3.7-1l-.3-.2-2.9.8.8-2.8-.2-.3A8.3 8.3 0 1 1 12 20.2zm4.7-6c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.6.1l-.7.8c-.1.1-.2.2-.4.1-.2-.1-.8-.3-1.4-.9a5.5 5.5 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.3-.4c.1-.1.1-.3.2-.4.1-.1 0-.3 0-.4l-.6-1.5c-.2-.4-.3-.4-.5-.4h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.1 1.5 2.5 3.9 3.5.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.3-.6 1.5-1.1.2-.5.2-1 .2-1.1 0-.1-.1-.2-.3-.3z" />
     </svg>
   );
 }

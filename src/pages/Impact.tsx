@@ -15,7 +15,7 @@ export default function Impact() {
       <PageHeader
         title={t.pages.impact.title}
         subtitle={t.pages.impact.subtitle}
-        image="/images/prep/prep-market-counter.jpg"
+        image="/images/prep/prep-pettah-market-new.jpg"
       />
       <ImpactNumbers />
       <CoreProcess />

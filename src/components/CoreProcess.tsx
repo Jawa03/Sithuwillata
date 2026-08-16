@@ -6,7 +6,7 @@ import { useLanguage } from "../i18n";
 // The charity's own photos, matched to each step of the process.
 const STEP_META = [
   { no: "01", image: "/images/prep/prep-pettah-street.jpg" },
-  { no: "02", image: "/images/prep/prep-market-counter.jpg" },
+  { no: "02", image: "/images/prep/prep-pettah-market-new.jpg" },
   { no: "03", image: "/images/prep/prep-trolley-supplies.jpg" },
 ];
 

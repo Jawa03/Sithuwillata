@@ -8,7 +8,7 @@ import { Heart, Hand, Users, ArrowRight } from "./icons";
 
 const CARD_META = [
   { id: "donate", href: "/#contact", Icon: Heart },
-  { id: "volunteer", href: "/#contact", Icon: Hand },
+  { id: "volunteer", href: "/volunteer", Icon: Hand },
   { id: "partner", href: "/#contact", Icon: Users },
 ];
 
