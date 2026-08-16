@@ -25,7 +25,7 @@ export default function Logo({
   const { t } = useLanguage();
   const titleColor = variant === "light" ? "text-white" : "text-brand-charcoal";
   const subColor =
-    variant === "light" ? "text-white/70" : "text-brand-charcoal/60";
+    variant === "light" ? "text-white/70" : "text-brand-charcoal/75";
 
   return (
     <Link
@@ -34,7 +34,7 @@ export default function Logo({
       aria-label="Sithuwillata Athwalak home"
     >
       <span
-        className={`flex shrink-0 items-center justify-center transition-transform duration-500 ease-out-expo group-hover:-rotate-6 ${
+        className={`flex shrink-0 items-center justify-center ${
           variant === "light"
             ? "h-11 w-11 rounded-2xl bg-white p-1.5 shadow-soft"
             : ""
@@ -52,7 +52,7 @@ export default function Logo({
       {showText && (
         <span className="flex flex-col leading-none">
           <span
-            className={`text-lg font-extrabold tracking-tight ${titleColor}`}
+            className={`font-serif text-lg font-semibold tracking-tight ${titleColor}`}
           >
             {t.logo.title}
           </span>

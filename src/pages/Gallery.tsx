@@ -1,23 +1,28 @@
 import { useEffect, useState, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import PageHeader from "../components/PageHeader";
-import Reveal from "../components/Reveal";
 import DonateBanner from "../components/DonateBanner";
 import { useLanguage } from "../i18n";
 import { useContent } from "../content";
-import { Close } from "../components/icons";
+import { ArrowRight, Close } from "../components/icons";
 
 export default function Gallery() {
   const { t } = useLanguage();
   const { gallery } = useContent();
+  const shouldReduceMotion = useReducedMotion();
   const [index, setIndex] = useState<number | null>(null);
+  // +1 when moving to the next image, -1 for the previous, drives the
+  // slide direction inside the lightbox.
+  const [direction, setDirection] = useState(0);
 
   const close = useCallback(() => setIndex(null), []);
   const go = useCallback(
-    (dir: number) =>
+    (dir: number) => {
+      setDirection(dir);
       setIndex((i) =>
         i === null ? i : (i + dir + gallery.length) % gallery.length
-      ),
+      );
+    },
     [gallery.length]
   );
 
@@ -39,29 +44,49 @@ export default function Gallery() {
   return (
     <>
       <PageHeader
-        eyebrow={t.pages.gallery.eyebrow}
         title={t.pages.gallery.title}
         subtitle={t.pages.gallery.subtitle}
+        image="/images/prep/prep-shopping.jpg"
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="bg-white section-tight">
         <div className="container-x">
           {gallery.length === 0 ? (
             <div className="mx-auto max-w-md rounded-3xl border border-dashed border-brand-charcoal/15 bg-brand-cream/60 px-8 py-16 text-center">
               <p className="font-display text-xl font-semibold text-brand-charcoal">
                 Photos on the way
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/70">
-                We're gathering moments from our latest visits — check back soon.
+              <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/80">
+                We're gathering moments from our latest visits. Check back soon.
               </p>
             </div>
           ) : (
             <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5 [&>*]:break-inside-avoid">
               {gallery.map((img, i) => (
-                <Reveal key={`${img.src}-${i}`} delay={(i % 3) * 0.06}>
-                  <figure
-                    onClick={() => setIndex(i)}
-                    className="group relative cursor-pointer overflow-hidden rounded-[1.5rem] border border-brand-charcoal/5 bg-brand-cream-deep shadow-card"
+                <motion.div
+                  key={`${img.src}-${i}`}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: 32, scale: 0.97 }
+                  }
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 90,
+                    damping: 16,
+                    delay: (i % 3) * 0.08,
+                  }}
+                >
+                  <motion.figure
+                    onClick={() => {
+                      setDirection(0);
+                      setIndex(i);
+                    }}
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    className="group relative cursor-pointer overflow-hidden rounded-2xl border border-brand-charcoal/5 bg-brand-cream-deep shadow-card transition-shadow duration-500 hover:shadow-lift"
                   >
                     <img
                       src={img.src}
@@ -70,18 +95,18 @@ export default function Gallery() {
                       decoding="async"
                       className="w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-brand-charcoal-deep/0 transition-colors duration-300 group-hover:bg-brand-charcoal-deep/15" />
+                    <div className="absolute inset-0 bg-brand-ink/0 transition-colors duration-300 group-hover:bg-brand-ink/15" />
                     {/* zoom cue */}
                     <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-brand-charcoal opacity-0 shadow-soft backdrop-blur transition-all duration-300 group-hover:opacity-100">
                       <ExpandIcon />
                     </span>
                     {img.caption && (
-                      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-charcoal-deep/85 to-transparent p-5 pt-12 text-sm font-medium text-white transition-all duration-300 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
+                      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-ink/85 to-transparent p-5 pt-12 text-sm font-medium text-white transition-all duration-300 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
                         {img.caption}
                       </figcaption>
                     )}
-                  </figure>
-                </Reveal>
+                  </motion.figure>
+                </motion.div>
               ))}
             </div>
           )}
@@ -98,7 +123,7 @@ export default function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-brand-charcoal-deep/85 p-4 backdrop-blur-md sm:p-8"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-brand-ink/85 p-4 backdrop-blur-md sm:p-8"
             onClick={close}
             role="dialog"
             aria-modal="true"
@@ -133,25 +158,48 @@ export default function Gallery() {
               <ArrowIcon dir="right" />
             </button>
 
-            <motion.figure
-              key={gallery[index].src}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[86vh] w-full max-w-4xl"
-            >
-              <img
-                src={gallery[index].src}
-                alt={gallery[index].caption}
-                className="mx-auto max-h-[76vh] w-auto rounded-2xl object-contain shadow-lift"
-              />
-              {gallery[index].caption && (
-                <figcaption className="mt-4 text-center text-sm font-medium text-white/80">
-                  {gallery[index].caption}
-                </figcaption>
-              )}
-            </motion.figure>
+            <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+              <motion.figure
+                key={gallery[index].src}
+                custom={direction}
+                variants={{
+                  enter: (dir: number) =>
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: dir * 64, scale: 0.96 },
+                  center: { opacity: 1, x: 0, scale: 1 },
+                  exit: (dir: number) =>
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: dir * -64, scale: 0.96 },
+                }}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-[86vh] w-full max-w-4xl"
+              >
+                <img
+                  src={gallery[index].src}
+                  alt={gallery[index].caption}
+                  className="mx-auto max-h-[76vh] w-auto rounded-2xl object-contain shadow-lift"
+                />
+                {gallery[index].caption && (
+                  <motion.figcaption
+                    initial={shouldReduceMotion ? undefined : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: 0.15 }}
+                    className="mt-4 text-center text-sm font-medium text-white/80"
+                  >
+                    {gallery[index].caption}
+                    <span className="mt-1 block text-xs text-white/50">
+                      {index + 1} / {gallery.length}
+                    </span>
+                  </motion.figcaption>
+                )}
+              </motion.figure>
+            </AnimatePresence>
           </motion.div>
         )}
       </AnimatePresence>
@@ -161,28 +209,23 @@ export default function Gallery() {
 
 function ExpandIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 4H5a1 1 0 00-1 1v4M15 4h4a1 1 0 011 1v4M9 20H5a1 1 0 01-1-1v-4M15 20h4a1 1 0 001-1v-4" />
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9.5 4.5H6A1.5 1.5 0 0 0 4.5 6v3.5M14.5 4.5H18A1.5 1.5 0 0 1 19.5 6v3.5M9.5 19.5H6A1.5 1.5 0 0 1 4.5 18v-3.5M14.5 19.5H18a1.5 1.5 0 0 0 1.5-1.5v-3.5" />
     </svg>
   );
 }
 
 function ArrowIcon({ dir }: { dir: "left" | "right" }) {
   return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      className={dir === "left" ? "rotate-180" : ""}
-    >
-      <path
-        d="M5 12h14M13 6l6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <ArrowRight size={22} className={dir === "left" ? "rotate-180" : ""} />
   );
 }

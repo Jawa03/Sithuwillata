@@ -23,6 +23,18 @@ export default function Counter({
     const el = ref.current;
     if (!el || played) return;
 
+    // Readers who ask for reduced motion get the final figure immediately,
+    // never a ticking number.
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) {
+      el.textContent = value.toLocaleString("en-US");
+      setPlayed(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {

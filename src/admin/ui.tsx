@@ -6,7 +6,7 @@ import { api } from "./api";
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-brand-charcoal/50">
+      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-brand-charcoal/65">
         {label}
       </span>
       {children}
@@ -15,7 +15,7 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 }
 
 const inputClass =
-  "w-full rounded-xl border border-brand-charcoal/10 bg-white px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-brand-charcoal/35 focus:outline-none focus:ring-2 focus:ring-brand-yellow";
+  "w-full rounded-xl border border-brand-charcoal/10 bg-white px-4 py-2.5 text-sm text-brand-charcoal placeholder:text-brand-charcoal/35 focus:outline-none focus:ring-2 focus:ring-brand-charcoal";
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${inputClass} ${props.className ?? ""}`} />;
@@ -71,7 +71,7 @@ export function ImagePicker({
           {value ? (
             <img src={value} alt="" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full items-center justify-center text-[10px] text-brand-charcoal/40">
+            <div className="flex h-full items-center justify-center text-[10px] text-brand-charcoal/60">
               No image
             </div>
           )}
@@ -86,7 +86,7 @@ export function ImagePicker({
             type="button"
             disabled={uploading}
             onClick={() => fileRef.current?.click()}
-            className="rounded-full bg-brand-charcoal px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-charcoal-deep disabled:opacity-50"
+            className="rounded-full bg-brand-charcoal px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-ink disabled:opacity-50"
           >
             {uploading ? "Uploading…" : "Upload image"}
           </button>
@@ -183,7 +183,7 @@ export function AddButton({ onClick, children }: { onClick: () => void; children
     <button
       type="button"
       onClick={onClick}
-      className="w-full rounded-2xl border-2 border-dashed border-brand-charcoal/15 py-4 text-sm font-semibold text-brand-charcoal/60 transition-colors hover:border-brand-yellow hover:text-brand-yellow-deep"
+      className="w-full rounded-2xl border-2 border-dashed border-brand-charcoal/15 py-4 text-sm font-semibold text-brand-charcoal/75 transition-colors hover:border-brand-charcoal hover:text-brand-charcoal-deep"
     >
       + {children}
     </button>

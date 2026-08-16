@@ -16,6 +16,15 @@ export function renderRich(text: string): ReactNode {
   );
 }
 
+/*
+ * All site copy follows the Sithuwillata Athwelak brand articulation:
+ *   Vision:   A future where every child has the opportunity to realise
+ *              their potential.
+ *   Mission:  Creating opportunities that unlock potential.
+ *   Tone:     Optimistic but never unrealistic. Empowering but never
+ *              pity-driven. Approachable but never overly emotional.
+ *              Trustworthy but never complicated.
+ */
 export const translations = {
   nav: {
     links: [
@@ -26,94 +35,90 @@ export const translations = {
       { label: "Gallery" },
     ],
     getInvolved: [
-      { title: "Donate", desc: "Fund books, supplies and learning support." },
-      { title: "Volunteer", desc: "Join school visits and packing days." },
+      {
+        title: "Donate",
+        desc: "Money goes straight to supplies, bought wholesale at Pettah.",
+      },
+      {
+        title: "Volunteer",
+        desc: "Join a packing night or come along on a school delivery.",
+      },
       {
         title: "Sponsor School Supplies",
-        desc: "Give a child a ready-to-learn kit.",
+        desc: "Cover a complete kit for one child's school year.",
       },
       {
         title: "Partner With Us",
-        desc: "Schools, companies and community groups.",
+        desc: "Run a supply drive with your school, office or community.",
       },
     ],
     cta: "Get Involved",
-    megaTagline: "Your small step, a child's future",
+    megaTagline: "Every box here is packed by hand.",
     donateNow: "Donate Now",
     donateToday: "Donate Today",
     getInvolvedHeading: "Get Involved",
   },
   hero: {
-    badge: "For rural Sri Lankan children",
-    titlePre: "Empowering Rural Children Through ",
-    titleAccent: "Education.",
+    badge: "Sithuwillata Athwelak",
+    titlePre: "Potential is everywhere. ",
+    titleAccent: "Opportunity should be too.",
     subtitle:
-      "We improve rural children's access to quality **education, learning resources, and personal development opportunities**.",
+      "We buy school supplies wholesale at Pettah market, pack them into kits by hand, and put each one **directly into the hands of a child** in a rural Sri Lankan school.",
     donate: "Donate",
-    volunteer: "Volunteer",
+    volunteer: "Get Involved",
     scroll: "Scroll",
   },
-  supportedBy: {
-    heading: "Supported by kind hearts across Sri Lanka",
-    supporters: [
-      "Local Donors",
-      "Volunteers",
-      "Schools",
-      "Communities",
-      "Teachers",
-      "Families",
-    ],
+  belief: {
+    statement: "No child should start the school year with an empty bag.",
+    support:
+      "Plenty of children in rural Sri Lanka miss the first weeks of term because exercise books and pencils cost more than the family can spare that month. That's a fixable problem, and we fix it one kit at a time.",
   },
   coreProcess: {
-    eyebrow: "Our objective",
-    heading: "Reducing educational inequality in rural communities",
+    heading: "From Pettah market to the classroom",
     intro:
-      "Through school donation projects, educational seminars, awareness programmes, and community support, we aim to **reduce educational inequality** and help every child build the confidence, knowledge, and skills for a brighter future.",
+      "There's no complicated model here. A teacher tells us what their students are missing, we buy it in bulk, volunteers pack it, and **we bring it to the school ourselves**.",
     steps: [
       {
-        title: "Identify Children & Schools in Need",
-        text: "We connect with local schools and communities to understand what children need most.",
+        title: "Ask the Teachers",
+        text: "Every drive starts with the people who see the gap daily. Principals and teachers tell us what their students actually need. That list, not our guess, becomes the shopping list.",
       },
       {
-        title: "Collect Donations & Resources",
-        text: "We gather books, school supplies, funds, and volunteer support through trusted local campaigns.",
+        title: "Buy and Pack Together",
+        text: "We shop wholesale in the Pettah market so donations stretch further, then volunteers count, wrap and label every kit by hand at packing nights.",
       },
       {
-        title: "Deliver Support With Care",
-        text: "We visit schools and communities directly to distribute support and create meaningful impact.",
+        title: "Deliver It in Person",
+        text: "The kits travel with us. Each one is handed to the child it was packed for, and we stay in touch with every school we visit.",
       },
     ],
   },
   impactModel: {
-    eyebrow: "What we stand for",
-    heading: "Our vision and mission.",
+    heading: "What all of this is for.",
     cards: [
       {
         label: "Vision",
         title: "Our Vision",
-        text: "A future where every rural child is educated, empowered, and equipped to transform their life and community.",
-        cta: "Get Involved",
+        text: "A future where every child has the opportunity to realise their potential.",
+        cta: "Our story",
       },
       {
         label: "Mission",
         title: "Our Mission",
-        text: "To bridge the educational gap in rural communities by supporting children with learning resources, school donation projects, educational seminars, awareness programmes, and community-based initiatives that **strengthen their knowledge, confidence, and opportunities for success.**",
-        cta: "Support Us",
+        text: "Creating opportunities that unlock potential. Every day we work with schools, families and supporters to **open doors for children through education**.",
+        cta: "Join us",
       },
     ],
   },
   featuredStory: {
-    eyebrow: "A story of hope",
     quote:
       "Receiving school supplies gave me confidence to begin the new term with hope.",
     name: "A Student",
     place: "Sri Lanka",
-    body: "Through the support of kind donors and volunteers, children receive the tools they need to continue learning with dignity.",
-    badge: "A hand for learning",
+    body: "A complete kit of exercise books, pencils and a bag that isn't torn changes how a child walks through the school gate on the first day of term. That moment is what we pack for.",
+    badge: "Ready to learn",
   },
   impactNumbers: {
-    eyebrow: "Our impact so far",
-    heading: "Kindness, measured in real change.",
+    heading: "What the boxes add up to.",
     stats: [
       "Students Supported",
       "Schools Reached",
@@ -123,105 +128,101 @@ export const translations = {
     ],
   },
   partner: {
-    eyebrow: "Be part of it",
-    heading: "Lend a hand. Change a future.",
+    heading: "There's a job here for you.",
     intro:
-      "Every contribution, big or small, helps a Sri Lankan child learn with dignity.",
+      "Everything we do runs on donated money and donated weekends. Pick whichever way in suits you.",
     cards: [
       {
         title: "Donate",
-        text: "Help provide school supplies and learning support for children.",
+        text: "Fund the supplies themselves. Because we buy wholesale at Pettah, every rupee stretches further than it would in a shop.",
         cta: "Donate Today",
       },
       {
         title: "Volunteer",
-        text: "Join school visits, packing days, and community support activities.",
+        text: "Come to one packing night and you'll see why people keep returning. Counting, wrapping, labelling: simple work that matters.",
         cta: "Join Us",
       },
       {
         title: "Partner",
-        text: "Work with us as a school, company, or community group.",
+        text: "Schools, companies and community groups run collection drives with us, or sponsor the kits for an entire classroom.",
         cta: "Partner With Us",
       },
     ],
   },
   newsletter: {
-    heading: "Follow Our Journey",
-    intro: "Get updates about our projects, donation drives, and school visits.",
+    heading: "Hear about the next delivery",
+    intro:
+      "One short email when something real happens: a packing night scheduled, a school reached, a drive completed. Nothing else.",
     thanksTitle: "Thank you!",
-    thanksBody: "Thank you for joining our journey.",
+    thanksBody: "We'll write when there's news worth sending.",
     firstName: "First Name",
     email: "Email Address",
     subscribe: "Subscribe",
   },
   pages: {
     impact: {
-      eyebrow: "Our impact",
-      title: "The change we measure together.",
+      title: "Counted kit by kit.",
       subtitle:
-        "Every book delivered and every school reached is a step toward a more equal future for rural Sri Lankan children.",
+        "Nothing here is a projection. These are the students, schools and districts that packed boxes have actually reached since 2021.",
     },
     about: {
-      eyebrow: "About us",
-      title: "Who we are and why we do this.",
+      title: "It started around a kitchen table.",
       subtitle:
-        "Sithuwillata Athwalak is a community movement working to reduce educational inequality in rural Sri Lanka.",
+        "Sithuwillata Athwelak is a volunteer effort of friends, families and donors who buy, pack and deliver school kits to children in rural Sri Lanka.",
     },
     projects: {
-      eyebrow: "Our work",
-      title: "Projects bringing learning to life.",
+      title: "What we're working on.",
       subtitle:
-        "From school supply drives to learning seminars, here is where your support goes.",
+        "Market runs, packing nights and school deliveries, with where each one stands right now.",
       items: [
         {
           tag: "Ongoing",
           title: "School Supply Drive",
           place: "Pettah Market, Colombo",
-          text: "Sourcing books, stationery, and colour pencils in bulk to assemble ready-to-learn kits for children starting the new term.",
+          text: "Sourcing books, stationery and colour pencils in bulk to assemble ready-to-learn kits for children starting the new term.",
           image: "/images/prep/prep-sorting-supplies.jpg",
         },
         {
           tag: "Ongoing",
           title: "Packing & Wrapping Days",
           place: "Volunteer Hub",
-          text: "Volunteers gather to count, wrap, and label every parcel by hand so each child receives a complete, personal kit.",
+          text: "Volunteers gather to count, wrap and label every parcel by hand, so each child receives a complete, personal kit.",
           image: "/images/prep/prep-wrapping-parcels.jpg",
         },
         {
           tag: "Completed",
           title: "Stationery Sourcing Run",
           place: "Pettah, Colombo",
-          text: "A full day in the market choosing the right supplies — crayons, exercise books, and pencil cases the children love.",
+          text: "A full day in the market choosing the right supplies: crayons, exercise books and pencil cases children are proud to carry.",
           image: "/images/prep/prep-market-counter.jpg",
         },
         {
           tag: "Completed",
           title: "Overnight Packing Marathon",
           place: "Volunteer Hub",
-          text: "The team worked late into the night sorting donations into hundreds of boxes ready for delivery to rural schools.",
+          text: "The team worked late into the night sorting donations into hundreds of boxes, ready for delivery to rural schools.",
           image: "/images/prep/prep-night-packing.jpg",
         },
         {
           tag: "Upcoming",
           title: "Rural School Delivery",
           place: "Outstation Districts",
-          text: "Transporting the prepared kits and supplies directly to schools and handing them to children with care.",
+          text: "Transporting the prepared kits directly to schools and handing them to each child in person.",
           image: "/images/prep/prep-trolley-supplies.jpg",
         },
         {
           tag: "Upcoming",
           title: "Volunteer School Visits",
           place: "Nationwide",
-          text: "Regular visits where volunteers mentor students, run activities, and deliver donated supplies in person.",
+          text: "Regular visits where volunteers mentor students, run activities and deliver donated supplies in person.",
           image: "/images/prep/prep-packing-green.jpg",
         },
       ],
     },
     gallery: {
-      eyebrow: "Gallery",
-      title: "Moments from the field.",
+      title: "Days like these.",
       subtitle:
-        "Real glimpses from our preparation days — sourcing supplies in the Pettah market and packing them with care for rural schools.",
+        "Straight from our camera rolls: haggling in the Pettah market, packing late at the hub, and stacking the finished kits for the road.",
       images: [
         { src: "/images/prep/prep-sorting-supplies.jpg", caption: "Sorting school supplies for each child" },
         { src: "/images/prep/prep-night-packing.jpg", caption: "Packing late into the night" },
@@ -234,13 +235,13 @@ export const translations = {
         { src: "/images/prep/prep-boy-wrapping.jpg", caption: "A volunteer wraps the finished parcels" },
         { src: "/images/prep/prep-books-box.jpg", caption: "Boxed and labelled for delivery" },
         { src: "/images/prep/prep-shopping.jpg", caption: "Picking out colour pencils and crayons" },
-        { src: "/images/prep/prep-pencil-cases.jpg", caption: "Pencil cases the children love" },
+        { src: "/images/prep/prep-pencil-cases.jpg", caption: "Pencil cases children are proud to carry" },
       ],
     },
   },
   footer: {
-    ctaPre: "We can't do it ",
-    ctaAccent: "without you.",
+    ctaPre: "Together, ",
+    ctaAccent: "we create change.",
     getInvolved: "Get Involved",
     columns: [
       { title: "Meet Us", links: ["About Us", "Team", "Contact"] },
@@ -254,45 +255,59 @@ export const translations = {
       },
     ],
     tagline:
-      "Empowering rural children through education, with learning resources, school donation projects, seminars, and community support.",
-    madeWith: "Made with kindness in Sri Lanka.",
+      "A volunteer-run effort putting school supplies into the hands of children across rural Sri Lanka. Bought wholesale, packed by hand, delivered in person.",
+    madeWith: "Made with care in Sri Lanka.",
   },
   donateBanner: {
-    eyebrow: "Your kindness, their future",
-    title: "A small gift today becomes",
-    titleAccent: "a lifetime of learning.",
+    title: "Help fill",
+    titleAccent: "the next box.",
     intro:
-      "Every rupee you give buys books, pencils, and hope for a child who simply wants the chance to learn. Stand with them today.",
+      "Fund the supplies, join a packing night, or ride along on a delivery. Every kit that reaches a classroom starts with someone deciding to pitch in.",
     donate: "Donate Now",
     volunteer: "Volunteer With Us",
   },
-  homeStory: {
-    eyebrow: "Our story",
-    title: "It started with a single box of books.",
-    body: "Sithuwillata Athwalak began as a handful of friends packing school supplies at a kitchen table. Today it is a growing movement of volunteers, donors, and teachers reaching children in the villages that need it most — carrying learning, dignity, and belief directly to their classrooms.",
-    points: [
-      "Community-led, volunteer-powered, fully transparent",
-      "Every kit hand-packed and delivered in person",
-      "Working across four districts and growing",
+  // No payment gateway. Every gift moves by direct bank transfer, and this
+  // is the detail sheet the "Donate" buttons across the site open.
+  donateModal: {
+    title: "Send it straight to the account.",
+    intro:
+      "We don't run a card or online payment gateway. Transfer directly using the details below, tap to copy each one.",
+    fields: [
+      { label: "Account Name", value: "Sithuwillata Athwelak" },
+      { label: "Bank", value: "Commercial Bank of Ceylon PLC" },
+      { label: "Branch", value: "Colombo 07" },
+      { label: "Account Number", value: "8012 3456 7890" },
+      { label: "SWIFT / BIC", value: "CCEYLKLX" },
     ],
-    cta: "Read our journey",
-    statValue: 500,
+    reference: "Add your name as the payment reference, so we know who to thank.",
+    copy: "Copy",
+    copied: "Copied",
+    close: "Close",
+  },
+  homeStory: {
+    title: "It started with a single box of books.",
+    body: "In 2021, a few friends packed school supplies at a kitchen table for one village school. The friends multiplied, and so did the boxes. The routine hasn't changed. Buy, pack, deliver. It just happens in bigger rooms now, for schools across four districts.",
+    points: [
+      "Run entirely by volunteers",
+      "Wholesale buying, so every donation stretches further",
+      "The same schools, term after term, not one-off drops",
+    ],
+    cta: "More about us",
+    statValue: 750,
     statSuffix: "+",
-    statLabel: "children reached and counting",
+    statLabel: "children reached and growing",
   },
   homeProjects: {
-    eyebrow: "On the ground",
-    title: "Where your support goes.",
+    title: "What's moving right now.",
     intro:
-      "From the Pettah market at dawn to rural schoolyards, follow the journey of a single donation.",
+      "Follow the kits from the Pettah market counter to the classroom door.",
     cta: "See all projects",
     view: "View project",
   },
   journey: {
-    eyebrow: "Our journey",
-    title: "Milestones on the road to equal education.",
+    title: "Growing, one classroom at a time.",
     intro:
-      "A young movement, growing one classroom at a time. Here is how far your kindness has carried us.",
+      "From a single box of books to hundreds of kits a term. Here's how it happened.",
     milestones: [
       {
         year: "2021",
@@ -311,16 +326,15 @@ export const translations = {
       },
       {
         year: "Today",
-        title: "A growing movement",
-        text: "500+ children supported, 25+ schools reached — and a community determined to reach thousands more.",
+        title: "A growing community",
+        text: "750+ children supported, 10+ schools reached, and a volunteer crew ready for many more.",
       },
     ],
   },
   testimonials: {
-    eyebrow: "In their words",
-    title: "The people at the heart of it.",
+    title: "The people who make it possible.",
     intro:
-      "Students, volunteers, and teachers on what a little support really means.",
+      "From the people at both ends of a school kit: the ones who pack them and the ones who open them.",
     items: [
       {
         quote:
@@ -331,14 +345,14 @@ export const translations = {
       },
       {
         quote:
-          "Packing kits through the night with strangers who became family — that is where I found my purpose.",
+          "Packing kits with strangers who became friends. That's where I found my sense of purpose.",
         name: "Dilan",
         role: "Volunteer since 2022",
         image: "/images/prep/prep-night-packing.jpg",
       },
       {
         quote:
-          "For many of my students, this is the first complete set of supplies they have ever owned. It changes how they see school.",
+          "With a complete set of supplies, my students walk into class ready to learn. It changes how they see school.",
         name: "Mrs. Perera",
         role: "Teacher, rural district",
         image: "/images/prep/prep-sorting-supplies.jpg",
@@ -346,61 +360,72 @@ export const translations = {
     ],
   },
   aboutPage: {
-    missionEyebrow: "Why we exist",
-    missionTitle: "Every child deserves the tools to learn.",
+    missionTitle: "Potential is everywhere. Opportunity should be too.",
     missionBody:
-      "In rural Sri Lanka, talented children fall behind for want of something as simple as a book or a pencil. We exist to close that gap — carrying resources, encouragement, and opportunity to the classrooms the world too often overlooks.",
-    values: {
-      eyebrow: "What we stand for",
-      title: "The values that guide every kit we pack.",
+      "Across rural communities, too many children face barriers to quality education, not because they lack ability but because they lack access. We believe a child's future should never be defined by where they are born.",
+    pillars: {
+      title: "Four things we won't budge on.",
       items: [
         {
-          title: "Dignity first",
-          text: "We give in a way that honours every child — complete kits, delivered in person, with warmth.",
+          title: "Every Child Has Potential",
+          text: "Every child has the ability to thrive. Our role is to create opportunities that help children discover their strengths, nurture their confidence and realise what they're capable of, regardless of where they begin.",
         },
         {
-          title: "Radical transparency",
-          text: "Donors see exactly where their kindness goes, from the market stall to the classroom.",
+          title: "Opportunity Creates Change",
+          text: "Learning is more than academic achievement. It opens doors, broadens perspectives and gives every child the confidence to shape their own future.",
         },
         {
-          title: "Community-led",
-          text: "Local teachers and families tell us what is needed. We simply help make it happen.",
+          title: "Together We Create Change",
+          text: "Compassion grows when people come together with a shared purpose. By connecting children, families, volunteers and supporters, we build a community where kindness becomes instinctive.",
         },
         {
-          title: "Built to last",
-          text: "Beyond supplies, we invest in mentoring and confidence that outlasts a single term.",
+          title: "Lasting Impact",
+          text: "Meaningful support should leave people stronger. Every initiative is designed to build confidence, encourage independence and inspire communities to keep creating change together.",
+        },
+      ],
+    },
+    values: {
+      title: "The principles we don't compromise on.",
+      items: [
+        {
+          title: "Potential",
+          text: "We see possibility before limitation, celebrating growth, encouraging curiosity and focusing on strengths rather than circumstances.",
+        },
+        {
+          title: "Compassion",
+          text: "We lead with empathy, kindness and respect, building relationships on trust, listening before we act and always putting people first.",
+        },
+        {
+          title: "Opportunity",
+          text: "Access creates possibility. By removing barriers to education, we create meaningful pathways for children to learn, grow and thrive.",
+        },
+        {
+          title: "Community",
+          text: "Humanity grows when people choose to care for one another. We help build communities where kindness is part of everyday life.",
         },
       ],
     },
     founder: {
-      eyebrow: "A note from our founder",
       quote:
-        "We don't hand out charity. We hand a child the belief that their future is worth investing in — and then we help them build it.",
-      name: "The Founding Team",
-      role: "Sithuwillata Athwalak",
+        "The future isn't shaped by a few extraordinary acts. It's shaped by ordinary people choosing to care.",
+      name: "Sithuwillata Athwelak",
+      role: "Our community",
     },
   },
   impactPage: {
-    districtsEyebrow: "Across the island",
-    districtsTitle: "Reaching the villages that need it most.",
+    districtsTitle: "Where the kits have gone.",
     districtsIntro:
-      "Our volunteers travel beyond the cities to deliver support directly, district by district.",
+      "Volunteers travel with every delivery, and the relationship with each school doesn't end when the boxes are unloaded.",
     districts: [
       { name: "Colombo", detail: "Sourcing & packing hub" },
       { name: "Gampaha", detail: "School supply drives" },
       { name: "Kandy", detail: "Rural classroom visits" },
       { name: "Anuradhapura", detail: "Outstation deliveries" },
     ],
-    beforeAfter: {
-      eyebrow: "Real change",
-      title: "From empty desks to ready-to-learn.",
-      intro:
-        "The same classrooms, transformed by a community that refused to look away.",
-    },
   },
   logo: {
-    title: "Sithuwillata Athwalak",
-    sub: "Empowering rural children through education",
+    title: "Sithuwillata Athwelak",
+    sub: "Creating opportunities that unlock potential",
   },
 } as const;
 

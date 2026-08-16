@@ -2,6 +2,10 @@ import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import Reveal from "./Reveal";
 import { useLanguage } from "../i18n";
+import { useDonateModal } from "./DonateModal";
+
+/** Footer links that ask for money open the bank transfer sheet instead. */
+const DONATE_LINKS = new Set(["Donate", "Sponsor Supplies"]);
 
 /** Maps footer link labels to their route or in-page anchor. */
 const LINK_MAP: Record<string, string> = {
@@ -27,6 +31,7 @@ const SOCIALS = [
 
 export default function Footer() {
   const { t } = useLanguage();
+  const openDonateModal = useDonateModal();
   return (
     <footer
       id="contact"
@@ -45,7 +50,7 @@ export default function Footer() {
                   key={s.name}
                   href="#"
                   aria-label={s.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-yellow hover:text-brand-ink focus-visible:ring-offset-brand-charcoal-deep"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 hover:bg-brand-yellow hover:text-brand-ink focus-visible:ring-offset-brand-ink"
                 >
                   <s.icon />
                 </a>
@@ -55,19 +60,27 @@ export default function Footer() {
 
           {t.footer.columns.map((col) => (
             <Reveal key={col.title}>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-yellow">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-yellow">
                 {col.title}
               </h3>
               <ul className="mt-5 space-y-3.5">
                 {col.links.map((link) => (
                   <li key={link}>
-                    <Link
-                      to={LINK_MAP[link] ?? "/"}
-                      className="group inline-flex items-center gap-2 rounded-sm text-sm text-white/70 transition-colors hover:text-white focus-visible:ring-offset-brand-charcoal-deep"
-                    >
-                      <span className="h-px w-0 bg-brand-yellow transition-all duration-300 group-hover:w-4" />
-                      {link}
-                    </Link>
+                    {DONATE_LINKS.has(link) ? (
+                      <button
+                        onClick={openDonateModal}
+                        className="group inline-flex items-center gap-2 rounded-sm text-sm text-white/70 transition-colors hover:text-white focus-visible:ring-offset-brand-ink"
+                      >
+                        {link}
+                      </button>
+                    ) : (
+                      <Link
+                        to={LINK_MAP[link] ?? "/"}
+                        className="group inline-flex items-center gap-2 rounded-sm text-sm text-white/70 transition-colors hover:text-white focus-visible:ring-offset-brand-ink"
+                      >
+                        {link}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -76,14 +89,14 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="text-xs text-white/55">
+          <p className="text-xs text-white/70">
             &copy; {new Date().getFullYear()} Sithuwillata Athwalak.{" "}
             {t.footer.madeWith}{" "}
             <Link to="/admin" className="transition-colors hover:text-white/80">
               Admin
             </Link>
           </p>
-          <p className="text-xs text-white/45">
+          <p className="text-xs text-white/60">
             {t.logo.sub}
           </p>
         </div>
@@ -95,10 +108,10 @@ export default function Footer() {
 /* ----------------------------- social icons ----------------------------- */
 function InstagramIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="3.5" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
+      <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5" />
+      <circle cx="12" cy="12" r="3.6" />
+      <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
     </svg>
   );
 }

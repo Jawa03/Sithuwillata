@@ -5,8 +5,8 @@
 @layer base {
   :root {
     --brand-yellow: #f4b400;
-    --brand-charcoal: #4a4a48;
-    --brand-cream: #fff8e5;
+    --brand-charcoal: #3a3a37;
+    --brand-cream: #fcf8f0;
   }
 
   html {
@@ -22,7 +22,7 @@
 
   ::selection {
     background-color: var(--brand-yellow);
-    color: #2a2a28;
+    color: #1c1c1a;
   }
 
   /* Visible keyboard focus everywhere, without flashing on mouse clicks */
@@ -40,6 +40,26 @@
     html {
       scroll-behavior: auto;
     }
+
+    /* Framer Motion honours this via <MotionConfig reducedMotion="user">, but
+       the CSS-driven effects (drift blooms, button sheen, hover zooms) need
+       their own guard. Transforms settle at their resting state. */
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .btn:hover,
+    .btn:hover svg,
+    .link-arrow:hover svg,
+    .media-zoom:hover img {
+      transform: none !important;
+    }
+    .btn:hover::after {
+      opacity: 0 !important;
+    }
   }
 }
 
@@ -49,90 +69,158 @@
     @apply mx-auto w-full max-w-container px-6 sm:px-8 lg:px-12;
   }
 
-  /* Pill buttons (fully-rounded, elevated micro-interactions) */
+  /* One vertical rhythm for every page section: generous, calm spacing */
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .section-tight {
+    @apply py-14 sm:py-20;
+  }
+
+  /* Pill buttons: quiet, confident micro-interactions */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
            text-sm font-semibold tracking-wide transition-all duration-300 ease-out-expo
            focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
            focus-visible:ring-brand-yellow
-           active:translate-y-0 active:scale-[0.98]
+           active:translate-y-0 active:scale-[0.99]
            disabled:pointer-events-none disabled:opacity-60;
   }
 
   .btn-primary {
     @apply btn bg-brand-yellow text-brand-ink shadow-glow
-           hover:bg-brand-yellow-deep hover:shadow-xl hover:shadow-brand-yellow/40
-           hover:-translate-y-0.5;
+           hover:bg-brand-yellow-deep hover:shadow-lift;
   }
 
   .btn-dark {
     @apply btn bg-brand-charcoal text-white shadow-soft
-           hover:bg-brand-charcoal-deep hover:-translate-y-0.5 hover:shadow-lift;
+           hover:bg-brand-charcoal-deep hover:shadow-lift;
   }
 
   .btn-light {
     @apply btn bg-white text-brand-charcoal ring-1 ring-brand-charcoal/15 shadow-soft
-           hover:ring-brand-charcoal/30 hover:-translate-y-0.5 hover:shadow-lift;
+           hover:ring-brand-charcoal/35 hover:shadow-lift;
   }
 
   .btn-ghost-light {
     @apply btn bg-white/10 text-white ring-1 ring-white/40 backdrop-blur
-           hover:bg-white/20 hover:-translate-y-0.5;
+           hover:bg-white/20;
   }
 
-  /* Eyebrow / kicker label */
-  .eyebrow {
-    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase
-           tracking-[0.22em] text-brand-ochre;
+  /* Buttons lift very slightly and sweep a soft sheen on hover. The sheen is
+     a pseudo-element so it never affects layout or the button's label. */
+  .btn {
+    @apply relative overflow-hidden;
   }
-  .eyebrow::before {
+  .btn:hover {
+    @apply -translate-y-0.5;
+  }
+  .btn::after {
     content: "";
-    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow;
+    @apply pointer-events-none absolute inset-y-0 w-1/3 opacity-0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+    transform: translateX(-120%);
+  }
+  .btn:hover::after {
+    @apply animate-sheen opacity-100;
   }
 
-  /* Eyebrow variant that sits inside a pill chip (used on dark heroes) */
-  .chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-brand-charcoal/10
-           bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em]
-           text-brand-ochre backdrop-blur;
+  /* Arrow inside a button or link nudges forward on hover. */
+  .btn svg,
+  .link-arrow svg {
+    @apply transition-transform duration-300 ease-out-expo;
   }
-  .chip-dark {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/15
-           bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em]
-           text-white/90 backdrop-blur;
+  .btn:hover svg,
+  .link-arrow:hover svg {
+    @apply translate-x-1;
   }
-  .chip::before,
-  .chip-dark::before {
+
+  /* Text link with an underline that wipes in from the left. */
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
     content: "";
-    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow;
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0
+           bg-current transition-transform duration-300 ease-out-expo;
+  }
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
   }
 
-  /* Section display heading — the workhorse serif headline */
+  /* Media that scales gently inside its own rounded frame on hover. */
+  .media-zoom img {
+    @apply transition-transform duration-700 ease-out-expo;
+  }
+  .media-zoom:hover img {
+    @apply scale-[1.04];
+  }
+
+  /*
+   * Segmented control: one track, one moving thumb. The active view is a
+   * solid charcoal pill rather than a yellow one, because charcoal on white
+   * carries real contrast (10:1) where yellow on white does not (1.7:1).
+   * Used for the projects filter and any other small set of switchable views.
+   */
+  .segmented {
+    @apply inline-flex items-center gap-1 rounded-full border
+           border-brand-charcoal/10 bg-white p-1 shadow-soft;
+  }
+  .segmented-item {
+    @apply relative isolate inline-flex shrink-0 items-center gap-2 rounded-full
+           px-4 py-2 text-sm font-medium transition-colors duration-300;
+  }
+
+  /* Status pill sitting on top of photography. */
+  .status-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5
+           text-[11px] font-semibold uppercase tracking-[0.08em]
+           text-brand-charcoal shadow-soft backdrop-blur;
+  }
+  .status-dot {
+    @apply h-1.5 w-1.5 shrink-0 rounded-full;
+  }
+
+  /* Section display heading: editorial serif, comfortably sized */
   .h-display {
-    @apply text-balance font-display font-semibold leading-[1.06] tracking-tight;
+    @apply text-balance font-display font-semibold leading-[1.15] tracking-tight;
   }
 
   /* Fine hairline card used across the site */
   .card-surface {
-    @apply rounded-3xl border border-brand-charcoal/5 bg-white shadow-card;
+    @apply rounded-3xl border border-brand-charcoal/10 bg-white shadow-card;
   }
 
-  /* Subtle grain-free warm gradient wash for dark sections */
+  /* Deep charcoal canvas with a warm yellow wash for dark statement sections */
   .wash-dark {
     background:
-      radial-gradient(120% 90% at 15% 0%, rgba(244, 180, 0, 0.16), transparent 55%),
-      radial-gradient(90% 80% at 100% 100%, rgba(244, 180, 0, 0.1), transparent 50%),
-      #33332f;
+      radial-gradient(120% 90% at 15% 0%, rgba(244, 180, 0, 0.13), transparent 55%),
+      radial-gradient(90% 80% at 100% 100%, rgba(244, 180, 0, 0.07), transparent 50%),
+      #2a2a27;
   }
 }
 
 @layer utilities {
-  /* Fluid type scale — clamps between mobile and desktop for perfect scaling */
+  /* Fluid type scale, sized like a magazine, not a poster. Headings should
+     lead the eye, not fill the viewport. */
   .text-hero {
-    font-size: clamp(2.25rem, 6.5vw, 5rem);
+    font-size: clamp(2.1rem, 4.5vw, 3.6rem);
   }
   .text-section {
-    font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+    font-size: clamp(1.65rem, 3vw, 2.5rem);
+  }
+  .text-statement {
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  }
+  /* Supporting copy */
+  .text-body-lg {
+    font-size: 1.0625rem;
+    line-height: 1.65;
   }
   .text-balance {
     text-wrap: balance;
@@ -150,18 +238,18 @@
   }
 }
 
-/* Thin, premium scrollbar */
+/* Thin, quiet scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #fff8e5;
+  background: #fcf8f0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d8d2c0;
+  background: #ded5c4;
   border-radius: 9999px;
-  border: 2px solid #fff8e5;
+  border: 2px solid #fcf8f0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4a4a48;
+  background: #3a3a37;
 }

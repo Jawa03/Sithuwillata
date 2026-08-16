@@ -5,63 +5,62 @@ import { useLanguage } from "../i18n";
 import { MapPin } from "./icons";
 
 /**
- * "Across the island" — district highlights beside a stylised, abstract map
- * of Sri Lanka rendered as glowing nodes. No external map asset needed, so it
- * stays fast and works offline / prerendered.
+ * "Across the island": district highlights beside a simplified map of
+ * Sri Lanka. Drawn inline so it stays fast and works offline / prerendered.
  */
 export default function Districts() {
   const { t } = useLanguage();
   const d = t.impactPage;
 
-  // Approximate positions (0–100) over the island silhouette.
+  // Approximate geographic positions within the silhouette below.
+  // Labels anchor away from neighbouring nodes so they never collide.
   const nodes = [
-    { x: 42, y: 78 }, // Colombo
-    { x: 46, y: 70 }, // Gampaha
-    { x: 58, y: 60 }, // Kandy
-    { x: 55, y: 30 }, // Anuradhapura
-  ];
+    { x: 24, y: 86, label: "Colombo", labelX: 21, labelY: 92, anchor: "end" },
+    { x: 28, y: 78, label: "Gampaha", labelX: 25, labelY: 76, anchor: "end" },
+    { x: 43, y: 77, label: "Kandy", labelX: 48, labelY: 79, anchor: "start" },
+    { x: 37, y: 46, label: "Anuradhapura", labelX: 42, labelY: 48, anchor: "start" },
+  ] as const;
 
   return (
-    <section className="bg-brand-cream py-24 sm:py-32">
+    <section className="bg-brand-cream section">
       <div className="container-x">
         <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          {/* Stylised island */}
+          {/* Island map */}
           <Reveal direction="right">
             <div className="relative mx-auto aspect-[4/5] w-full max-w-sm">
               <svg viewBox="0 0 100 125" className="h-full w-full" aria-hidden="true">
-                <defs>
-                  <linearGradient id="isle" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#F8C53A" stopOpacity="0.25" />
-                    <stop offset="1" stopColor="#F4B400" stopOpacity="0.1" />
-                  </linearGradient>
-                </defs>
-                {/* island silhouette (stylised) */}
+                {/* Simplified Sri Lanka silhouette */}
                 <path
-                  d="M52 8c9 4 14 14 16 26 2 11 8 18 8 30 0 16-10 30-24 34-13 4-26-4-31-16-4-10-2-20-4-31C15 66 12 54 18 42 24 30 34 20 42 12c3-3 7-5 10-4z"
-                  fill="url(#isle)"
-                  stroke="#F4B400"
-                  strokeWidth="0.6"
-                  strokeOpacity="0.4"
+                  d="M38 4
+                     C34 6 28 6 26 9 C24 12 30 13 33 15
+                     C30 19 24 24 22 30 C20 36 24 43 26 50
+                     C27 58 24 68 23 78 C22 82 21 85 22 88
+                     C23 96 27 106 32 113 C36 118 42 122 47 121
+                     C54 119 61 111 66 104 C71 96 73 86 74 77
+                     C75 71 73 66 72 61 C70 52 66 42 62 35
+                     C58 28 52 20 48 15 C45 11 41 6 38 4 Z"
+                  fill="#4A4A48"
+                  fillOpacity="0.07"
+                  stroke="#4A4A48"
+                  strokeWidth="0.8"
+                  strokeOpacity="0.35"
+                  strokeLinejoin="round"
                 />
-                {nodes.map((n, i) => (
-                  <g key={i}>
-                    <circle cx={n.x} cy={n.y} r="4.5" fill="#F4B400" opacity="0.25">
-                      <animate
-                        attributeName="r"
-                        values="3;7;3"
-                        dur="2.6s"
-                        begin={`${i * 0.4}s`}
-                        repeatCount="indefinite"
-                      />
-                      <animate
-                        attributeName="opacity"
-                        values="0.4;0;0.4"
-                        dur="2.6s"
-                        begin={`${i * 0.4}s`}
-                        repeatCount="indefinite"
-                      />
-                    </circle>
-                    <circle cx={n.x} cy={n.y} r="2.2" fill="#D99A00" />
+                {nodes.map((n) => (
+                  <g key={n.label}>
+                    <circle cx={n.x} cy={n.y} r="4" fill="#F4B400" opacity="0.3" />
+                    <circle cx={n.x} cy={n.y} r="1.9" fill="#D99A00" />
+                    <text
+                      x={n.labelX}
+                      y={n.labelY}
+                      fontSize="4.2"
+                      fontWeight="600"
+                      fill="#4A4A48"
+                      fillOpacity="0.75"
+                      textAnchor={n.anchor}
+                    >
+                      {n.label}
+                    </text>
                   </g>
                 ))}
               </svg>
@@ -71,7 +70,6 @@ export default function Districts() {
           {/* District list */}
           <div>
             <SectionHeading
-              eyebrow={d.districtsEyebrow}
               title={d.districtsTitle}
               intro={d.districtsIntro}
               align="left"
@@ -84,14 +82,14 @@ export default function Districts() {
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     className="flex items-start gap-4 rounded-2xl border border-brand-charcoal/5 bg-white p-5 shadow-soft"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow/15 text-brand-yellow-deep">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-yellow/20 text-brand-ochre">
                       <MapPin size={18} />
                     </span>
                     <span>
                       <span className="block font-display text-lg font-semibold text-brand-charcoal">
                         {dist.name}
                       </span>
-                      <span className="mt-0.5 block text-sm text-brand-charcoal/60">
+                      <span className="mt-0.5 block text-sm text-brand-charcoal/75">
                         {dist.detail}
                       </span>
                     </span>

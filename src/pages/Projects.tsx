@@ -2,10 +2,11 @@ import { useMemo, useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
-import ProjectCard, { TAG_STYLES } from "../components/ProjectCard";
+import ProjectCard, { TAG_DOT } from "../components/ProjectCard";
 import DonateBanner from "../components/DonateBanner";
 import { useLanguage } from "../i18n";
 import { useContent, type Project } from "../content";
+import { useDonateModal } from "../components/DonateModal";
 import { MapPin, Close, ArrowRight } from "../components/icons";
 
 const FILTERS = ["All", "Ongoing", "Completed", "Upcoming"] as const;
@@ -36,46 +37,55 @@ export default function Projects() {
   return (
     <>
       <PageHeader
-        eyebrow={t.pages.projects.eyebrow}
         title={t.pages.projects.title}
         subtitle={t.pages.projects.subtitle}
         image="/images/prep/prep-sorting-supplies.jpg"
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="bg-white section-tight">
         <div className="container-x">
-          {/* Filter bar */}
-          <div className="mb-12 flex flex-wrap items-center gap-2 sm:gap-3">
-            {FILTERS.map((f) => {
-              const isActive = filter === f;
-              return (
-                <button
-                  key={f}
-                  onClick={() => setFilter(f)}
-                  className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? "text-brand-ink"
-                      : "text-brand-charcoal/60 hover:text-brand-charcoal"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="filter-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-brand-yellow shadow-glow"
-                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                    />
-                  )}
-                  {f}
-                  <span
-                    className={`ml-1.5 text-xs ${
-                      isActive ? "text-brand-ink/60" : "text-brand-charcoal/40"
+          {/* Filter bar: one track, one sliding thumb, counts as real badges */}
+          <div className="mb-12 -mx-6 overflow-x-auto px-6 no-scrollbar sm:mx-0 sm:px-0">
+            <div
+              className="segmented"
+              role="tablist"
+              aria-label="Filter projects by status"
+            >
+              {FILTERS.map((f) => {
+                const isActive = filter === f;
+                return (
+                  <button
+                    key={f}
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setFilter(f)}
+                    className={`segmented-item ${
+                      isActive
+                        ? "text-white"
+                        : "text-brand-charcoal/80 hover:text-brand-charcoal"
                     }`}
                   >
-                    {counts[f] ?? 0}
-                  </span>
-                </button>
-              );
-            })}
+                    {isActive && (
+                      <motion.span
+                        layoutId="filter-thumb"
+                        className="absolute inset-0 -z-10 rounded-full bg-brand-charcoal"
+                        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                      />
+                    )}
+                    {f}
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums transition-colors duration-300 ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-brand-charcoal/[0.07] text-brand-charcoal/80"
+                      }`}
+                    >
+                      {counts[f] ?? 0}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {filtered.length === 0 ? (
@@ -83,8 +93,8 @@ export default function Projects() {
               <p className="font-display text-xl font-semibold text-brand-charcoal">
                 Nothing here just yet
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/70">
-                No {filter.toLowerCase()} projects right now — try another filter
+              <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/80">
+                No {filter.toLowerCase()} projects right now. Try another filter
                 or check back soon.
               </p>
             </div>
@@ -132,6 +142,8 @@ function ProjectModal({
   project: Project | null;
   onClose: () => void;
 }) {
+  const openDonateModal = useDonateModal();
+
   useEffect(() => {
     if (!project) return;
     document.body.style.overflow = "hidden";
@@ -151,7 +163,7 @@ function ProjectModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[60] flex items-end justify-center bg-brand-charcoal-deep/60 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-[60] flex items-end justify-center bg-brand-ink/60 p-0 backdrop-blur-sm sm:items-center sm:p-6"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -178,12 +190,12 @@ function ProjectModal({
                 alt={project.title}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal-deep/50 to-transparent" />
-              <span
-                className={`absolute left-5 top-5 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-soft ${
-                  TAG_STYLES[project.tag] ?? "bg-white text-brand-charcoal"
-                }`}
-              >
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/50 to-transparent" />
+              <span className="status-chip absolute left-5 top-5">
+                <span
+                  aria-hidden="true"
+                  className={`status-dot ${TAG_DOT[project.tag] ?? "bg-brand-charcoal/30"}`}
+                />
                 {project.tag}
               </span>
             </div>
@@ -199,10 +211,16 @@ function ProjectModal({
                 {project.text}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link to="/#partner" className="btn-primary" onClick={onClose}>
+                <button
+                  className="btn-primary"
+                  onClick={() => {
+                    onClose();
+                    openDonateModal();
+                  }}
+                >
                   Support this work
                   <ArrowRight size={16} />
-                </Link>
+                </button>
                 <Link to="/#partner" className="btn-light" onClick={onClose}>
                   Volunteer
                 </Link>
