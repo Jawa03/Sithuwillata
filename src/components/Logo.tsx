@@ -25,7 +25,7 @@ export default function Logo({
   const { t } = useLanguage();
   const titleColor = variant === "light" ? "text-white" : "text-brand-charcoal";
   const subColor =
-    variant === "light" ? "text-white/70" : "text-brand-charcoal/60";
+    variant === "light" ? "text-white/70" : "text-brand-charcoal/75";
 
   return (
     <Link

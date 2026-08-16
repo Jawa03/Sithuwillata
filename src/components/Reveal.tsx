@@ -58,7 +58,7 @@ export default function Reveal({
 }
 
 /**
- * Staggered container — direct children marked with `data-stagger`
+ * Staggered container: direct children marked with `data-stagger`
  * (or wrapped in <RevealItem>) animate in sequence.
  */
 export function RevealGroup({

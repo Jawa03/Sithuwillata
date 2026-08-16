@@ -15,7 +15,6 @@ export default function Journey() {
     <section className="wash-dark section">
       <div className="container-x">
         <SectionHeading
-          eyebrow={j.eyebrow}
           title={j.title}
           intro={j.intro}
           tone="light"

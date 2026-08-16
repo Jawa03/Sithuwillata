@@ -5,7 +5,7 @@ import { useLanguage } from "../i18n";
 import { useContent } from "../content";
 import { ArrowRight } from "./icons";
 
-/** Featured projects preview on the home page — first three, then a link out. */
+/** Featured projects preview on the home page: first three, then a link out. */
 export default function FeaturedProjects() {
   const { t } = useLanguage();
   const { projects } = useContent();
@@ -20,15 +20,12 @@ export default function FeaturedProjects() {
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <Reveal>
-              <span className="eyebrow">{p.eyebrow}</span>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 className="mt-5 h-display text-section text-brand-charcoal">
+              <h2 className="h-display text-section text-brand-charcoal">
                 {p.title}
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-5 text-pretty text-body-lg text-brand-charcoal/70">
+              <p className="mt-5 text-pretty text-body-lg text-brand-charcoal/80">
                 {p.intro}
               </p>
             </Reveal>

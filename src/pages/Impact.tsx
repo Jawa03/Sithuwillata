@@ -13,7 +13,6 @@ export default function Impact() {
   return (
     <>
       <PageHeader
-        eyebrow={t.pages.impact.eyebrow}
         title={t.pages.impact.title}
         subtitle={t.pages.impact.subtitle}
         image="/images/prep/prep-market-counter.jpg"

@@ -10,7 +10,6 @@ export default function About() {
   return (
     <>
       <PageHeader
-        eyebrow={t.pages.about.eyebrow}
         title={t.pages.about.title}
         subtitle={t.pages.about.subtitle}
         image="/images/prep/prep-boy-wrapping.jpg"

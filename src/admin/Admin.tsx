@@ -44,7 +44,7 @@ export default function Admin() {
   if (authed === null) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-brand-cream">
-        <p className="text-sm text-brand-charcoal/50">Loading…</p>
+        <p className="text-sm text-brand-charcoal/65">Loading…</p>
       </div>
     );
   }
@@ -91,7 +91,7 @@ function Login({ onSuccess }: { onSuccess: () => void }) {
           <h1 className="font-display text-2xl font-semibold text-brand-charcoal">
             Content Manager
           </h1>
-          <p className="mt-1 text-sm text-brand-charcoal/55">
+          <p className="mt-1 text-sm text-brand-charcoal/70">
             Sign in to update the website.
           </p>
           <div className="mt-6 space-y-4">
@@ -119,7 +119,7 @@ function Login({ onSuccess }: { onSuccess: () => void }) {
           </button>
         </form>
         <p className="mt-6 text-center text-sm">
-          <Link to="/" className="text-brand-charcoal/50 hover:text-brand-charcoal">
+          <Link to="/" className="text-brand-charcoal/65 hover:text-brand-charcoal">
             ← Back to website
           </Link>
         </p>
@@ -156,7 +156,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
     try {
       await api.saveContent(content);
       setDirty(false);
-      setNotice({ kind: "ok", text: "Saved — the website is updated." });
+      setNotice({ kind: "ok", text: "Saved. The website is updated." });
     } catch (err) {
       setNotice({
         kind: "error",
@@ -186,13 +186,13 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             <Logo showText={false} />
             <div className="leading-tight">
               <p className="text-sm font-bold text-brand-charcoal">Content Manager</p>
-              <p className="text-[11px] text-brand-charcoal/50">Sithuwillata Athwalak</p>
+              <p className="text-[11px] text-brand-charcoal/65">Sithuwillata Athwalak</p>
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               to="/"
-              className="hidden rounded-full px-4 py-2 text-sm font-medium text-brand-charcoal/70 hover:text-brand-charcoal sm:block"
+              className="hidden rounded-full px-4 py-2 text-sm font-medium text-brand-charcoal/80 hover:text-brand-charcoal sm:block"
             >
               View website
             </Link>
@@ -222,7 +222,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
               className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors ${
                 tab === t.id
                   ? "border-brand-charcoal text-brand-charcoal"
-                  : "border-transparent text-brand-charcoal/50 hover:text-brand-charcoal"
+                  : "border-transparent text-brand-charcoal/65 hover:text-brand-charcoal"
               }`}
             >
               {t.label}
@@ -245,7 +245,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
         )}
 
         {!content && isContentTab ? (
-          <p className="text-sm text-brand-charcoal/50">Loading content…</p>
+          <p className="text-sm text-brand-charcoal/65">Loading content…</p>
         ) : (
           <>
             {tab === "hero" && content && (
@@ -276,7 +276,7 @@ function SectionIntro({ title, text }: { title: string; text: string }) {
   return (
     <div className="mb-6">
       <h2 className="font-display text-2xl font-semibold text-brand-charcoal">{title}</h2>
-      <p className="mt-1 text-sm text-brand-charcoal/55">{text}</p>
+      <p className="mt-1 text-sm text-brand-charcoal/70">{text}</p>
     </div>
   );
 }
@@ -556,16 +556,16 @@ function SubscribersPanel() {
         text="People who signed up through the “Follow Our Journey” form on the home page."
       />
       {error && <p className="text-sm font-medium text-red-600">{error}</p>}
-      {!subs && !error && <p className="text-sm text-brand-charcoal/50">Loading…</p>}
+      {!subs && !error && <p className="text-sm text-brand-charcoal/65">Loading…</p>}
       {subs && subs.length === 0 && (
-        <p className="rounded-2xl border border-brand-charcoal/10 bg-white p-6 text-sm text-brand-charcoal/55">
+        <p className="rounded-2xl border border-brand-charcoal/10 bg-white p-6 text-sm text-brand-charcoal/70">
           No subscribers yet.
         </p>
       )}
       {subs && subs.length > 0 && (
         <div className="overflow-hidden rounded-2xl border border-brand-charcoal/10 bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="bg-brand-cream text-xs uppercase tracking-wider text-brand-charcoal/50">
+            <thead className="bg-brand-cream text-xs uppercase tracking-wider text-brand-charcoal/65">
               <tr>
                 <th className="px-5 py-3 font-semibold">Name</th>
                 <th className="px-5 py-3 font-semibold">Email</th>
@@ -575,9 +575,9 @@ function SubscribersPanel() {
             <tbody>
               {subs.map((s, i) => (
                 <tr key={i} className="border-t border-brand-charcoal/5">
-                  <td className="px-5 py-3">{s.firstName || "—"}</td>
+                  <td className="px-5 py-3">{s.firstName || "-"}</td>
                   <td className="px-5 py-3">{s.email}</td>
-                  <td className="px-5 py-3 text-brand-charcoal/55">
+                  <td className="px-5 py-3 text-brand-charcoal/70">
                     {new Date(s.date).toLocaleDateString()}
                   </td>
                 </tr>

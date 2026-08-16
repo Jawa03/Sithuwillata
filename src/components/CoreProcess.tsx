@@ -17,7 +17,6 @@ export default function CoreProcess() {
     <section id="how-we-work" className="scroll-mt-24 bg-brand-cream section">
       <div className="container-x">
         <SectionHeading
-          eyebrow={t.coreProcess.eyebrow}
           title={t.coreProcess.heading}
           intro={t.coreProcess.intro}
           align="left"
@@ -47,7 +46,7 @@ export default function CoreProcess() {
                   <h3 className="font-display text-xl font-semibold leading-snug text-brand-charcoal">
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-pretty text-[15px] leading-relaxed text-brand-charcoal/70">
+                  <p className="mt-3 text-pretty text-[15px] leading-relaxed text-brand-charcoal/80">
                     {step.text}
                   </p>
                 </div>

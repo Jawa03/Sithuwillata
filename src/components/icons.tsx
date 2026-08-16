@@ -1,187 +1,123 @@
-/** Shared inline SVG icons — single source of truth for the whole site. */
+/**
+ * Shared inline SVG icons: single source of truth for the whole site.
+ *
+ * One drawing system, applied to every glyph:
+ *   - 24x24 grid, drawn on the same optical margins
+ *   - a single 1.5 stroke weight, round caps and joins
+ *   - outlines only, no fills, so nothing shouts louder than its neighbour
+ *
+ * Consistency in grid and weight is what makes a set read as drawn rather
+ * than collected. Add new icons to the same rules or the set stops cohering.
+ */
 
 type IconProps = { className?: string; size?: number };
 
-const base = (size = 24) => ({
-  width: size,
-  height: size,
-  viewBox: "0 0 24 24",
-});
+const stroked = (size: number) =>
+  ({
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.5,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+  }) as const;
 
 export function ArrowRight({ className = "", size = 18 }: IconProps) {
   return (
-    <svg {...base(size)} fill="none" className={className}>
-      <path
-        d="M5 12h14M13 6l6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg {...stroked(size)} className={className}>
+      <path d="M4 12h15M13.5 5.5 20 12l-6.5 6.5" />
     </svg>
   );
 }
 
+/** Donate. */
 export function Heart({ className = "", size = 24 }: IconProps) {
   return (
-    <svg {...base(size)} fill="currentColor" className={className}>
-      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+    <svg {...stroked(size)} className={className}>
+      <path d="M12 20.1C6.4 16 3.6 12.9 3.6 9.6A4.6 4.6 0 0 1 8.2 5c1.6 0 3 .8 3.8 2.1A4.6 4.6 0 0 1 15.8 5a4.6 4.6 0 0 1 4.6 4.6c0 3.3-2.8 6.4-8.4 10.5Z" />
     </svg>
   );
 }
 
+/** Volunteer: an open hand, offered. */
 export function Hand({ className = "", size = 24 }: IconProps) {
   return (
-    <svg
-      {...base(size)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M7 11V6a1.5 1.5 0 013 0v5M10 11V4.5a1.5 1.5 0 013 0V11M13 11V6a1.5 1.5 0 013 0v6M16 9.5a1.5 1.5 0 013 0V14c0 3.3-2.7 6-6 6h-1.6c-1.7 0-3.3-.8-4.3-2.2L4 13.5c-.6-.9.4-2 1.4-1.6L7 12.6" />
+    <svg {...stroked(size)} className={className}>
+      <path d="M9 12V5.8a1.75 1.75 0 1 1 3.5 0V11" />
+      <path d="M12.5 11V4.8a1.75 1.75 0 1 1 3.5 0V11" />
+      <path d="M16 11.5V7.3a1.75 1.75 0 1 1 3.5 0v6.4a6.5 6.5 0 0 1-6.5 6.5h-.6a5.5 5.5 0 0 1-4.5-2.3l-3-4.2a1.75 1.75 0 0 1 2.7-2.2L9 13.2" />
     </svg>
   );
 }
 
+/** Learning and school supplies. */
 export function Book({ className = "", size = 24 }: IconProps) {
   return (
-    <svg
-      {...base(size)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M4 5.5A2.5 2.5 0 016.5 3H12v16H6.5A2.5 2.5 0 004 21.5zM20 5.5A2.5 2.5 0 0017.5 3H12v16h5.5a2.5 2.5 0 012.5 2.5z" />
+    <svg {...stroked(size)} className={className}>
+      <path d="M12 7.2v12.6" />
+      <path d="M12 7.2C10.5 5.8 8.4 5.1 5.9 5.1H3.6v12h2.5c2.3 0 4.4.7 5.9 2" />
+      <path d="M12 7.2c1.5-1.4 3.6-2.1 6.1-2.1h2.3v12h-2.5c-2.3 0-4.4.7-5.9 2" />
     </svg>
   );
 }
 
+/** Community and partners. */
 export function Users({ className = "", size = 24 }: IconProps) {
   return (
-    <svg
-      {...base(size)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <circle cx="9" cy="8" r="3" />
-      <path d="M3 20a6 6 0 0112 0M16 5.5a3 3 0 010 5.8M21 20a6 6 0 00-4.5-5.8" />
+    <svg {...stroked(size)} className={className}>
+      <circle cx="9.2" cy="8.2" r="3.3" />
+      <path d="M3.4 19.6a5.8 5.8 0 0 1 11.6 0" />
+      <path d="M16.2 5.4a3.3 3.3 0 0 1 0 5.9" />
+      <path d="M17.6 13.9a5.8 5.8 0 0 1 3 5.7" />
     </svg>
   );
 }
 
-export function Eye({ className = "", size = 24 }: IconProps) {
+/** Potential: a seedling breaking ground. */
+export function Seed({ className = "", size = 24 }: IconProps) {
   return (
-    <svg
-      {...base(size)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
-      <circle cx="12" cy="12" r="2.8" />
+    <svg {...stroked(size)} className={className}>
+      <path d="M12 20.8v-8.2" />
+      <path d="M12 13.2c0-3.5 2.7-6.4 6.1-6.4 0 3.5-2.7 6.4-6.1 6.4Z" />
+      <path d="M12 16.4c0-2.9-2.2-5.2-5-5.2 0 2.9 2.2 5.2 5 5.2Z" />
     </svg>
   );
 }
 
 export function MapPin({ className = "", size = 18 }: IconProps) {
   return (
-    <svg
-      {...base(size)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0112 4a6.5 6.5 0 016.5 6.8C18.5 15.6 12 21 12 21z" />
-      <circle cx="12" cy="10.5" r="2.3" />
-    </svg>
-  );
-}
-
-export function Calendar({ className = "", size = 18 }: IconProps) {
-  return (
-    <svg
-      {...base(size)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <rect x="3.5" y="5" width="17" height="16" rx="3" />
-      <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+    <svg {...stroked(size)} className={className}>
+      <path d="M12 20.8c4.4-4.2 6.5-7.6 6.5-10.2a6.5 6.5 0 1 0-13 0c0 2.6 2.2 6 6.5 10.2Z" />
+      <circle cx="12" cy="10.3" r="2.4" />
     </svg>
   );
 }
 
 export function Check({ className = "", size = 18 }: IconProps) {
   return (
-    <svg {...base(size)} fill="none" className={className}>
-      <path
-        d="M5 13l4 4L19 7"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg {...stroked(size)} className={className}>
+      <path d="M4.8 12.4 9.6 17.2 19.2 6.8" />
     </svg>
   );
 }
 
-export function Quote({ className = "", size = 48 }: IconProps) {
+export function Bank({ className = "", size = 24 }: IconProps) {
   return (
-    <svg {...base(size)} fill="currentColor" className={className}>
-      <path d="M9.5 6C6.5 7 5 9.5 5 13v5h5v-5H7.5c0-2 .8-3.5 2.5-4.2L9.5 6zm9 0c-3 1-4.5 3.5-4.5 7v5h5v-5h-2.5c0-2 .8-3.5 2.5-4.2L18.5 6z" />
+    <svg {...stroked(size)} className={className}>
+      <path d="M3.4 9.8 12 4.6l8.6 5.2" />
+      <path d="M5.9 12.2v6.1M10 12.2v6.1M14 12.2v6.1M18.1 12.2v6.1" />
+      <path d="M3.4 20.6h17.2" />
     </svg>
   );
 }
 
-export function Seed({ className = "", size = 24 }: IconProps) {
+export function Copy({ className = "", size = 18 }: IconProps) {
   return (
-    <svg
-      {...base(size)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M12 21c0-5 0-9 5-12M12 21c0-4-1-7-5-9" />
-      <path d="M17 9c2-.5 3.5-2.5 3.5-5C18 4 16 5.5 15.5 7.5M7 12C5 11 3.5 8.5 3.5 6 6 6 8 8 8.5 10" />
-    </svg>
-  );
-}
-
-export function Compass({ className = "", size = 24 }: IconProps) {
-  return (
-    <svg
-      {...base(size)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M15.5 8.5l-2 5-5 2 2-5z" />
+    <svg {...stroked(size)} className={className}>
+      <rect x="9.2" y="9.2" width="11.2" height="11.2" rx="2.6" />
+      <path d="M15.6 9.2V6.6a2.6 2.6 0 0 0-2.6-2.6H6.2a2.6 2.6 0 0 0-2.6 2.6V13a2.6 2.6 0 0 0 2.6 2.6h2.6" />
     </svg>
   );
 }
@@ -193,32 +129,39 @@ export function Chevron({
 }: IconProps & { open?: boolean }) {
   return (
     <svg
-      {...base(size)}
-      fill="none"
+      {...stroked(size)}
       className={`${className} transition-transform duration-300 ${
         open ? "rotate-180" : ""
       }`}
     >
-      <path
-        d="M6 9l6 6 6-6"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d="M5.75 8.75 12 15l6.25-6.25" />
     </svg>
   );
 }
 
 export function Close({ className = "", size = 24 }: IconProps) {
   return (
-    <svg {...base(size)} fill="none" className={className}>
-      <path
-        d="M6 6l12 12M18 6L6 18"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+    <svg {...stroked(size)} className={className}>
+      <path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" />
+    </svg>
+  );
+}
+
+/**
+ * The one deliberate exception to the outline rule: a quotation mark is a
+ * typographic glyph, not a pictogram, so it is set solid like the letterform
+ * it stands in for.
+ */
+export function Quote({ className = "", size = 48 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+    >
+      <path d="M4.6 18.4v-4.7c0-4.2 2.1-7 6-8.1l.8 2.4c-2.2.8-3.4 2.1-3.5 4h2.9v6.4H4.6Zm9 0v-4.7c0-4.2 2.1-7 6-8.1l.8 2.4c-2.2.8-3.4 2.1-3.5 4h2.9v6.4h-6.2Z" />
     </svg>
   );
 }

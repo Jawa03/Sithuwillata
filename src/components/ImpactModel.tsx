@@ -5,7 +5,7 @@ import { useLanguage, renderRich } from "../i18n";
 import { ArrowRight } from "./icons";
 
 /**
- * Vision & Mission — two calm statement cards straight from the brand
+ * Vision & Mission: two calm statement cards straight from the brand
  * articulation: a soft cream panel and a deep charcoal panel, no imagery,
  * letting the words carry the weight.
  */
@@ -21,7 +21,6 @@ export default function ImpactModel() {
     <section id="vision-mission" className="scroll-mt-24 bg-white section">
       <div className="container-x">
         <SectionHeading
-          eyebrow={t.impactModel.eyebrow}
           title={t.impactModel.heading}
           align="left"
         />
@@ -55,7 +54,7 @@ export default function ImpactModel() {
                     </p>
                     <Link
                       to={card.href}
-                      className={`mt-9 inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300 hover:gap-3 ${
+                      className={`link-arrow mt-9 inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300 ${
                         isDark ? "text-brand-yellow" : "text-brand-ochre"
                       }`}
                     >

@@ -1,6 +1,8 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../i18n";
+import { useDonateModal } from "./DonateModal";
 import { ArrowRight } from "./icons";
 
 /**
@@ -15,9 +17,19 @@ export default function DonateBanner({
 }) {
   const { t } = useLanguage();
   const c = t.donateBanner;
+  const openDonateModal = useDonateModal();
+  const ref = useRef<HTMLElement>(null);
+
+  // The photograph drifts slightly slower than the page, so the banner gains
+  // depth as it scrolls past without ever detaching from its frame.
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
 
   return (
-    <section className="bg-brand-cream section-tight">
+    <section ref={ref} className="bg-brand-cream section-tight">
       <div className="container-x">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -26,19 +38,19 @@ export default function DonateBanner({
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="relative overflow-hidden rounded-[2rem]"
         >
-        <img
+        <motion.img
           src={image}
           alt=""
           aria-hidden="true"
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover"
+          style={{ y: imageY }}
+          className="absolute inset-0 h-[116%] w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-tr from-brand-ink via-brand-ink/85 to-brand-ink/40" />
 
         <div className="relative px-7 py-16 sm:px-14 sm:py-24 lg:px-20 lg:py-28">
           <div className="max-w-2xl">
-            <span className="chip-dark">{c.eyebrow}</span>
-            <h2 className="mt-6 h-display text-section text-white">
+            <h2 className="h-display text-section text-white">
               {c.title}
               <span className="font-serif italic text-brand-yellow"> {c.titleAccent}</span>
             </h2>
@@ -46,10 +58,10 @@ export default function DonateBanner({
               {c.intro}
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Link to="/#partner" className="btn-light text-base">
+              <button onClick={openDonateModal} className="btn-light text-base">
                 {c.donate}
                 <ArrowRight />
-              </Link>
+              </button>
               <Link to="/#partner" className="btn-ghost-light text-base">
                 {c.volunteer}
               </Link>

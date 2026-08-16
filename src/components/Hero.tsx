@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage, renderRich } from "../i18n";
 import { useContent } from "../content";
+import { useDonateModal } from "./DonateModal";
 import { ArrowRight } from "./icons";
 
 const HERO_SLIDE_INTERVAL_MS = 6500;
 
-// The charity's own photos — never hotlinked third-party imagery.
+// The charity's own photos, never hotlinked third-party imagery.
 const HERO_SLIDES = [
   {
     src: "/images/prep/prep-sorting-supplies.jpg",
@@ -26,6 +27,7 @@ const HERO_SLIDES = [
 export default function Hero() {
   const { t } = useLanguage();
   const { hero } = useContent();
+  const openDonateModal = useDonateModal();
   const ref = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [activeSlide, setActiveSlide] = useState(0);
@@ -51,7 +53,7 @@ export default function Hero() {
       className="bg-brand-cream px-3 pb-3 pt-24 sm:px-4 sm:pb-4 sm:pt-28 lg:px-5"
     >
       <div className="relative h-[88svh] min-h-[600px] w-full overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]">
-        {/* Background slideshow — slow cross-fades only, no zooming */}
+        {/* Background slideshow: slow cross-fades only, no zooming */}
         <div className="absolute inset-0">
           {HERO_SLIDES.map((slide, index) => (
             <motion.img
@@ -83,20 +85,11 @@ export default function Hero() {
           className="relative flex h-full flex-col justify-end p-7 sm:p-12 lg:p-16"
         >
           <div className="max-w-4xl">
-            <motion.span
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="chip-dark"
-            >
-              {hero.badge}
-            </motion.span>
-
             <motion.h1
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 h-display text-hero text-white"
+              transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="h-display text-hero text-white"
             >
               {hero.titlePre}
               <span className="font-serif italic text-brand-yellow">
@@ -119,10 +112,10 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center"
             >
-              <Link to="/#partner" className="btn-light text-base">
+              <button onClick={openDonateModal} className="btn-light text-base">
                 {t.hero.donate}
                 <ArrowRight />
-              </Link>
+              </button>
               <Link to="/#partner" className="btn-ghost-light text-base">
                 {t.hero.volunteer}
               </Link>

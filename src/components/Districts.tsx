@@ -5,7 +5,7 @@ import { useLanguage } from "../i18n";
 import { MapPin } from "./icons";
 
 /**
- * "Across the island" — district highlights beside a simplified map of
+ * "Across the island": district highlights beside a simplified map of
  * Sri Lanka. Drawn inline so it stays fast and works offline / prerendered.
  */
 export default function Districts() {
@@ -70,7 +70,6 @@ export default function Districts() {
           {/* District list */}
           <div>
             <SectionHeading
-              eyebrow={d.districtsEyebrow}
               title={d.districtsTitle}
               intro={d.districtsIntro}
               align="left"
@@ -90,7 +89,7 @@ export default function Districts() {
                       <span className="block font-display text-lg font-semibold text-brand-charcoal">
                         {dist.name}
                       </span>
-                      <span className="mt-0.5 block text-sm text-brand-charcoal/60">
+                      <span className="mt-0.5 block text-sm text-brand-charcoal/75">
                         {dist.detail}
                       </span>
                     </span>

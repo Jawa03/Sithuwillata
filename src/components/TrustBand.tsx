@@ -6,7 +6,7 @@ import { useContent } from "../content";
 /**
  * Directly below the hero: the brand belief as a single, centred statement
  * (echoing the brand deck), followed by a quiet row of impact counters.
- * Establishes what we stand for — and the trust to back it — before we
+ * Establishes what we stand for, and the trust to back it, before we
  * ask for anything.
  */
 export default function TrustBand() {
@@ -20,21 +20,18 @@ export default function TrustBand() {
         {/* Belief statement */}
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <span className="eyebrow justify-center">{b.eyebrow}</span>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="mt-6 h-display text-statement text-brand-charcoal">
+            <h2 className="h-display text-statement text-brand-charcoal">
               {b.statement}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mx-auto mt-6 max-w-xl text-pretty text-body-lg text-brand-charcoal/70">
+            <p className="mx-auto mt-6 max-w-xl text-pretty text-body-lg text-brand-charcoal/80">
               {b.support}
             </p>
           </Reveal>
         </div>
 
-        {/* Impact counters — quiet, spacious */}
+        {/* Impact counters: quiet, spacious */}
         <RevealGroup className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 sm:mt-20 md:grid-cols-3 lg:grid-cols-5">
           {stats.map((stat, i) => (
             <RevealItem
@@ -54,7 +51,7 @@ export default function TrustBand() {
                     className="text-brand-charcoal"
                   />
                 </p>
-                <p className="mt-3 text-sm font-medium leading-snug text-brand-charcoal/60">
+                <p className="mt-3 text-sm font-medium leading-snug text-brand-charcoal/75">
                   {stat.label}
                 </p>
               </div>

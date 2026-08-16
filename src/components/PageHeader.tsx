@@ -4,20 +4,18 @@ import { renderRich } from "../i18n";
 import type { ReactNode } from "react";
 
 /**
- * The one shared opening template for every inner page: eyebrow + title +
- * intro on the left, a photo on the right, closed off by a hairline rule.
+ * The one shared opening template for every inner page: title and intro on
+ * the left, a photo on the right.
  * Keeping this identical across pages gives the site a consistent start
  * while the homepage keeps its own full hero.
  */
 export default function PageHeader({
-  eyebrow,
   title,
   subtitle,
   image,
   imageAlt = "",
   children,
 }: {
-  eyebrow?: string;
   title: string;
   subtitle?: string;
   image: string;
@@ -29,19 +27,14 @@ export default function PageHeader({
       <div className="container-x pb-14 sm:pb-16">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
-            {eyebrow && (
-              <Reveal>
-                <span className="eyebrow">{eyebrow}</span>
-              </Reveal>
-            )}
             <Reveal delay={0.05}>
-              <h1 className="mt-5 h-display text-hero text-brand-charcoal">
+              <h1 className="h-display text-hero text-brand-charcoal">
                 {renderRich(title)}
               </h1>
             </Reveal>
             {subtitle && (
               <Reveal delay={0.1}>
-                <p className="mt-6 max-w-xl text-pretty text-body-lg text-brand-charcoal/70">
+                <p className="mt-6 max-w-xl text-pretty text-body-lg text-brand-charcoal/80">
                   {subtitle}
                 </p>
               </Reveal>

@@ -2,11 +2,15 @@ import { motion } from "framer-motion";
 import type { Project } from "../content";
 import { MapPin, ArrowRight } from "./icons";
 
-// Solid chips so the label stays legible on top of any photo.
-export const TAG_STYLES: Record<string, string> = {
-  Ongoing: "bg-brand-yellow text-brand-ink",
-  Completed: "bg-white text-brand-charcoal",
-  Upcoming: "bg-brand-cream-deep text-brand-charcoal",
+/*
+ * Status is carried by a small coloured dot inside one consistent white
+ * chip, rather than by three differently-coloured pills. The chip stays
+ * legible on any photograph, and the palette stays monochrome plus accent.
+ */
+export const TAG_DOT: Record<string, string> = {
+  Ongoing: "bg-brand-yellow",
+  Completed: "bg-brand-charcoal",
+  Upcoming: "bg-brand-charcoal/30",
 };
 
 /**
@@ -36,11 +40,11 @@ export default function ProjectCard({
           className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-        <span
-          className={`absolute left-4 top-4 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-soft ${
-            TAG_STYLES[project.tag] ?? "bg-white text-brand-charcoal"
-          }`}
-        >
+        <span className="status-chip absolute left-4 top-4">
+          <span
+            aria-hidden="true"
+            className={`status-dot ${TAG_DOT[project.tag] ?? "bg-brand-charcoal/30"}`}
+          />
           {project.tag}
         </span>
       </div>
@@ -52,13 +56,13 @@ export default function ProjectCard({
         <h3 className="mt-3 text-balance font-display text-xl font-semibold leading-snug text-brand-charcoal">
           {project.title}
         </h3>
-        <p className="mt-2.5 flex-1 text-pretty text-sm leading-relaxed text-brand-charcoal/70">
+        <p className="mt-2.5 flex-1 text-pretty text-sm leading-relaxed text-brand-charcoal/80">
           {project.text}
         </p>
         {onOpen && (
           <button
             onClick={onOpen}
-            className="mt-5 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-brand-ochre transition-all duration-300 hover:gap-3"
+            className="link-arrow mt-5 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-brand-ochre transition-all duration-300"
           >
             {cta}
             <ArrowRight size={16} />

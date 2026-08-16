@@ -55,7 +55,7 @@ export type SiteContent = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Defaults — used until the CMS content loads (and during prerender). */
+/* Defaults, used until the CMS content loads (and during prerender). */
 /* ------------------------------------------------------------------ */
 
 export const DEFAULT_CONTENT: SiteContent = {
@@ -71,7 +71,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       "Receiving school supplies gave me confidence to begin the new term with hope.",
     name: "A Student",
     place: "Sri Lanka",
-    body: "A complete kit — exercise books, pencils, a bag that isn't torn — changes how a child walks through the school gate on the first day of term. That moment is what we pack for.",
+    body: "A complete kit of exercise books, pencils and a bag that isn't torn changes how a child walks through the school gate on the first day of term. That moment is what we pack for.",
     badge: "Ready to learn",
     image: "/images/prep/prep-sorting-supplies.jpg",
   },
@@ -155,7 +155,7 @@ export function mergeContent(remote: Partial<SiteContent> | null | undefined): S
 }
 
 /* ------------------------------------------------------------------ */
-/* Provider — fetches the live content from the CMS on mount.          */
+/* Provider: fetches the live content from the CMS on mount.           */
 /* ------------------------------------------------------------------ */
 
 const ContentContext = createContext<SiteContent>(DEFAULT_CONTENT);
@@ -171,7 +171,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         if (!cancelled && data) setContent(mergeContent(data));
       })
       .catch(() => {
-        /* API not running (e.g. static preview) — defaults stay in place. */
+        /* API not running (e.g. static preview), defaults stay in place. */
       });
     return () => {
       cancelled = true;

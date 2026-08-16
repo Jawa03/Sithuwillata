@@ -15,7 +15,7 @@ export const DEFAULT_CONTENT = {
       "Receiving school supplies gave me confidence to begin the new term with hope.",
     name: "A Student",
     place: "Sri Lanka",
-    body: "A complete kit — exercise books, pencils, a bag that isn't torn — changes how a child walks through the school gate on the first day of term. That moment is what we pack for.",
+    body: "A complete kit of exercise books, pencils and a bag that isn't torn changes how a child walks through the school gate on the first day of term. That moment is what we pack for.",
     badge: "Ready to learn",
     image: "/images/prep/prep-sorting-supplies.jpg",
   },

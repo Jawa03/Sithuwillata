@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { RevealGroup, RevealItem } from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { useLanguage } from "../i18n";
+import { useDonateModal } from "./DonateModal";
 import { Heart, Hand, Users, ArrowRight } from "./icons";
 
 const CARD_META = [
@@ -13,13 +14,13 @@ const CARD_META = [
 
 export default function PartnerWithUs() {
   const { t } = useLanguage();
+  const openDonateModal = useDonateModal();
   const CARDS = CARD_META.map((meta, i) => ({ ...meta, ...t.partner.cards[i] }));
 
   return (
     <section id="partner" className="scroll-mt-24 bg-white section">
       <div className="container-x">
         <SectionHeading
-          eyebrow={t.partner.eyebrow}
           title={t.partner.heading}
           intro={t.partner.intro}
           align="left"
@@ -39,16 +40,26 @@ export default function PartnerWithUs() {
                 <h3 className="relative mt-7 font-display text-2xl font-semibold tracking-tight text-brand-charcoal">
                   {card.title}
                 </h3>
-                <p className="relative mt-3 flex-1 text-pretty text-[15px] leading-relaxed text-brand-charcoal/70">
+                <p className="relative mt-3 flex-1 text-pretty text-[15px] leading-relaxed text-brand-charcoal/80">
                   {card.text}
                 </p>
-                <Link
-                  to={card.href}
-                  className="relative mt-7 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-brand-ochre transition-all duration-300 group-hover:gap-3"
-                >
-                  {card.cta}
-                  <ArrowRight size={16} />
-                </Link>
+                {card.id === "donate" ? (
+                  <button
+                    onClick={openDonateModal}
+                    className="link-arrow relative mt-7 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-brand-ochre transition-all duration-300"
+                  >
+                    {card.cta}
+                    <ArrowRight size={16} />
+                  </button>
+                ) : (
+                  <Link
+                    to={card.href}
+                    className="link-arrow relative mt-7 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-brand-ochre transition-all duration-300"
+                  >
+                    {card.cta}
+                    <ArrowRight size={16} />
+                  </Link>
+                )}
               </motion.div>
             </RevealItem>
           ))}

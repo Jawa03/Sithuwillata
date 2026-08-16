@@ -6,7 +6,7 @@ import { api } from "./api";
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-brand-charcoal/50">
+      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-brand-charcoal/65">
         {label}
       </span>
       {children}
@@ -71,7 +71,7 @@ export function ImagePicker({
           {value ? (
             <img src={value} alt="" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full items-center justify-center text-[10px] text-brand-charcoal/40">
+            <div className="flex h-full items-center justify-center text-[10px] text-brand-charcoal/60">
               No image
             </div>
           )}
@@ -183,7 +183,7 @@ export function AddButton({ onClick, children }: { onClick: () => void; children
     <button
       type="button"
       onClick={onClick}
-      className="w-full rounded-2xl border-2 border-dashed border-brand-charcoal/15 py-4 text-sm font-semibold text-brand-charcoal/60 transition-colors hover:border-brand-charcoal hover:text-brand-charcoal-deep"
+      className="w-full rounded-2xl border-2 border-dashed border-brand-charcoal/15 py-4 text-sm font-semibold text-brand-charcoal/75 transition-colors hover:border-brand-charcoal hover:text-brand-charcoal-deep"
     >
       + {children}
     </button>

@@ -3,13 +3,18 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Link, NavLink } from "react-router-dom";
 import Logo from "./Logo";
 import { useLanguage } from "../i18n";
+import { useDonateModal } from "./DonateModal";
 import { Heart, Hand, Book, Users, Chevron, ArrowRight } from "./icons";
 
 const NAV_HREFS = ["/", "/impact", "/projects", "/about", "/gallery"];
+// Donate and Sponsor School Supplies are money asks and open the bank
+// transfer sheet; Volunteer and Partner With Us route to the partner section.
 const GET_INVOLVED_ICONS = [Heart, Hand, Book, Users];
+const GET_INVOLVED_MONETARY = [true, false, true, false];
 
 export default function Navbar() {
   const { t } = useLanguage();
+  const openDonateModal = useDonateModal();
   const navLinks = NAV_HREFS.map((href, i) => ({
     href,
     label: t.nav.links[i].label,
@@ -17,6 +22,7 @@ export default function Navbar() {
   const getInvolved = GET_INVOLVED_ICONS.map((Icon, i) => ({
     Icon,
     href: "/#partner",
+    monetary: GET_INVOLVED_MONETARY[i],
     title: t.nav.getInvolved[i].title,
     desc: t.nav.getInvolved[i].desc,
   }));
@@ -81,7 +87,7 @@ export default function Navbar() {
                   `relative rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-brand-charcoal ${
                     isActive
                       ? "text-brand-charcoal"
-                      : "text-brand-charcoal/70"
+                      : "text-brand-charcoal/80"
                   }`
                 }
               >
@@ -123,38 +129,58 @@ export default function Navbar() {
                   >
                     <div className="overflow-hidden rounded-3xl border border-brand-charcoal/5 bg-white/95 p-3 shadow-lift backdrop-blur-xl">
                       <div className="grid grid-cols-2 gap-2">
-                        {getInvolved.map((card) => (
-                          <Link
-                            key={card.title}
-                            to={card.href}
-                            onClick={() => setMegaOpen(false)}
-                            className="group flex items-start gap-3 rounded-2xl p-4 transition-colors hover:bg-brand-cream"
-                          >
-                            <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-yellow/20 text-brand-ochre transition-colors duration-300 group-hover:bg-brand-yellow group-hover:text-brand-ink">
-                              <card.Icon size={20} />
-                            </span>
-                            <span>
-                              <span className="block text-sm font-semibold text-brand-charcoal">
-                                {card.title}
+                        {getInvolved.map((card) => {
+                          const content = (
+                            <>
+                              <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-yellow/20 text-brand-ochre transition-colors duration-300 group-hover:bg-brand-yellow group-hover:text-brand-ink">
+                                <card.Icon size={20} />
                               </span>
-                              <span className="mt-0.5 block text-xs leading-relaxed text-brand-charcoal/65">
-                                {card.desc}
+                              <span>
+                                <span className="block text-sm font-semibold text-brand-charcoal">
+                                  {card.title}
+                                </span>
+                                <span className="mt-0.5 block text-xs leading-relaxed text-brand-charcoal/75">
+                                  {card.desc}
+                                </span>
                               </span>
-                            </span>
-                          </Link>
-                        ))}
+                            </>
+                          );
+                          return card.monetary ? (
+                            <button
+                              key={card.title}
+                              onClick={() => {
+                                setMegaOpen(false);
+                                openDonateModal();
+                              }}
+                              className="group flex items-start gap-3 rounded-2xl p-4 text-left transition-colors hover:bg-brand-cream"
+                            >
+                              {content}
+                            </button>
+                          ) : (
+                            <Link
+                              key={card.title}
+                              to={card.href}
+                              onClick={() => setMegaOpen(false)}
+                              className="group flex items-start gap-3 rounded-2xl p-4 transition-colors hover:bg-brand-cream"
+                            >
+                              {content}
+                            </Link>
+                          );
+                        })}
                       </div>
                       <div className="mt-2 flex items-center justify-between rounded-2xl bg-brand-charcoal px-5 py-4">
                         <span className="text-sm text-white/90">
                           {t.nav.megaTagline}
                         </span>
-                        <Link
-                          to="/#partner"
-                          onClick={() => setMegaOpen(false)}
+                        <button
+                          onClick={() => {
+                            setMegaOpen(false);
+                            openDonateModal();
+                          }}
                           className="btn-light !px-5 !py-2 text-xs"
                         >
                           {t.nav.donateNow}
-                        </Link>
+                        </button>
                       </div>
                     </div>
                   </motion.div>
@@ -206,32 +232,52 @@ export default function Navbar() {
                     {l.label}
                   </NavLink>
                 ))}
-                <p className="px-4 text-xs font-semibold uppercase tracking-widest text-brand-charcoal/40">
+                <p className="px-4 text-xs font-semibold uppercase tracking-widest text-brand-charcoal/60">
                   {t.nav.getInvolvedHeading}
                 </p>
-                {getInvolved.map((card) => (
-                  <Link
-                    key={card.title}
-                    to={card.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-brand-cream"
-                  >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-yellow/20 text-brand-ochre">
-                      <card.Icon size={18} />
-                    </span>
-                    <span className="text-sm font-medium text-brand-charcoal">
-                      {card.title}
-                    </span>
-                  </Link>
-                ))}
-                <Link
-                  to="/#partner"
-                  onClick={() => setMobileOpen(false)}
+                {getInvolved.map((card) => {
+                  const content = (
+                    <>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-yellow/20 text-brand-ochre">
+                        <card.Icon size={18} />
+                      </span>
+                      <span className="text-sm font-medium text-brand-charcoal">
+                        {card.title}
+                      </span>
+                    </>
+                  );
+                  return card.monetary ? (
+                    <button
+                      key={card.title}
+                      onClick={() => {
+                        setMobileOpen(false);
+                        openDonateModal();
+                      }}
+                      className="flex items-center gap-3 rounded-2xl px-4 py-3 text-left hover:bg-brand-cream"
+                    >
+                      {content}
+                    </button>
+                  ) : (
+                    <Link
+                      key={card.title}
+                      to={card.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-brand-cream"
+                    >
+                      {content}
+                    </Link>
+                  );
+                })}
+                <button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openDonateModal();
+                  }}
                   className="btn-primary mt-4"
                 >
                   {t.nav.donateToday}
                   <ArrowRight />
-                </Link>
+                </button>
               </div>
             </div>
           </motion.div>
@@ -243,18 +289,19 @@ export default function Navbar() {
 
 function BurgerIcon({ open }: { open: boolean }) {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path
-        d={open ? "M6 6l12 12" : "M4 7h16"}
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      {!open && (
-        <path d="M4 12h16M4 17h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      )}
-      {open && (
-        <path d="M6 18L18 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+    >
+      {open ? (
+        <path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" />
+      ) : (
+        <path d="M4 7.5h16M4 12h16M4 16.5h10" />
       )}
     </svg>
   );

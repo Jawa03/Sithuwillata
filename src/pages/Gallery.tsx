@@ -4,14 +4,14 @@ import PageHeader from "../components/PageHeader";
 import DonateBanner from "../components/DonateBanner";
 import { useLanguage } from "../i18n";
 import { useContent } from "../content";
-import { Close } from "../components/icons";
+import { ArrowRight, Close } from "../components/icons";
 
 export default function Gallery() {
   const { t } = useLanguage();
   const { gallery } = useContent();
   const shouldReduceMotion = useReducedMotion();
   const [index, setIndex] = useState<number | null>(null);
-  // +1 when moving to the next image, -1 for the previous — drives the
+  // +1 when moving to the next image, -1 for the previous, drives the
   // slide direction inside the lightbox.
   const [direction, setDirection] = useState(0);
 
@@ -44,7 +44,6 @@ export default function Gallery() {
   return (
     <>
       <PageHeader
-        eyebrow={t.pages.gallery.eyebrow}
         title={t.pages.gallery.title}
         subtitle={t.pages.gallery.subtitle}
         image="/images/prep/prep-shopping.jpg"
@@ -57,7 +56,7 @@ export default function Gallery() {
               <p className="font-display text-xl font-semibold text-brand-charcoal">
                 Photos on the way
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/70">
+              <p className="mt-2 text-sm leading-relaxed text-brand-charcoal/80">
                 We're gathering moments from our latest visits. Check back soon.
               </p>
             </div>
@@ -210,28 +209,23 @@ export default function Gallery() {
 
 function ExpandIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 4H5a1 1 0 00-1 1v4M15 4h4a1 1 0 011 1v4M9 20H5a1 1 0 01-1-1v-4M15 20h4a1 1 0 001-1v-4" />
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9.5 4.5H6A1.5 1.5 0 0 0 4.5 6v3.5M14.5 4.5H18A1.5 1.5 0 0 1 19.5 6v3.5M9.5 19.5H6A1.5 1.5 0 0 1 4.5 18v-3.5M14.5 19.5H18a1.5 1.5 0 0 0 1.5-1.5v-3.5" />
     </svg>
   );
 }
 
 function ArrowIcon({ dir }: { dir: "left" | "right" }) {
   return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      className={dir === "left" ? "rotate-180" : ""}
-    >
-      <path
-        d="M5 12h14M13 6l6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <ArrowRight size={22} className={dir === "left" ? "rotate-180" : ""} />
   );
 }

@@ -7,7 +7,7 @@ import { useContent } from "../content";
 import { ArrowRight, Check } from "./icons";
 
 /**
- * "Our story" — an asymmetric split with an overlapping stat card on the
+ * "Our story": an asymmetric split with an overlapping stat card on the
  * imagery. Warm, human, and the first place we tell people who we are.
  */
 export default function HomeStory() {
@@ -47,7 +47,7 @@ export default function HomeStory() {
                 <p className="font-display text-3xl font-semibold text-brand-charcoal">
                   <Counter value={s.statValue} suffix={s.statSuffix} />
                 </p>
-                <p className="mt-1 max-w-[9rem] text-sm font-medium leading-snug text-brand-charcoal/60">
+                <p className="mt-1 max-w-[9rem] text-sm font-medium leading-snug text-brand-charcoal/75">
                   {s.statLabel}
                 </p>
               </motion.div>
@@ -57,15 +57,12 @@ export default function HomeStory() {
           {/* Copy */}
           <div className="order-2">
             <Reveal>
-              <span className="eyebrow">{s.eyebrow}</span>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 className="mt-5 h-display text-section text-brand-charcoal">
+              <h2 className="h-display text-section text-brand-charcoal">
                 {s.title}
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-6 max-w-lg text-pretty text-body-lg text-brand-charcoal/70">
+              <p className="mt-6 max-w-lg text-pretty text-body-lg text-brand-charcoal/80">
                 {s.body}
               </p>
             </Reveal>

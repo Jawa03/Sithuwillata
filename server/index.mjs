@@ -1,7 +1,7 @@
 // Sithuwillata Athwalak CMS server.
 //
 // Dev:  `npm run dev` starts this alongside Vite (Vite proxies /api and /uploads here).
-// Prod: `npm run build` then `npm start` — this server serves the prerendered
+// Prod: `npm run build` then `npm start`. This server serves the prerendered
 //       site from dist/ plus the CMS API and uploaded images.
 //
 // Runtime state lives in server/data (content, admin account, subscribers)
@@ -69,7 +69,7 @@ if (!fs.existsSync(AUTH_FILE)) {
   const password = process.env.ADMIN_PASSWORD || "admin123";
   writeJson(AUTH_FILE, { username, password: hashPassword(password) });
   console.log(
-    `[cms] Created admin account — username "${username}", password "${password}". ` +
+    `[cms] Created admin account. Username "${username}", password "${password}". ` +
       `Change it from the dashboard (Settings tab).`
   );
 }
@@ -246,8 +246,8 @@ if (fs.existsSync(DIST_DIR)) {
 app.listen(PORT, () => {
   console.log(`[cms] API listening on http://localhost:${PORT}`);
   if (fs.existsSync(DIST_DIR)) {
-    console.log(`[cms] Serving site from dist/ — open http://localhost:${PORT}`);
+    console.log(`[cms] Serving site from dist/. Open http://localhost:${PORT}`);
   } else {
-    console.log(`[cms] No dist/ build found — running in API-only mode (use Vite for the site).`);
+    console.log(`[cms] No dist/ build found. Running in API-only mode (use Vite for the site).`);
   }
 });

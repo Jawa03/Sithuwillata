@@ -5,7 +5,7 @@ import { useLanguage } from "../i18n";
 import { useContent } from "../content";
 
 /**
- * Impact metrics — a large featured lead figure paired with a supporting
+ * Impact metrics: a large featured lead figure paired with a supporting
  * grid of photo-backed stat tiles. Numbers count up on scroll.
  */
 export default function ImpactNumbers() {
@@ -17,7 +17,6 @@ export default function ImpactNumbers() {
     <section id="impact" className="scroll-mt-24 bg-white section">
       <div className="container-x">
         <SectionHeading
-          eyebrow={t.impactNumbers.eyebrow}
           title={t.impactNumbers.heading}
           align="left"
         />
@@ -53,7 +52,7 @@ export default function ImpactNumbers() {
                   <p className="font-display text-3xl font-semibold tracking-tight text-brand-charcoal sm:text-4xl">
                     <Counter value={stat.value} suffix={stat.suffix} />
                   </p>
-                  <p className="mt-2 text-sm font-medium leading-snug text-brand-charcoal/60">
+                  <p className="mt-2 text-sm font-medium leading-snug text-brand-charcoal/75">
                     {stat.label}
                   </p>
                 </div>

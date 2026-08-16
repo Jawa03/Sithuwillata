@@ -5,7 +5,7 @@ import { useLanguage } from "../i18n";
 import { Quote } from "./icons";
 
 /**
- * Testimonials — a lead quote card plus a supporting grid. Real faces and
+ * Testimonials: a lead quote card plus a supporting grid. Real faces and
  * voices build the emotional trust that converts visitors into supporters.
  */
 export default function Testimonials() {
@@ -17,14 +17,13 @@ export default function Testimonials() {
     <section className="bg-brand-cream section">
       <div className="container-x">
         <SectionHeading
-          eyebrow={tt.eyebrow}
           title={tt.title}
           intro={tt.intro}
           align="left"
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
-          {/* Lead testimonial — photo + quote */}
+          {/* Lead testimonial: photo + quote */}
           <Reveal>
             <figure className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-[2rem] p-8 shadow-card sm:p-10">
               <img
@@ -77,7 +76,7 @@ export default function Testimonials() {
                       <span className="block text-sm font-semibold text-brand-charcoal">
                         {item.name}
                       </span>
-                      <span className="block text-xs text-brand-charcoal/60">
+                      <span className="block text-xs text-brand-charcoal/75">
                         {item.role}
                       </span>
                     </span>

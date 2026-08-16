@@ -18,10 +18,10 @@ export function renderRich(text: string): ReactNode {
 
 /*
  * All site copy follows the Sithuwillata Athwelak brand articulation:
- *   Vision   — A future where every child has the opportunity to realise
+ *   Vision:   A future where every child has the opportunity to realise
  *              their potential.
- *   Mission  — Creating opportunities that unlock potential.
- *   Tone     — Optimistic but never unrealistic. Empowering but never
+ *   Mission:  Creating opportunities that unlock potential.
+ *   Tone:     Optimistic but never unrealistic. Empowering but never
  *              pity-driven. Approachable but never overly emotional.
  *              Trustworthy but never complicated.
  */
@@ -69,20 +69,18 @@ export const translations = {
     scroll: "Scroll",
   },
   belief: {
-    eyebrow: "Our belief",
     statement: "No child should start the school year with an empty bag.",
     support:
       "Plenty of children in rural Sri Lanka miss the first weeks of term because exercise books and pencils cost more than the family can spare that month. That's a fixable problem, and we fix it one kit at a time.",
   },
   coreProcess: {
-    eyebrow: "How we work",
     heading: "From Pettah market to the classroom",
     intro:
       "There's no complicated model here. A teacher tells us what their students are missing, we buy it in bulk, volunteers pack it, and **we bring it to the school ourselves**.",
     steps: [
       {
         title: "Ask the Teachers",
-        text: "Every drive starts with the people who see the gap daily. Principals and teachers tell us what their students actually need — that list, not our guess, becomes the shopping list.",
+        text: "Every drive starts with the people who see the gap daily. Principals and teachers tell us what their students actually need. That list, not our guess, becomes the shopping list.",
       },
       {
         title: "Buy and Pack Together",
@@ -95,7 +93,6 @@ export const translations = {
     ],
   },
   impactModel: {
-    eyebrow: "Our purpose",
     heading: "What all of this is for.",
     cards: [
       {
@@ -113,16 +110,14 @@ export const translations = {
     ],
   },
   featuredStory: {
-    eyebrow: "A story of confidence",
     quote:
       "Receiving school supplies gave me confidence to begin the new term with hope.",
     name: "A Student",
     place: "Sri Lanka",
-    body: "A complete kit — exercise books, pencils, a bag that isn't torn — changes how a child walks through the school gate on the first day of term. That moment is what we pack for.",
+    body: "A complete kit of exercise books, pencils and a bag that isn't torn changes how a child walks through the school gate on the first day of term. That moment is what we pack for.",
     badge: "Ready to learn",
   },
   impactNumbers: {
-    eyebrow: "Our impact",
     heading: "What the boxes add up to.",
     stats: [
       "Students Supported",
@@ -133,7 +128,6 @@ export const translations = {
     ],
   },
   partner: {
-    eyebrow: "Get involved",
     heading: "There's a job here for you.",
     intro:
       "Everything we do runs on donated money and donated weekends. Pick whichever way in suits you.",
@@ -145,7 +139,7 @@ export const translations = {
       },
       {
         title: "Volunteer",
-        text: "Come to one packing night and you'll see why people keep returning. Counting, wrapping, labelling — simple work that matters.",
+        text: "Come to one packing night and you'll see why people keep returning. Counting, wrapping, labelling: simple work that matters.",
         cta: "Join Us",
       },
       {
@@ -158,7 +152,7 @@ export const translations = {
   newsletter: {
     heading: "Hear about the next delivery",
     intro:
-      "One short email when something real happens — a packing night scheduled, a school reached, a drive completed. Nothing else.",
+      "One short email when something real happens: a packing night scheduled, a school reached, a drive completed. Nothing else.",
     thanksTitle: "Thank you!",
     thanksBody: "We'll write when there's news worth sending.",
     firstName: "First Name",
@@ -167,22 +161,19 @@ export const translations = {
   },
   pages: {
     impact: {
-      eyebrow: "Our impact",
       title: "Counted kit by kit.",
       subtitle:
         "Nothing here is a projection. These are the students, schools and districts that packed boxes have actually reached since 2021.",
     },
     about: {
-      eyebrow: "About us",
       title: "It started around a kitchen table.",
       subtitle:
-        "Sithuwillata Athwelak is a volunteer effort — friends, families and donors who buy, pack and deliver school kits to children in rural Sri Lanka.",
+        "Sithuwillata Athwelak is a volunteer effort of friends, families and donors who buy, pack and deliver school kits to children in rural Sri Lanka.",
     },
     projects: {
-      eyebrow: "Our work",
       title: "What we're working on.",
       subtitle:
-        "Market runs, packing nights, school deliveries — and where each one stands right now.",
+        "Market runs, packing nights and school deliveries, with where each one stands right now.",
       items: [
         {
           tag: "Ongoing",
@@ -229,7 +220,6 @@ export const translations = {
       ],
     },
     gallery: {
-      eyebrow: "Gallery",
       title: "Days like these.",
       subtitle:
         "Straight from our camera rolls: haggling in the Pettah market, packing late at the hub, and stacking the finished kits for the road.",
@@ -265,11 +255,10 @@ export const translations = {
       },
     ],
     tagline:
-      "A volunteer-run effort putting school supplies into the hands of children across rural Sri Lanka — bought wholesale, packed by hand, delivered in person.",
+      "A volunteer-run effort putting school supplies into the hands of children across rural Sri Lanka. Bought wholesale, packed by hand, delivered in person.",
     madeWith: "Made with care in Sri Lanka.",
   },
   donateBanner: {
-    eyebrow: "The next drive is coming",
     title: "Help fill",
     titleAccent: "the next box.",
     intro:
@@ -277,14 +266,31 @@ export const translations = {
     donate: "Donate Now",
     volunteer: "Volunteer With Us",
   },
+  // No payment gateway. Every gift moves by direct bank transfer, and this
+  // is the detail sheet the "Donate" buttons across the site open.
+  donateModal: {
+    title: "Send it straight to the account.",
+    intro:
+      "We don't run a card or online payment gateway. Transfer directly using the details below, tap to copy each one.",
+    fields: [
+      { label: "Account Name", value: "Sithuwillata Athwelak" },
+      { label: "Bank", value: "Commercial Bank of Ceylon PLC" },
+      { label: "Branch", value: "Colombo 07" },
+      { label: "Account Number", value: "8012 3456 7890" },
+      { label: "SWIFT / BIC", value: "CCEYLKLX" },
+    ],
+    reference: "Add your name as the payment reference, so we know who to thank.",
+    copy: "Copy",
+    copied: "Copied",
+    close: "Close",
+  },
   homeStory: {
-    eyebrow: "Who we are",
     title: "It started with a single box of books.",
-    body: "In 2021, a few friends packed school supplies at a kitchen table for one village school. The friends multiplied, and so did the boxes. The routine hasn't changed — buy, pack, deliver — it just happens in bigger rooms now, for schools across four districts.",
+    body: "In 2021, a few friends packed school supplies at a kitchen table for one village school. The friends multiplied, and so did the boxes. The routine hasn't changed. Buy, pack, deliver. It just happens in bigger rooms now, for schools across four districts.",
     points: [
       "Run entirely by volunteers",
       "Wholesale buying, so every donation stretches further",
-      "The same schools, term after term — not one-off drops",
+      "The same schools, term after term, not one-off drops",
     ],
     cta: "More about us",
     statValue: 750,
@@ -292,7 +298,6 @@ export const translations = {
     statLabel: "children reached and growing",
   },
   homeProjects: {
-    eyebrow: "Our work",
     title: "What's moving right now.",
     intro:
       "Follow the kits from the Pettah market counter to the classroom door.",
@@ -300,7 +305,6 @@ export const translations = {
     view: "View project",
   },
   journey: {
-    eyebrow: "Our journey",
     title: "Growing, one classroom at a time.",
     intro:
       "From a single box of books to hundreds of kits a term. Here's how it happened.",
@@ -328,10 +332,9 @@ export const translations = {
     ],
   },
   testimonials: {
-    eyebrow: "In their words",
     title: "The people who make it possible.",
     intro:
-      "From the people at both ends of a school kit — the ones who pack them and the ones who open them.",
+      "From the people at both ends of a school kit: the ones who pack them and the ones who open them.",
     items: [
       {
         quote:
@@ -357,12 +360,10 @@ export const translations = {
     ],
   },
   aboutPage: {
-    missionEyebrow: "Our belief",
     missionTitle: "Potential is everywhere. Opportunity should be too.",
     missionBody:
       "Across rural communities, too many children face barriers to quality education, not because they lack ability but because they lack access. We believe a child's future should never be defined by where they are born.",
     pillars: {
-      eyebrow: "Our pillars",
       title: "Four things we won't budge on.",
       items: [
         {
@@ -384,7 +385,6 @@ export const translations = {
       ],
     },
     values: {
-      eyebrow: "Our values",
       title: "The principles we don't compromise on.",
       items: [
         {
@@ -406,7 +406,6 @@ export const translations = {
       ],
     },
     founder: {
-      eyebrow: "What we believe",
       quote:
         "The future isn't shaped by a few extraordinary acts. It's shaped by ordinary people choosing to care.",
       name: "Sithuwillata Athwelak",
@@ -414,7 +413,6 @@ export const translations = {
     },
   },
   impactPage: {
-    districtsEyebrow: "Across the island",
     districtsTitle: "Where the kits have gone.",
     districtsIntro:
       "Volunteers travel with every delivery, and the relationship with each school doesn't end when the boxes are unloaded.",

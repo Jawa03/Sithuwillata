@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
 import { useLanguage } from "../i18n";
+import { Check } from "./icons";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -31,6 +32,15 @@ export default function Newsletter() {
       <div className="container-x">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] wash-dark px-6 py-12 sm:px-14 sm:py-16 lg:px-20">
+            {/* Ambient blooms drifting behind the panel, purely decorative. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 animate-drift rounded-full bg-brand-yellow/10 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-28 -right-16 h-80 w-80 animate-drift-slow rounded-full bg-brand-yellow/[0.07] blur-3xl"
+            />
             <div className="relative grid items-center gap-10 lg:grid-cols-2">
               <div>
                 <h2 className="text-balance font-display text-3xl font-semibold leading-[1.15] tracking-tight text-brand-cream sm:text-4xl">
@@ -48,15 +58,7 @@ export default function Newsletter() {
                       aria-hidden="true"
                       className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-yellow/20 text-brand-yellow"
                     >
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M5 13l4 4L19 7"
-                          stroke="currentColor"
-                          strokeWidth="2.4"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                      <Check size={22} />
                     </span>
                     <p className="mt-4 font-display text-2xl font-semibold text-brand-cream">
                       {t.newsletter.thanksTitle}
@@ -82,7 +84,7 @@ export default function Newsletter() {
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
                         placeholder={t.newsletter.firstName}
-                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-charcoal placeholder:text-brand-charcoal/65 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
                       />
                       <label className="sr-only" htmlFor="newsletter-email">
                         {t.newsletter.email}
@@ -95,7 +97,7 @@ export default function Newsletter() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t.newsletter.email}
-                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                        className="w-full rounded-2xl bg-brand-cream px-5 py-4 text-sm text-brand-charcoal placeholder:text-brand-charcoal/65 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
                       />
                     </div>
                     <button
