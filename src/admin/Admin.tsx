@@ -3,12 +3,16 @@ import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
 import {
   mergeContent,
+  slugify,
+  type DiaryEntry,
   type GalleryImage,
-  type Project,
+  type Activity,
+  type Announcement,
+  type Initiative,
   type SiteContent,
   type Stat,
 } from "../content";
-import { api } from "./api";
+import { api, type Submission } from "./api";
 import {
   AddButton,
   Field,
@@ -19,14 +23,29 @@ import {
   TextInput,
 } from "./ui";
 
-type Tab = "hero" | "projects" | "gallery" | "impact" | "story" | "subscribers" | "settings";
+type Tab =
+  | "hero"
+  | "activities"
+  | "projects"
+  | "gallery"
+  | "diary"
+  | "popup"
+  | "impact"
+  | "story"
+  | "inbox"
+  | "subscribers"
+  | "settings";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "hero", label: "Hero" },
+  { id: "activities", label: "Activities" },
   { id: "projects", label: "Projects" },
   { id: "gallery", label: "Gallery" },
+  { id: "diary", label: "Diary" },
+  { id: "popup", label: "Pop-up" },
   { id: "impact", label: "Impact Numbers" },
   { id: "story", label: "Featured Story" },
+  { id: "inbox", label: "Inbox" },
   { id: "subscribers", label: "Subscribers" },
   { id: "settings", label: "Settings" },
 ];
@@ -175,7 +194,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
     }
   };
 
-  const isContentTab = tab !== "subscribers" && tab !== "settings";
+  const isContentTab = tab !== "subscribers" && tab !== "settings" && tab !== "inbox";
 
   return (
     <div className="min-h-screen bg-brand-cream">
@@ -186,7 +205,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             <Logo showText={false} />
             <div className="leading-tight">
               <p className="text-sm font-bold text-brand-charcoal">Content Manager</p>
-              <p className="text-[11px] text-brand-charcoal/65">Sithuwillata Athwalak</p>
+              <p className="text-[11px] text-brand-charcoal/65">Sithuwillata Athwelak</p>
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
@@ -251,11 +270,20 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             {tab === "hero" && content && (
               <HeroEditor hero={content.hero} onChange={(hero) => update({ hero })} />
             )}
+            {tab === "activities" && content && (
+              <ActivitiesEditor activities={content.activities} onChange={(activities) => update({ activities })} />
+            )}
             {tab === "projects" && content && (
-              <ProjectsEditor projects={content.projects} onChange={(projects) => update({ projects })} />
+              <InitiativesEditor items={content.initiatives} onChange={(initiatives) => update({ initiatives })} />
+            )}
+            {tab === "popup" && content && (
+              <AnnouncementEditor value={content.announcement} onChange={(announcement) => update({ announcement })} />
             )}
             {tab === "gallery" && content && (
               <GalleryEditor gallery={content.gallery} onChange={(gallery) => update({ gallery })} />
+            )}
+            {tab === "diary" && content && (
+              <DiaryEditor diary={content.diary} onChange={(diary) => update({ diary })} />
             )}
             {tab === "impact" && content && (
               <StatsEditor stats={content.stats} onChange={(stats) => update({ stats })} />
@@ -263,6 +291,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             {tab === "story" && content && (
               <StoryEditor story={content.story} onChange={(story) => update({ story })} />
             )}
+            {tab === "inbox" && <InboxPanel />}
             {tab === "subscribers" && <SubscribersPanel />}
             {tab === "settings" && <SettingsPanel />}
           </>
@@ -320,17 +349,73 @@ function HeroEditor({
   );
 }
 
-function ProjectsEditor({
-  projects,
+function ActivitiesEditor({
+  activities,
   onChange,
 }: {
-  projects: Project[];
-  onChange: (p: Project[]) => void;
+  activities: Activity[];
+  onChange: (a: Activity[]) => void;
 }) {
-  const setItem = (i: number, patch: Partial<Project>) =>
-    onChange(projects.map((p, idx) => (idx === i ? { ...p, ...patch } : p)));
+  const setItem = (i: number, patch: Partial<Activity>) =>
+    onChange(activities.map((a, idx) => (idx === i ? { ...a, ...patch } : a)));
   const move = (i: number, dir: -1 | 1) => {
-    const next = [...projects];
+    const next = [...activities];
+    [next[i], next[i + dir]] = [next[i + dir], next[i]];
+    onChange(next);
+  };
+  return (
+    <div>
+      <SectionIntro
+        title="Activities"
+        text="The routine work shown on the Activities page, numbered in this order. The first three also appear on the home page."
+      />
+      <div className="space-y-4">
+        {activities.map((a, i) => (
+          <ItemCard
+            key={i}
+            title={a.title}
+            index={i}
+            total={activities.length}
+            onMove={(dir) => move(i, dir)}
+            onDelete={() => onChange(activities.filter((_, idx) => idx !== i))}
+          >
+            <div className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Title">
+                  <TextInput value={a.title} onChange={(e) => setItem(i, { title: e.target.value })} />
+                </Field>
+                <Field label="Location">
+                  <TextInput value={a.place} onChange={(e) => setItem(i, { place: e.target.value })} />
+                </Field>
+              </div>
+              <Field label="Description">
+                <TextArea value={a.text} onChange={(e) => setItem(i, { text: e.target.value })} />
+              </Field>
+              <Field label="Photo">
+                <ImagePicker value={a.image} onChange={(image) => setItem(i, { image })} />
+              </Field>
+            </div>
+          </ItemCard>
+        ))}
+        <AddButton onClick={() => onChange([...activities, { title: "", place: "", text: "", image: "" }])}>
+          Add activity
+        </AddButton>
+      </div>
+    </div>
+  );
+}
+
+function InitiativesEditor({
+  items,
+  onChange,
+}: {
+  items: Initiative[];
+  onChange: (p: Initiative[]) => void;
+}) {
+  const setItem = (i: number, patch: Partial<Initiative>) =>
+    onChange(items.map((p, idx) => (idx === i ? { ...p, ...patch } : p)));
+  const move = (i: number, dir: -1 | 1) => {
+    const next = [...items];
     [next[i], next[i + dir]] = [next[i + dir], next[i]];
     onChange(next);
   };
@@ -338,55 +423,163 @@ function ProjectsEditor({
     <div>
       <SectionIntro
         title="Projects"
-        text="The cards shown on the Projects page. Add, reorder, or remove projects and upload a photo for each."
+        text="Numbered projects and seminar series, each with its own page and photos. Only items marked “Show on website” appear; leave the others as drafts until they're filled in."
       />
       <div className="space-y-4">
-        {projects.map((p, i) => (
+        {items.map((p, i) => (
           <ItemCard
             key={i}
-            title={p.title}
+            title={`${[p.kind, p.number].filter(Boolean).join(" ")}${p.title ? `: ${p.title}` : ""}${p.published ? "" : " (draft)"}`}
             index={i}
-            total={projects.length}
+            total={items.length}
             onMove={(dir) => move(i, dir)}
-            onDelete={() => onChange(projects.filter((_, idx) => idx !== i))}
+            onDelete={() => onChange(items.filter((_, idx) => idx !== i))}
           >
             <div className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-3">
-                <Field label="Status">
-                  <SelectInput value={p.tag} onChange={(e) => setItem(i, { tag: e.target.value })}>
-                    <option>Ongoing</option>
-                    <option>Completed</option>
-                    <option>Upcoming</option>
+              <label className="flex items-center gap-3 rounded-xl bg-brand-cream px-4 py-3 text-sm font-semibold text-brand-charcoal">
+                <input
+                  type="checkbox"
+                  checked={p.published}
+                  onChange={(e) => setItem(i, { published: e.target.checked })}
+                  className="h-4 w-4 accent-brand-charcoal"
+                />
+                Show on website
+              </label>
+              <div className="grid gap-4 sm:grid-cols-[1fr_6rem_1fr]">
+                <Field label="Type">
+                  <SelectInput value={p.kind} onChange={(e) => setItem(i, { kind: e.target.value })}>
+                    <option>Project</option>
+                    <option>Seminar Series</option>
                   </SelectInput>
                 </Field>
-                <div className="sm:col-span-2">
-                  <Field label="Title">
-                    <TextInput value={p.title} onChange={(e) => setItem(i, { title: e.target.value })} />
-                  </Field>
+                <Field label="Number">
+                  <TextInput value={p.number} onChange={(e) => setItem(i, { number: e.target.value })} />
+                </Field>
+                <Field label="Date (e.g. October 2024)">
+                  <TextInput value={p.date} onChange={(e) => setItem(i, { date: e.target.value })} />
+                </Field>
+              </div>
+              <Field label="Title">
+                <TextInput value={p.title} onChange={(e) => setItem(i, { title: e.target.value })} />
+              </Field>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="School or place">
+                  <TextInput value={p.place} onChange={(e) => setItem(i, { place: e.target.value })} />
+                </Field>
+                <Field label="Web address">
+                  <TextInput
+                    value={p.slug}
+                    placeholder={slugify(`${p.kind} ${p.number}`)}
+                    // Light clean-up while typing; the site normalises it fully.
+                    onChange={(e) =>
+                      setItem(i, { slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-") })
+                    }
+                  />
+                </Field>
+              </div>
+              <Field label="Short summary (shown on the card)">
+                <TextArea value={p.summary} onChange={(e) => setItem(i, { summary: e.target.value })} />
+              </Field>
+              <Field label="Full write-up (blank line between paragraphs)">
+                <TextArea rows={8} value={p.body} onChange={(e) => setItem(i, { body: e.target.value })} />
+              </Field>
+              <Field label="Cover photo">
+                <ImagePicker value={p.cover} onChange={(cover) => setItem(i, { cover })} />
+              </Field>
+              <div>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-brand-charcoal/65">
+                  Photos from the day ({p.photos.length})
+                </p>
+                <div className="space-y-3">
+                  {p.photos.map((src, j) => (
+                    <div key={j} className="flex items-start gap-2">
+                      <div className="min-w-0 flex-1">
+                        <ImagePicker
+                          value={src}
+                          onChange={(next) =>
+                            setItem(i, { photos: p.photos.map((ph, k) => (k === j ? next : ph)) })
+                          }
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        aria-label="Remove photo"
+                        onClick={() => setItem(i, { photos: p.photos.filter((_, k) => k !== j) })}
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-50 text-sm font-semibold text-red-600 hover:bg-red-100"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                  <AddButton onClick={() => setItem(i, { photos: [...p.photos, ""] })}>Add photo</AddButton>
                 </div>
               </div>
-              <Field label="Location">
-                <TextInput value={p.place} onChange={(e) => setItem(i, { place: e.target.value })} />
-              </Field>
-              <Field label="Description">
-                <TextArea value={p.text} onChange={(e) => setItem(i, { text: e.target.value })} />
-              </Field>
-              <Field label="Photo">
-                <ImagePicker value={p.image} onChange={(image) => setItem(i, { image })} />
-              </Field>
             </div>
           </ItemCard>
         ))}
         <AddButton
           onClick={() =>
             onChange([
-              ...projects,
-              { tag: "Upcoming", title: "", place: "", text: "", image: "" },
+              ...items,
+              {
+                slug: "",
+                kind: "Project",
+                number: String(items.filter((x) => x.kind === "Project").length + 1).padStart(2, "0"),
+                title: "",
+                date: "",
+                place: "",
+                summary: "",
+                body: "",
+                cover: "",
+                photos: [],
+                published: false,
+              },
             ])
           }
         >
           Add project
         </AddButton>
+      </div>
+    </div>
+  );
+}
+
+function AnnouncementEditor({
+  value,
+  onChange,
+}: {
+  value: Announcement;
+  onChange: (a: Announcement) => void;
+}) {
+  const set = (patch: Partial<Announcement>) => onChange({ ...value, ...patch });
+  return (
+    <div>
+      <SectionIntro
+        title="Arrival pop-up"
+        text="Shown shortly after someone opens the website, once per visit, with a short Refer a School form. Referrals are emailed to the team and appear in the Inbox."
+      />
+      <div className="space-y-4 rounded-2xl border border-brand-charcoal/10 bg-white p-6">
+        <label className="flex items-center gap-3 rounded-xl bg-brand-cream px-4 py-3 text-sm font-semibold text-brand-charcoal">
+          <input
+            type="checkbox"
+            checked={value.enabled}
+            onChange={(e) => set({ enabled: e.target.checked })}
+            className="h-4 w-4 accent-brand-charcoal"
+          />
+          Show the pop-up
+        </label>
+        <Field label="Small label (e.g. Coming this December)">
+          <TextInput value={value.eyebrow} onChange={(e) => set({ eyebrow: e.target.value })} />
+        </Field>
+        <Field label="Headline">
+          <TextInput value={value.title} onChange={(e) => set({ title: e.target.value })} />
+        </Field>
+        <Field label="Message">
+          <TextArea value={value.body} onChange={(e) => set({ body: e.target.value })} />
+        </Field>
+        <Field label="Photo">
+          <ImagePicker value={value.image} onChange={(image) => set({ image })} />
+        </Field>
       </div>
     </div>
   );
@@ -410,7 +603,7 @@ function GalleryEditor({
     <div>
       <SectionIntro
         title="Gallery"
-        text="Photos shown on the Gallery page, in this order. Upload new photos and give each a short caption."
+        text="Photos shown in the gallery on the Projects page, in this order. Upload new photos and give each a short caption."
       />
       <div className="space-y-4">
         {gallery.map((g, i) => (
@@ -434,6 +627,85 @@ function GalleryEditor({
         ))}
         <AddButton onClick={() => onChange([...gallery, { src: "", caption: "" }])}>
           Add photo
+        </AddButton>
+      </div>
+    </div>
+  );
+}
+
+function DiaryEditor({
+  diary,
+  onChange,
+}: {
+  diary: DiaryEntry[];
+  onChange: (d: DiaryEntry[]) => void;
+}) {
+  const setItem = (i: number, patch: Partial<DiaryEntry>) =>
+    onChange(diary.map((d, idx) => (idx === i ? { ...d, ...patch } : d)));
+  const move = (i: number, dir: -1 | 1) => {
+    const next = [...diary];
+    [next[i], next[i + dir]] = [next[i + dir], next[i]];
+    onChange(next);
+  };
+  return (
+    <div>
+      <SectionIntro
+        title="Diary"
+        text="Entries on the Diary page. The first entry is shown largest, so keep the newest at the top. Separate paragraphs with a blank line; wrap a phrase in **double asterisks** to bold it."
+      />
+      <div className="space-y-4">
+        {diary.map((d, i) => (
+          <ItemCard
+            key={i}
+            title={d.title}
+            index={i}
+            total={diary.length}
+            onMove={(dir) => move(i, dir)}
+            onDelete={() => onChange(diary.filter((_, idx) => idx !== i))}
+          >
+            <div className="space-y-4">
+              <Field label="Title">
+                <TextInput value={d.title} onChange={(e) => setItem(i, { title: e.target.value })} />
+              </Field>
+              <div className="grid gap-4 sm:grid-cols-3">
+                <Field label="Date (e.g. March 2025)">
+                  <TextInput value={d.date} onChange={(e) => setItem(i, { date: e.target.value })} />
+                </Field>
+                <Field label="Written by">
+                  <TextInput value={d.author} onChange={(e) => setItem(i, { author: e.target.value })} />
+                </Field>
+                <Field label="Web address">
+                  <TextInput
+                    value={d.slug}
+                    placeholder={slugify(d.title) || "made-from-the-title"}
+                    // Light clean-up while typing; the site normalises it fully.
+                    onChange={(e) =>
+                      setItem(i, { slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-") })
+                    }
+                  />
+                </Field>
+              </div>
+              <Field label="Short summary (shown on the card)">
+                <TextArea value={d.excerpt} onChange={(e) => setItem(i, { excerpt: e.target.value })} />
+              </Field>
+              <Field label="Entry">
+                <TextArea rows={10} value={d.body} onChange={(e) => setItem(i, { body: e.target.value })} />
+              </Field>
+              <Field label="Cover photo">
+                <ImagePicker value={d.cover} onChange={(cover) => setItem(i, { cover })} />
+              </Field>
+            </div>
+          </ItemCard>
+        ))}
+        <AddButton
+          onClick={() =>
+            onChange([
+              { slug: "", title: "", date: "", author: "The volunteer team", excerpt: "", cover: "", body: "" },
+              ...diary,
+            ])
+          }
+        >
+          Add entry (at the top)
         </AddButton>
       </div>
     </div>
@@ -536,6 +808,106 @@ function StoryEditor({
   );
 }
 
+/* ----------------------------- inbox panel --------------------------- */
+
+const SUBMISSION_LABELS: Record<Submission["type"], string> = {
+  refer: "Pop-up referral",
+  volunteer: "Volunteer application",
+  recommend: "Refer a School",
+};
+
+function InboxPanel() {
+  const [items, setItems] = useState<Submission[] | null>(null);
+  const [error, setError] = useState("");
+  const [filter, setFilter] = useState<"all" | Submission["type"]>("all");
+
+  useEffect(() => {
+    api
+      .submissions()
+      .then(setItems)
+      .catch((e) => setError(e instanceof Error ? e.message : "Failed to load"));
+  }, []);
+
+  const shown = items?.filter((s) => filter === "all" || s.type === filter) ?? [];
+
+  return (
+    <div>
+      <SectionIntro
+        title="Inbox"
+        text="Every volunteer application and area recommendation sent from the website, newest first. Each one is also emailed to the team; anything marked “Not emailed” only reached this inbox."
+      />
+      <div className="mb-5 flex flex-wrap gap-2">
+        {(["all", "refer", "recommend", "volunteer"] as const).map((f) => (
+          <button
+            key={f}
+            onClick={() => setFilter(f)}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+              filter === f
+                ? "bg-brand-charcoal text-white"
+                : "bg-white text-brand-charcoal ring-1 ring-brand-charcoal/15 hover:ring-brand-charcoal/35"
+            }`}
+          >
+            {f === "all" ? "All" : SUBMISSION_LABELS[f]}
+          </button>
+        ))}
+      </div>
+      {error && <p className="text-sm font-medium text-red-600">{error}</p>}
+      {!items && !error && <p className="text-sm text-brand-charcoal/65">Loading…</p>}
+      {items && shown.length === 0 && (
+        <p className="rounded-2xl border border-brand-charcoal/10 bg-white p-6 text-sm text-brand-charcoal/70">
+          Nothing here yet.
+        </p>
+      )}
+      <div className="space-y-4">
+        {shown.map((s) => (
+          <details key={s.id} className="group rounded-2xl border border-brand-charcoal/10 bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5">
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold uppercase tracking-wider text-brand-ochre">
+                  {SUBMISSION_LABELS[s.type] ?? s.type}
+                </span>
+                <span className="mt-1 block truncate text-sm font-semibold text-brand-charcoal">
+                  {s.type === "recommend" || s.type === "refer"
+                    ? `${s.values.schoolName}, ${s.values.district}`
+                    : s.values.fullName}
+                </span>
+              </span>
+              <span className="flex shrink-0 items-center gap-3">
+                {!s.emailed && (
+                  <span className="rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-600">
+                    Not emailed
+                  </span>
+                )}
+                <span className="text-xs text-brand-charcoal/60">
+                  {new Date(s.date).toLocaleDateString("en-GB")}
+                </span>
+              </span>
+            </summary>
+            <dl className="grid gap-4 border-t border-brand-charcoal/5 p-5 sm:grid-cols-2">
+              {Object.entries(s.values).map(([key, value]) => (
+                <div key={key} className={value.length > 80 ? "sm:col-span-2" : ""}>
+                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-brand-charcoal/55">
+                    {key.replace(/([A-Z])/g, " $1").toLowerCase()}
+                  </dt>
+                  <dd className="mt-1 whitespace-pre-wrap text-sm text-brand-charcoal">
+                    {key === "email" ? (
+                      <a href={`mailto:${value}`} className="underline">
+                        {value}
+                      </a>
+                    ) : (
+                      value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------- subscribers panel ------------------------ */
 
 function SubscribersPanel() {
@@ -578,7 +950,7 @@ function SubscribersPanel() {
                   <td className="px-5 py-3">{s.firstName || "-"}</td>
                   <td className="px-5 py-3">{s.email}</td>
                   <td className="px-5 py-3 text-brand-charcoal/70">
-                    {new Date(s.date).toLocaleDateString()}
+                    {new Date(s.date).toLocaleDateString("en-GB")}
                   </td>
                 </tr>
               ))}

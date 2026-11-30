@@ -9,16 +9,19 @@ export function AboutMission() {
   const { t } = useLanguage();
   const a = t.aboutPage;
   return (
-    <section className="bg-white section">
+    <section className="bg-white pt-20 sm:pt-28">
       <div className="container-x">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-4xl text-center">
           <Reveal>
-            <h2 className="h-display text-section text-brand-charcoal">
+            <p className="eyebrow">{t.eyebrows.mission}</p>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <h2 className="h-display text-section mt-6 text-brand-charcoal">
               {a.missionTitle}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-7 text-pretty text-body-lg text-brand-charcoal/80">
+            <p className="mx-auto mt-7 max-w-2xl text-pretty text-body-lg text-brand-charcoal/80">
               {a.missionBody}
             </p>
           </Reveal>
@@ -62,34 +65,48 @@ export function Pillars() {
   return (
     <section className="bg-brand-cream section">
       <div className="container-x">
-        <SectionHeading title={p.title} align="left" />
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-120px" }}
-          variants={pillarGrid}
-          className="mt-12 grid gap-6 sm:grid-cols-2"
-        >
-          {p.items.map((item, i) => (
-            <motion.div key={item.title} variants={pillarPanel} className="h-full">
-              <div className="flex h-full flex-col rounded-[2rem] border border-brand-charcoal/10 bg-white p-8 shadow-card sm:p-9">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-32">
+              <SectionHeading
+                eyebrow={t.eyebrows.pillars}
+                title={p.title}
+                align="left"
+              />
+            </div>
+          </div>
+          <motion.ol
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-120px" }}
+            variants={pillarGrid}
+            className="border-t border-brand-charcoal/15 lg:col-span-8"
+          >
+            {p.items.map((item, i) => (
+              <motion.li
+                key={item.title}
+                variants={pillarPanel}
+                className="grid gap-4 border-b border-brand-charcoal/15 py-9 sm:grid-cols-[6rem_1fr] sm:gap-8 sm:py-11"
+              >
                 <motion.span
                   variants={pillarPlaque}
                   aria-hidden="true"
-                  className="font-display text-3xl font-semibold leading-none text-brand-ochre/80"
+                  className="font-display text-5xl font-semibold leading-none tracking-tight text-brand-yellow-deep"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </motion.span>
-                <h3 className="mt-5 h-display text-xl text-brand-charcoal sm:text-2xl">
-                  {item.title}
-                </h3>
-                <p className="mt-4 text-pretty text-[15px] leading-relaxed text-brand-charcoal/80">
-                  {item.text}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+                <div>
+                  <h3 className="h-display text-2xl text-brand-charcoal sm:text-[1.75rem]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 max-w-2xl text-pretty text-body-lg text-brand-charcoal/80">
+                    {item.text}
+                  </p>
+                </div>
+              </motion.li>
+            ))}
+          </motion.ol>
+        </div>
       </div>
     </section>
   );
@@ -105,27 +122,28 @@ export function Values() {
   const items = v.items.map((item, i) => ({ ...item, Icon: VALUE_ICONS[i] }));
 
   return (
-    <section className="bg-white section">
+    <section className="wash-dark section">
       <div className="container-x">
-        <SectionHeading title={v.title} align="left" />
-        <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading
+          eyebrow={t.eyebrows.values}
+          title={v.title}
+          align="left"
+          tone="light"
+        />
+        <RevealGroup className="mt-14 grid gap-px overflow-hidden rounded-[2rem] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <RevealItem key={item.title} className="h-full">
-              <motion.div
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="group flex h-full flex-col rounded-3xl border border-brand-charcoal/10 bg-brand-cream p-7 transition-shadow duration-500 hover:shadow-lift"
-              >
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand-ochre shadow-soft transition-all duration-500 ease-out-expo group-hover:scale-105 group-hover:bg-brand-yellow group-hover:text-brand-ink">
+              <div className="group flex h-full flex-col bg-brand-charcoal-deep p-8 transition-colors duration-500 hover:bg-[#32322e] lg:p-9">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-yellow text-brand-ink transition-transform duration-500 ease-out-expo group-hover:-rotate-6">
                   <item.Icon size={26} />
                 </span>
-                <h3 className="mt-6 font-display text-xl font-semibold text-brand-charcoal">
+                <h3 className="mt-8 font-display text-2xl font-semibold text-white">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-pretty text-sm leading-relaxed text-brand-charcoal/80">
+                <p className="mt-3 text-pretty text-[15px] leading-relaxed text-white/70">
                   {item.text}
                 </p>
-              </motion.div>
+              </div>
             </RevealItem>
           ))}
         </RevealGroup>
@@ -134,35 +152,25 @@ export function Values() {
   );
 }
 
-/** Closing belief: a full-width dark quote band. */
+/** Closing belief: a large typographic quote on the warm page ground. */
 export function Founder() {
   const { t } = useLanguage();
   const f = t.aboutPage.founder;
   return (
-    <section className="bg-white section">
+    <section className="bg-brand-cream section">
       <div className="container-x">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] wash-dark px-8 py-16 sm:px-14 sm:py-20 lg:px-20">
-            {/* Ambient blooms drifting behind the quote, purely decorative. */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 animate-drift rounded-full bg-brand-yellow/10 blur-3xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 animate-drift-slow rounded-full bg-brand-yellow/[0.06] blur-3xl"
-            />
-            <div className="relative">
-              <Quote className="text-brand-yellow/80" size={48} />
-              <blockquote className="mt-6 max-w-3xl h-display text-2xl text-brand-cream sm:text-3xl">
-                {f.quote}
-              </blockquote>
-              <div className="mt-9">
-                <p className="text-base font-semibold text-white">{f.name}</p>
-                <p className="text-sm text-white/65">{f.role}</p>
-              </div>
-            </div>
-          </div>
+          <figure className="mx-auto max-w-4xl text-center">
+            <Quote className="mx-auto text-brand-yellow-deep" size={52} />
+            <blockquote className="h-display text-statement mt-8 text-brand-charcoal">
+              {f.quote}
+            </blockquote>
+            <figcaption className="mt-10 flex flex-col items-center gap-1">
+              <span className="h-px w-12 bg-brand-yellow-deep" aria-hidden="true" />
+              <span className="mt-4 text-base font-semibold text-brand-charcoal">{f.name}</span>
+              <span className="text-sm text-brand-charcoal/70">{f.role}</span>
+            </figcaption>
+          </figure>
         </Reveal>
       </div>
     </section>

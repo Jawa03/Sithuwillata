@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Link, NavLink } from "react-router-dom";
 import Logo from "./Logo";
 import { useLanguage } from "../i18n";
 import { useDonateModal } from "./DonateModal";
 import { Heart, Hand, Book, Users, Chevron, ArrowRight } from "./icons";
 
-const NAV_HREFS = ["/", "/impact", "/projects", "/about", "/gallery"];
+// Home has no label: the logo is the way back.
+const NAV_HREFS = ["/impact", "/activities", "/projects", "/diary", "/about", "/recommend"];
+// Refer a School is set apart as a solid yellow pill, matching Get Involved.
+const BUBBLE_HREF = "/recommend";
 // Donate and Sponsor School Supplies are money asks and open the bank
 // transfer sheet; Volunteer and Partner With Us route to the partner section.
 const GET_INVOLVED_ICONS = [Heart, Hand, Book, Users];
@@ -27,9 +30,18 @@ export default function Navbar() {
     desc: t.nav.getInvolved[i].desc,
   }));
 
+  // Reading progress lives in the bar itself, as a yellow rule along its foot.
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Pill once the page has moved, or while the mobile menu is open.
+  const compact = scrolled || mobileOpen;
+  // Every page opens on full-bleed photography, so the resting bar is dark
+  // glass that reads as part of the photo until the page moves.
+  const overlay = !compact;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -59,35 +71,74 @@ export default function Navbar() {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4"
+      className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 ease-out-expo ${
+        compact ? "px-3 pt-3 sm:px-4 sm:pt-4" : "px-0 pt-0"
+      }`}
       onMouseLeave={() => setMegaOpen(false)}
     >
-      <div className="container-x !px-0">
-        {/* Floating glass pill */}
+      {/*
+       * At the top of the page the nav is a plain full-width bar whose content
+       * lines up with the page container. Once you scroll, it narrows,
+       * drops from the edge and rounds into the floating pill.
+       */}
+      <div
+        className={`mx-auto w-full transition-[max-width] duration-500 ease-out-expo ${
+          compact ? "max-w-container" : "max-w-[100vw]"
+        }`}
+      >
         <motion.div
           initial={{ opacity: 0, y: -18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className={`flex h-16 items-center justify-between rounded-full border pl-5 pr-3 transition-all duration-500 ease-out-expo sm:pl-6 ${
-            scrolled || mobileOpen
-              ? "border-brand-charcoal/8 bg-white/80 shadow-glass backdrop-blur-xl"
-              : "border-white/40 bg-white/55 shadow-soft backdrop-blur-lg"
+          className={`relative flex items-center justify-between border backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 ease-out-expo ${
+            compact
+              ? "h-16 rounded-[2rem] border-brand-charcoal/10 bg-brand-cream/80 pl-5 pr-3 shadow-glass sm:pl-6"
+              : `h-20 rounded-none border-transparent px-6 shadow-none sm:px-8 lg:px-[max(3rem,calc((100vw_-_1280px)/2_+_3rem))] ${
+                  overlay
+                    ? "border-b-white/10 bg-brand-ink/20"
+                    : "border-b-brand-charcoal/[0.06] bg-brand-cream/80"
+                }`
           }`}
         >
-          <Logo variant="dark" />
+          {/* Page progress, clipped to the bar's own shape */}
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+            <motion.span
+              style={{ scaleX: progress }}
+              className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-brand-yellow"
+            />
+          </span>
+
+          <Logo variant={overlay ? "overlay" : "dark"} compactWithNav />
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-0.5 lg:flex">
-            {navLinks.map((l) => (
+          <nav className="hidden items-center gap-0.5 whitespace-nowrap xl:flex">
+            {navLinks.map((l) =>
+              l.href === BUBBLE_HREF ? (
+                <NavLink
+                  key={l.label}
+                  to={l.href}
+                  className={({ isActive }) =>
+                    // Same pill as the Get Involved trigger beside it.
+                    `ml-1 flex items-center rounded-full px-5 py-2.5 text-sm font-semibold text-brand-ink transition-colors duration-300 ${
+                      isActive ? "bg-brand-yellow-deep" : "bg-brand-yellow hover:bg-brand-yellow-deep"
+                    }`
+                  }
+                >
+                  {l.label}
+                </NavLink>
+              ) : (
               <NavLink
                 key={l.label}
                 to={l.href}
-                end={l.href === "/"}
                 className={({ isActive }) =>
-                  `relative rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-brand-charcoal ${
-                    isActive
-                      ? "text-brand-charcoal"
-                      : "text-brand-charcoal/80"
+                  `relative rounded-full px-3 py-2 text-sm font-medium transition-colors duration-500 xl:px-4 ${
+                    overlay
+                      ? isActive
+                        ? "text-white"
+                        : "text-white/80 hover:text-white"
+                      : isActive
+                        ? "text-brand-charcoal"
+                        : "text-brand-charcoal/80 hover:text-brand-charcoal"
                   }`
                 }
               >
@@ -97,14 +148,17 @@ export default function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-0 -z-10 rounded-full bg-brand-charcoal/[0.06]"
+                        className={`absolute inset-0 -z-10 rounded-full transition-colors duration-500 ${
+                          overlay ? "bg-white/15" : "bg-brand-charcoal/[0.06]"
+                        }`}
                         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                       />
                     )}
                   </>
                 )}
               </NavLink>
-            ))}
+              )
+            )}
 
             {/* Get Involved trigger + mega menu */}
             <div className="relative ml-1" onMouseEnter={() => setMegaOpen(true)}>
@@ -121,9 +175,9 @@ export default function Navbar() {
               <AnimatePresence>
                 {megaOpen && (
                   <motion.div
-                    initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 12, scale: 0.98 }}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 12 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                     className="absolute right-0 top-[calc(100%+16px)] w-[640px] origin-top-right"
                   >
@@ -191,7 +245,9 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <button
-            className="flex h-11 w-11 items-center justify-center rounded-full text-brand-charcoal transition-colors hover:bg-brand-charcoal/[0.06] lg:hidden"
+            className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors xl:hidden ${
+              overlay ? "text-white hover:bg-white/10" : "text-brand-charcoal hover:bg-brand-charcoal/[0.06]"
+            }`}
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
@@ -211,7 +267,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             id="mobile-menu"
-            className="container-x mt-2 !px-0 lg:hidden"
+            className="container-x mt-2 !px-0 xl:hidden"
           >
             <div className="overflow-hidden rounded-3xl border border-brand-charcoal/8 bg-white/95 shadow-glass backdrop-blur-xl">
               <div className="flex max-h-[calc(100dvh-6rem)] flex-col gap-1 overflow-y-auto p-4">
@@ -219,14 +275,15 @@ export default function Navbar() {
                   <NavLink
                     key={l.label}
                     to={l.href}
-                    end={l.href === "/"}
-                    onClick={() => setMobileOpen(false)}
+                        onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `rounded-2xl px-4 py-3 text-base font-medium transition-colors hover:bg-brand-cream ${
-                        isActive
-                          ? "bg-brand-cream font-semibold text-brand-charcoal"
-                          : "text-brand-charcoal"
-                      }`
+                      l.href === BUBBLE_HREF
+                        ? "btn-primary my-2"
+                        : `rounded-2xl px-4 py-3 text-base font-medium transition-colors hover:bg-brand-cream ${
+                            isActive
+                              ? "bg-brand-cream font-semibold text-brand-charcoal"
+                              : "text-brand-charcoal"
+                          }`
                     }
                   >
                     {l.label}

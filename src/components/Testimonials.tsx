@@ -17,25 +17,26 @@ export default function Testimonials() {
     <section className="bg-brand-cream section">
       <div className="container-x">
         <SectionHeading
+          eyebrow={t.eyebrows.voices}
           title={tt.title}
           intro={tt.intro}
           align="left"
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
+        <div className="mt-14 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
           {/* Lead testimonial: photo + quote */}
           <Reveal>
-            <figure className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-[2rem] p-8 shadow-card sm:p-10">
+            <figure className="group relative flex h-full min-h-[460px] flex-col justify-end overflow-hidden rounded-[2rem] p-8 shadow-card sm:p-10">
               <img
                 src={lead.image}
                 alt={lead.name}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-ink via-brand-ink/60 to-brand-ink/10" />
               <div className="relative">
                 <Quote className="text-brand-yellow" size={40} />
-                <blockquote className="mt-4 font-display text-xl font-medium leading-snug text-white sm:text-2xl">
+                <blockquote className="mt-4 text-balance font-display text-2xl font-medium leading-snug text-white sm:text-[1.75rem]">
                   {lead.quote}
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3">

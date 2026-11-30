@@ -1,16 +1,16 @@
-import { Outlet, useLocation } from "react-router-dom";
-import { MotionConfig, motion } from "framer-motion";
+import { Outlet } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ScrollManager from "./ScrollManager";
 import { DonateModalProvider } from "./DonateModal";
+import { ReferPopupProvider } from "./ReferPopup";
 
 export default function Layout() {
-  const { pathname } = useLocation();
-
   return (
     <MotionConfig reducedMotion="user">
       <DonateModalProvider>
+        <ReferPopupProvider>
         <div className="relative bg-brand-cream">
           <a
             href="#main"
@@ -20,18 +20,13 @@ export default function Layout() {
           </a>
           <ScrollManager />
           <Navbar />
-          {/* Gentle fade-up on every route change keeps navigation feeling alive. */}
-          <motion.main
-            key={pathname}
-            id="main"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          >
+          {/* Pages switch instantly: no transition between routes. */}
+          <main id="main">
             <Outlet />
-          </motion.main>
+          </main>
           <Footer />
         </div>
+        </ReferPopupProvider>
       </DonateModalProvider>
     </MotionConfig>
   );

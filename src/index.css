@@ -42,7 +42,7 @@
     }
 
     /* Framer Motion honours this via <MotionConfig reducedMotion="user">, but
-       the CSS-driven effects (drift blooms, button sheen, hover zooms) need
+       the CSS-driven effects (drift blooms, button sheen, hover lifts) need
        their own guard. Transforms settle at their resting state. */
     *,
     *::before,
@@ -53,8 +53,7 @@
     }
     .btn:hover,
     .btn:hover svg,
-    .link-arrow:hover svg,
-    .media-zoom:hover img {
+    .link-arrow:hover svg {
       transform: none !important;
     }
     .btn:hover::after {
@@ -83,7 +82,7 @@
            text-sm font-semibold tracking-wide transition-all duration-300 ease-out-expo
            focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
            focus-visible:ring-brand-yellow
-           active:translate-y-0 active:scale-[0.99]
+           active:translate-y-0
            disabled:pointer-events-none disabled:opacity-60;
   }
 
@@ -153,14 +152,6 @@
     @apply origin-left scale-x-100;
   }
 
-  /* Media that scales gently inside its own rounded frame on hover. */
-  .media-zoom img {
-    @apply transition-transform duration-700 ease-out-expo;
-  }
-  .media-zoom:hover img {
-    @apply scale-[1.04];
-  }
-
   /*
    * Segmented control: one track, one moving thumb. The active view is a
    * solid charcoal pill rather than a yellow one, because charcoal on white
@@ -188,7 +179,17 @@
 
   /* Section display heading: editorial serif, comfortably sized */
   .h-display {
-    @apply text-balance font-display font-semibold leading-[1.15] tracking-tight;
+    @apply text-balance font-display font-semibold leading-[1.1] tracking-[-0.015em];
+  }
+
+  /* Small label above a section title: the name of the section in tracked
+     caps. Gives every section a clear entry point. */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase
+           tracking-[0.18em] text-brand-ochre;
+  }
+  .eyebrow-light {
+    @apply eyebrow text-brand-yellow;
   }
 
   /* Fine hairline card used across the site */
@@ -206,16 +207,16 @@
 }
 
 @layer utilities {
-  /* Fluid type scale, sized like a magazine, not a poster. Headings should
-     lead the eye, not fill the viewport. */
+  /* Fluid type scale: confident editorial headings that lead each section,
+     with generous contrast against the body copy. */
   .text-hero {
-    font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
   }
   .text-section {
-    font-size: clamp(1.65rem, 3vw, 2.5rem);
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
   }
   .text-statement {
-    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
   }
   /* Supporting copy */
   .text-body-lg {

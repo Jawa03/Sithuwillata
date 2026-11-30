@@ -1,6 +1,7 @@
 // Seed content written to server/data/content.json on first run.
 // Mirrors DEFAULT_CONTENT in src/content.tsx so the admin dashboard starts
-// with the same copy the site ships with.
+// with the same copy the site ships with. Sections left out here (the diary)
+// fall back to the client defaults through mergeContent until first saved.
 
 export const DEFAULT_CONTENT = {
   hero: {
@@ -24,7 +25,7 @@ export const DEFAULT_CONTENT = {
     { value: 10, suffix: "+", label: "Schools Reached", image: "/images/prep/prep-market-stall.jpg" },
     { value: 100, suffix: "+", label: "Volunteers", image: "/images/prep/prep-boy-wrapping.jpg" },
     { value: 10, suffix: "+", label: "Projects Completed", image: "/images/prep/prep-books-box.jpg" },
-    { value: 4, suffix: "+", label: "Districts Reached", image: "/images/prep/prep-pettah-street.jpg" },
+    { value: 4, suffix: "+", label: "Districts Reached", image: "/images/prep/prep-pettah-street-cropped.jpg" },
   ],
   projects: [
     {
@@ -53,7 +54,7 @@ export const DEFAULT_CONTENT = {
       title: "Overnight Packing Marathon",
       place: "Volunteer Hub",
       text: "The team worked late into the night sorting donations into hundreds of boxes, ready for delivery to rural schools.",
-      image: "/images/prep/prep-night-packing.jpg",
+      image: "/images/prep/prep-night-packing-cropped.jpg",
     },
     {
       tag: "Upcoming",
@@ -72,13 +73,13 @@ export const DEFAULT_CONTENT = {
   ],
   gallery: [
     { src: "/images/prep/prep-sorting-supplies.jpg", caption: "Sorting school supplies for each child" },
-    { src: "/images/prep/prep-night-packing.jpg", caption: "Packing late into the night" },
+    { src: "/images/prep/prep-night-packing-cropped.jpg", caption: "Packing late into the night" },
     { src: "/images/prep/prep-market-counter.jpg", caption: "Sourcing stationery in the Pettah market" },
     { src: "/images/prep/prep-wrapping-parcels.jpg", caption: "Wrapping parcels by hand" },
     { src: "/images/prep/prep-packing-green.jpg", caption: "Every kit checked and counted" },
     { src: "/images/prep/prep-trolley-supplies.jpg", caption: "Books and supplies ready to move" },
     { src: "/images/prep/prep-market-stall.jpg", caption: "Choosing the right supplies" },
-    { src: "/images/prep/prep-pettah-street.jpg", caption: "Carrying donations through Colombo" },
+    { src: "/images/prep/prep-pettah-street-cropped.jpg", caption: "Carrying donations through Colombo" },
     { src: "/images/prep/prep-boy-wrapping.jpg", caption: "A volunteer wraps the finished parcels" },
     { src: "/images/prep/prep-books-box.jpg", caption: "Boxed and labelled for delivery" },
     { src: "/images/prep/prep-shopping.jpg", caption: "Picking out colour pencils and crayons" },

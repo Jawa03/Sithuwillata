@@ -29,6 +29,7 @@ const maskedTitle: Variants = {
  * heading reads as being typeset into place. Everything around it fades up.
  */
 export default function SectionHeading({
+  eyebrow,
   title,
   intro,
   align = "center",
@@ -36,6 +37,7 @@ export default function SectionHeading({
   className = "",
   children,
 }: {
+  eyebrow?: string;
   title: ReactNode;
   intro?: string;
   align?: "center" | "left";
@@ -49,6 +51,13 @@ export default function SectionHeading({
 
   return (
     <div className={`${alignCls} ${className}`}>
+      {eyebrow && (
+        <Reveal>
+          <p className={`mb-5 ${isLight ? "eyebrow-light" : "eyebrow"}`}>
+            {eyebrow}
+          </p>
+        </Reveal>
+      )}
       {/* Clipping mask: the heading slides up from beneath its own baseline. */}
       <motion.div
         initial="hidden"

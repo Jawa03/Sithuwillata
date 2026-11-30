@@ -6,11 +6,40 @@ import { useLanguage } from "../i18n";
 import { useDonateModal } from "./DonateModal";
 import { Heart, Hand, Users, ArrowRight } from "./icons";
 
+/*
+ * Three ways in, each with its own surface so the order of importance reads
+ * at a glance: donating is the solid yellow ask, volunteering the deep
+ * charcoal panel, partnering the quiet white card.
+ */
 const CARD_META = [
-  { id: "donate", href: "/#contact", Icon: Heart },
-  { id: "volunteer", href: "/volunteer", Icon: Hand },
-  { id: "partner", href: "/#contact", Icon: Users },
-];
+  { id: "donate", href: "/#contact", Icon: Heart, theme: "yellow" },
+  { id: "volunteer", href: "/volunteer", Icon: Hand, theme: "dark" },
+  { id: "partner", href: "/#contact", Icon: Users, theme: "light" },
+] as const;
+
+const THEME = {
+  yellow: {
+    card: "bg-brand-yellow text-brand-ink shadow-glow",
+    icon: "bg-brand-ink/10 text-brand-ink",
+    num: "text-brand-ink/35",
+    body: "text-brand-ink/80",
+    cta: "btn bg-brand-ink text-white hover:bg-brand-charcoal-deep focus-visible:ring-offset-brand-yellow",
+  },
+  dark: {
+    card: "wash-dark text-white shadow-lift",
+    icon: "bg-white/10 text-brand-yellow",
+    num: "text-white/25",
+    body: "text-white/75",
+    cta: "btn bg-brand-yellow text-brand-ink hover:bg-brand-yellow-deep focus-visible:ring-offset-brand-charcoal-deep",
+  },
+  light: {
+    card: "border border-brand-charcoal/10 bg-white text-brand-charcoal shadow-card",
+    icon: "bg-brand-yellow/20 text-brand-ochre",
+    num: "text-brand-charcoal/20",
+    body: "text-brand-charcoal/80",
+    cta: "btn-dark",
+  },
+} as const;
 
 export default function PartnerWithUs() {
   const { t } = useLanguage();
@@ -21,48 +50,62 @@ export default function PartnerWithUs() {
     <section id="partner" className="scroll-mt-24 bg-white section">
       <div className="container-x">
         <SectionHeading
+          eyebrow={t.eyebrows.getInvolved}
           title={t.partner.heading}
           intro={t.partner.intro}
           align="left"
         />
 
-        <RevealGroup className="mt-12 grid gap-6 md:grid-cols-3 lg:gap-7">
-          {CARDS.map((card) => (
-            <RevealItem key={card.id} className="h-full">
-              <motion.div
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-brand-charcoal/10 bg-brand-cream-deep p-8 transition-shadow duration-500 hover:shadow-lift lg:p-9"
-              >
-                <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-yellow text-brand-ink">
-                  <card.Icon size={28} />
-                </span>
-                <h3 className="relative mt-7 font-display text-2xl font-semibold tracking-tight text-brand-charcoal">
-                  {card.title}
-                </h3>
-                <p className="relative mt-3 flex-1 text-pretty text-[15px] leading-relaxed text-brand-charcoal/80">
-                  {card.text}
-                </p>
-                {card.id === "donate" ? (
-                  <button
-                    onClick={openDonateModal}
-                    className="link-arrow relative mt-7 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-brand-ochre transition-all duration-300"
-                  >
-                    {card.cta}
-                    <ArrowRight size={16} />
-                  </button>
-                ) : (
-                  <Link
-                    to={card.href}
-                    className="link-arrow relative mt-7 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-brand-ochre transition-all duration-300"
-                  >
-                    {card.cta}
-                    <ArrowRight size={16} />
-                  </Link>
-                )}
-              </motion.div>
-            </RevealItem>
-          ))}
+        <RevealGroup className="mt-14 grid gap-5 md:grid-cols-3 lg:gap-6">
+          {CARDS.map((card, i) => {
+            const theme = THEME[card.theme];
+            const cta = (
+              <>
+                {card.cta}
+                <ArrowRight size={16} />
+              </>
+            );
+            return (
+              <RevealItem key={card.id} className="h-full">
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className={`relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-[2rem] p-8 lg:p-9 ${theme.card}`}
+                >
+                  <div className="flex items-start justify-between">
+                    <span
+                      className={`flex h-14 w-14 items-center justify-center rounded-2xl ${theme.icon}`}
+                    >
+                      <card.Icon size={26} />
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`font-display text-4xl font-semibold leading-none ${theme.num}`}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-14 font-display text-3xl font-semibold tracking-tight">
+                    {card.title}
+                  </h3>
+                  <p className={`mt-3 flex-1 text-pretty text-[15px] leading-relaxed ${theme.body}`}>
+                    {card.text}
+                  </p>
+                  <div className="mt-8">
+                    {card.id === "donate" ? (
+                      <button onClick={openDonateModal} className={theme.cta}>
+                        {cta}
+                      </button>
+                    ) : (
+                      <Link to={card.href} className={theme.cta}>
+                        {cta}
+                      </Link>
+                    )}
+                  </div>
+                </motion.div>
+              </RevealItem>
+            );
+          })}
         </RevealGroup>
       </div>
     </section>

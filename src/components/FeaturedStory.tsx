@@ -14,7 +14,10 @@ export default function FeaturedStory() {
           {/* Quote / text */}
           <div className="order-2 lg:order-1">
             <Reveal>
-              <Quote className="text-brand-yellow-deep/40" size={44} />
+              <p className="eyebrow">{t.eyebrows.featuredStory}</p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <Quote className="mt-8 text-brand-yellow-deep" size={44} />
             </Reveal>
             <Reveal delay={0.1}>
               <blockquote className="mt-2 font-display text-2xl font-medium leading-[1.3] tracking-tight text-brand-charcoal sm:text-3xl">
@@ -41,18 +44,17 @@ export default function FeaturedStory() {
           {/* Portrait card */}
           <Reveal delay={0.1} className="order-1 lg:order-2">
             <motion.div
-              whileHover={{ scale: 1.01 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] shadow-2xl"
             >
               <img
                 src={story.image}
-                alt="A student supported by Sithuwillata Athwalak"
+                alt="A student supported by Sithuwillata Athwelak"
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/40 to-transparent" />
-              <div className="absolute bottom-5 left-5 rounded-2xl bg-white/10 px-5 py-3 backdrop-blur-md">
+              <div className="absolute bottom-5 left-5 rounded-2xl bg-brand-ink/55 px-5 py-3 backdrop-blur-md">
                 <p className="text-sm font-semibold text-white">
                   {story.badge}
                 </p>

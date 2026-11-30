@@ -27,12 +27,14 @@ export function renderRich(text: string): ReactNode {
  */
 export const translations = {
   nav: {
+    // Home is reached through the logo, so it has no label here.
     links: [
-      { label: "Home" },
       { label: "Our Impact" },
+      { label: "Activities" },
       { label: "Projects" },
+      { label: "Diary" },
       { label: "About Us" },
-      { label: "Gallery" },
+      { label: "Refer a School" },
     ],
     getInvolved: [
       {
@@ -67,6 +69,11 @@ export const translations = {
     donate: "Donate",
     volunteer: "Get Involved",
     scroll: "Scroll",
+    captions: [
+      "Delivery day at a rural school",
+      "Packing night at the volunteer hub",
+      "A supply run through Pettah",
+    ],
   },
   belief: {
     statement: "No child should start the school year with an empty bag.",
@@ -74,7 +81,8 @@ export const translations = {
       "Plenty of children in rural Sri Lanka miss the first weeks of term because exercise books and pencils cost more than the family can spare that month. That's a fixable problem, and we fix it one kit at a time.",
   },
   coreProcess: {
-    heading: "From Pettah market to the classroom",
+    heading: "From Pettah market to the classroom.",
+    route: ["Pettah market", "Volunteer hub", "The classroom"],
     intro:
       "There's no complicated model here. A teacher tells us what their students are missing, we buy it in bulk, volunteers pack it, and **we bring it to the school ourselves**.",
     steps: [
@@ -130,7 +138,7 @@ export const translations = {
   partner: {
     heading: "There's a job here for you.",
     intro:
-      "Everything we do runs on donated money and donated weekends. Pick whichever way in suits you.",
+      "Everything we do runs on donated money and donated weekends. Pick whichever way suits you.",
     cards: [
       {
         title: "Donate",
@@ -161,78 +169,86 @@ export const translations = {
   },
   pages: {
     impact: {
-      title: "Counted kit by kit.",
+      title: "Counted",
+      accent: "kit by kit.",
       subtitle:
         "Nothing here is a projection. These are the students, schools and districts that packed boxes have actually reached since 2021.",
     },
     about: {
-      title: "It started around a kitchen table.",
+      title: "It started around",
+      accent: "a kitchen table.",
       subtitle:
         "Sithuwillata Athwelak is a volunteer effort of friends, families and donors who buy, pack and deliver school kits to children in rural Sri Lanka.",
     },
-    projects: {
-      title: "What we're working on.",
+    activities: {
+      title: "How every kit",
+      accent: "comes together.",
       subtitle:
-        "Market runs, packing nights and school deliveries, with where each one stands right now.",
-      items: [
-        {
-          tag: "Ongoing",
-          title: "School Supply Drive",
-          place: "Pettah Market, Colombo",
-          text: "Sourcing books, stationery and colour pencils in bulk to assemble ready-to-learn kits for children starting the new term.",
-          image: "/images/prep/prep-rural-handover-new.jpg",
-        },
-        {
-          tag: "Ongoing",
-          title: "Packing & Wrapping Days",
-          place: "Volunteer Hub",
-          text: "Volunteers gather to count, wrap and label every parcel by hand, so each child receives a complete, personal kit.",
-          image: "/images/prep/prep-wrapping-parcels.jpg",
-        },
-        {
-          tag: "Completed",
-          title: "Stationery Sourcing Run",
-          place: "Pettah, Colombo",
-          text: "A full day in the market choosing the right supplies: crayons, exercise books and pencil cases children are proud to carry.",
-          image: "/images/prep/prep-pettah-market-new.jpg",
-        },
-        {
-          tag: "Completed",
-          title: "Overnight Packing Marathon",
-          place: "Volunteer Hub",
-          text: "The team worked late into the night sorting donations into hundreds of boxes, ready for delivery to rural schools.",
-          image: "/images/prep/prep-night-packing.jpg",
-        },
-        {
-          tag: "Upcoming",
-          title: "Rural School Delivery",
-          place: "Outstation Districts",
-          text: "Transporting the prepared kits directly to schools and handing them to each child in person.",
-          image: "/images/prep/prep-trolley-supplies.jpg",
-        },
-        {
-          tag: "Upcoming",
-          title: "Volunteer School Visits",
-          place: "Nationwide",
-          text: "Regular visits where volunteers mentor students, run activities and deliver donated supplies in person.",
-          image: "/images/prep/prep-packing-green.jpg",
-        },
-      ],
+        "Market runs, packing nights and school deliveries: the work that repeats every term, by hand.",
+      galleryCta: "See the gallery",
+      sectionTitle: "The work behind every kit.",
+      sectionIntro:
+        "None of this has a start and end date. It's the routine that turns donations into ready-to-learn kits.",
+    },
+    projects: {
+      title: "Projects that",
+      accent: "go further.",
+      subtitle:
+        "Alongside the school kits, we take on bigger pieces of work inside the schools themselves, from numbered projects to seminar series.",
+      listTitle: "Every project, documented.",
+      listIntro: "Each one with the school, the date and the photos from the day.",
+      seminarsTitle: "Seminar series.",
+      seminarsIntro: "Sessions inside the schools, with the students in the hall.",
+      pending: "Photos on the way",
+      countProjects: "Projects",
+      countSeminars: "Seminar series",
+      collageCaption: "From Seminar Series 01 and our packing nights.",
+      next: {
+        eyebrow: "Next project",
+        title: "A new project starts in December.",
+        body: "Know a school that should be part of it? Refer it and your note goes straight to the volunteer team.",
+        cta: "Refer a school",
+      },
+      view: "View project",
+      photos: "From the day",
+      back: "All projects",
+      more: "More projects",
+      notFound: "We couldn't find that project.",
+    },
+    diary: {
+      title: "Notes from",
+      accent: "the road.",
+      subtitle:
+        "Short entries from the people doing the work: market runs, packing nights and the journey to each school.",
+      latest: "Latest entry",
+      more: "Earlier entries",
+      read: "Read the entry",
+      back: "All diary entries",
+      next: "Keep reading",
+      empty: "The first entries are on their way.",
+      notFound: "We couldn't find that entry.",
+    },
+    recommend: {
+      title: "Know a school",
+      accent: "that needs us?",
+      subtitle:
+        "Every drive starts with someone who sees the gap up close. Tell us about a school or village where children start term without the basics.",
+      cta: "Refer a school",
     },
     gallery: {
       title: "Days like these.",
       subtitle:
         "Straight from our camera rolls: haggling in the Pettah market, packing late at the hub, and stacking the finished kits for the road.",
       images: [
-        { src: "/images/prep/prep-rural-handover-new.jpg", caption: "Sorting school supplies for each child" },
-        { src: "/images/prep/prep-night-packing.jpg", caption: "Packing late into the night" },
-        { src: "/images/prep/prep-pettah-market-new.jpg", caption: "Sourcing stationery in the Pettah market" },
+        { src: "/images/prep/prep-sorting-supplies.jpg", caption: "Sorting school supplies for each child" },
+        { src: "/images/prep/prep-night-packing-cropped.jpg", caption: "Packing late into the night" },
+        { src: "/images/prep/prep-market-counter.jpg", caption: "Sourcing stationery in the Pettah market" },
         { src: "/images/prep/prep-wrapping-parcels.jpg", caption: "Wrapping parcels by hand" },
         { src: "/images/prep/prep-packing-green.jpg", caption: "Every kit checked and counted" },
         { src: "/images/prep/prep-trolley-supplies.jpg", caption: "Books and supplies ready to move" },
         { src: "/images/prep/prep-market-stall.jpg", caption: "Choosing the right supplies" },
-        { src: "/images/prep/prep-pettah-street.jpg", caption: "Carrying donations through Colombo" },
-        { src: "/images/prep/prep-packing-hall-new.jpg", caption: "A volunteer wraps the finished parcels" },
+        { src: "/images/prep/prep-pettah-street-cropped.jpg", caption: "Carrying donations through Colombo" },
+        { src: "/images/prep/prep-boy-wrapping.jpg", caption: "A volunteer wraps the finished parcels" },
         { src: "/images/prep/prep-books-box.jpg", caption: "Boxed and labelled for delivery" },
         { src: "/images/prep/prep-shopping.jpg", caption: "Picking out colour pencils and crayons" },
         { src: "/images/prep/prep-pencil-cases.jpg", caption: "Pencil cases children are proud to carry" },
@@ -244,19 +260,22 @@ export const translations = {
     ctaAccent: "we create change.",
     getInvolved: "Get Involved",
     columns: [
-      { title: "Meet Us", links: ["About Us", "Team"] },
+      { title: "Meet Us", links: ["About Us", "Diary"] },
       {
         title: "Learn More",
-        links: ["Impact", "Projects", "Gallery", "Stories"],
+        links: ["Impact", "Activities", "Projects", "Gallery"],
       },
       {
         title: "Get Involved",
-        links: ["Donate", "Volunteer", "Sponsor Supplies", "Partner With Us"],
+        links: ["Donate", "Volunteer", "Refer a School", "Partner With Us"],
       },
     ],
     tagline:
       "A volunteer-run effort putting school supplies into the hands of children across rural Sri Lanka. Bought wholesale, packed by hand, delivered in person.",
-    madeWith: "Made with care in Sri Lanka.",
+    // Credit line in the footer's last row; names link to LinkedIn.
+    credit: "Website by",
+    creditAnd: "and",
+    follow: "Follow along",
   },
   donateBanner: {
     title: "Help fill",
@@ -267,11 +286,13 @@ export const translations = {
     volunteer: "Volunteer With Us",
   },
   volunteerPage: {
-    title: "Volunteer With Us",
+    title: "Come and",
+    accent: "lend a hand.",
+    cta: "Apply to volunteer",
     subtitle:
-      "Share a few details and we’ll draft an email to the team at suhamunthasir92@gmail.com so your application goes straight through.",
+      "Packing nights, delivery days and market runs all start with a short note. Tell us how you'd like to help and we'll take it from there.",
     intro:
-      "We’re always glad to hear from people who want to pack, deliver, organise, photograph, or simply lend a hand where it matters most.",
+      "We're always glad to hear from people who want to pack, deliver, organise, photograph, or simply lend a hand where it matters most.",
     fields: {
       fullName: "Full Name",
       email: "Email Address",
@@ -280,7 +301,7 @@ export const translations = {
       helpType: "How would you like to help?",
       availability: "Availability",
       experience: "Relevant skills or experience",
-      message: "A short note about why you’d like to volunteer",
+      message: "A short note about why you'd like to volunteer",
     },
     options: {
       helpType: [
@@ -297,8 +318,100 @@ export const translations = {
         "Flexible",
       ],
     },
-    submit: "Email My Application",
-    note: "This opens your email app with the form details filled in and addressed to suhamunthasir92@gmail.com.",
+    submit: "Send My Application",
+    note: "Every field is needed. Your application goes straight to the volunteer team's inbox.",
+    sentTitle: "Thank you. Your application is with the team.",
+    sentBody: "We'll reply to the email address you gave.",
+    nextTitle: "What happens after you apply",
+    nextSteps: [
+      "Your application goes straight to the volunteer team's inbox.",
+      "We reply to the email address you gave.",
+      "You join the packing night, delivery or drive that suits you.",
+    ],
+  },
+  recommendPage: {
+    formTitle: "Refer a school",
+    intro:
+      "Principals, teachers, parents and neighbours see what's missing long before we do. The more you can tell us, the better we can plan.",
+    fields: {
+      name: "Your Name",
+      email: "Email Address",
+      phone: "Phone / WhatsApp",
+      relationship: "Your connection to the area",
+      schoolName: "School name",
+      area: "Village or town",
+      district: "District",
+      students: "Approximate number of students",
+      needs: "What the students need most",
+      message: "Why should this area be next?",
+    },
+    placeholders: {
+      name: "Your full name",
+      email: "you@example.com",
+      phone: "+94 ...",
+      schoolName: "e.g. the school's full name",
+      area: "Village, town or division",
+      needs: "Exercise books, pencils, school bags...",
+      message: "Tell us about the school and the children who'd receive the kits.",
+    },
+    options: {
+      relationship: [
+        "Teacher or principal",
+        "Parent or guardian",
+        "Local resident",
+        "Volunteer or community worker",
+        "Other",
+      ],
+      students: ["Under 50", "50 to 100", "100 to 250", "250 to 500", "More than 500"],
+      district: [
+        "Ampara", "Anuradhapura", "Badulla", "Batticaloa", "Colombo",
+        "Galle", "Gampaha", "Hambantota", "Jaffna", "Kalutara",
+        "Kandy", "Kegalle", "Kilinochchi", "Kurunegala", "Mannar",
+        "Matale", "Matara", "Monaragala", "Mullaitivu", "Nuwara Eliya",
+        "Polonnaruwa", "Puttalam", "Ratnapura", "Trincomalee", "Vavuniya",
+      ],
+    },
+    submit: "Send Recommendation",
+    note: "Every field is needed. Your recommendation goes straight to the volunteer team's inbox.",
+    sentTitle: "Thank you. It's with the team.",
+    sentBody: "We read every recommendation, and we'll reply to the email address you gave if we need more detail.",
+    nextTitle: "What happens next",
+    nextSteps: [
+      "Your recommendation lands in the volunteer team's inbox.",
+      "We speak to the school to learn what the students actually need.",
+      "When a drive fits, that list becomes our next shopping list.",
+    ],
+    cards: [
+      { title: "Rural schools", text: "Classrooms where supplies run short at the start of every term." },
+      { title: "Whole villages", text: "Communities where families can't spare the cost of books that month." },
+      { title: "Any district", text: "We reach from Nikaweratiya to Hambantota today, and want the list to grow." },
+    ],
+  },
+  referPopup: {
+    close: "Not now",
+    closeLabel: "Close",
+    formTitle: "Refer a school",
+    aboutYou: "About you",
+    aboutSchool: "About the school",
+    trust: "Goes straight to the volunteer team's inbox.",
+    submit: "Refer this school",
+    note: "Every field is needed.",
+    sentTitle: "Thank you. It's with the team.",
+    sentBody: "We'll reply to the email address you gave if we need more detail.",
+    fields: {
+      name: "Your name",
+      email: "Email address",
+      phone: "Phone / WhatsApp",
+      schoolName: "School name",
+      area: "Village or town",
+      district: "District",
+      message: "Why should this school be part of it?",
+    },
+  },
+  forms: {
+    choose: "Choose one",
+    sending: "Sending…",
+    error: "Something went wrong. Please try again in a moment.",
   },
   // No payment gateway. Every gift moves by direct bank transfer, and this
   // is the detail sheet the "Donate" buttons across the site open.
@@ -320,7 +433,7 @@ export const translations = {
   },
   homeStory: {
     title: "It started with a single box of books.",
-    body: "In 2021, a few friends packed school supplies at a kitchen table for one village school. The friends multiplied, and so did the boxes. The routine hasn't changed. Buy, pack, deliver. It just happens in bigger rooms now, for schools across four districts.",
+    body: "In 2021, a few friends packed school supplies at a kitchen table for one village school. The friends multiplied, and so did the boxes. The routine hasn't changed. Buy, pack, deliver. It just happens in bigger rooms now, for schools from Nikaweratiya to Hambantota.",
     points: [
       "Run entirely by volunteers",
       "Wholesale buying, so every donation stretches further",
@@ -332,11 +445,10 @@ export const translations = {
     statLabel: "children reached and growing",
   },
   homeProjects: {
-    title: "What's moving right now.",
+    title: "The work behind every kit.",
     intro:
       "Follow the kits from the Pettah market counter to the classroom door.",
-    cta: "See all projects",
-    view: "View project",
+    cta: "See all activities",
   },
   journey: {
     title: "Growing, one classroom at a time.",
@@ -375,21 +487,21 @@ export const translations = {
           "Receiving school supplies gave me the confidence to begin the new term with hope. I felt like someone believed in me.",
         name: "Nimasha",
         role: "Student, Grade 6",
-        image: "/images/prep/prep-packing-hall-new.jpg",
+        image: "/images/prep/prep-boy-wrapping.jpg",
       },
       {
         quote:
           "Packing kits with strangers who became friends. That's where I found my sense of purpose.",
         name: "Dilan",
         role: "Volunteer since 2022",
-        image: "/images/prep/prep-night-packing.jpg",
+        image: "/images/prep/prep-night-packing-cropped.jpg",
       },
       {
         quote:
           "With a complete set of supplies, my students walk into class ready to learn. It changes how they see school.",
         name: "Mrs. Perera",
         role: "Teacher, rural district",
-        image: "/images/prep/prep-rural-handover-new.jpg",
+        image: "/images/prep/prep-sorting-supplies.jpg",
       },
     ],
   },
@@ -419,7 +531,7 @@ export const translations = {
       ],
     },
     values: {
-      title: "The principles we don't compromise on.",
+      title: "How we show up.",
       items: [
         {
           title: "Potential",
@@ -452,10 +564,43 @@ export const translations = {
       "Volunteers travel with every delivery, and the relationship with each school doesn't end when the boxes are unloaded.",
     districts: [
       { name: "Colombo", detail: "Sourcing & packing hub" },
-      { name: "Gampaha", detail: "School supply drives" },
       { name: "Kandy", detail: "Rural classroom visits" },
-      { name: "Anuradhapura", detail: "Outstation deliveries" },
+      { name: "Hambantota", detail: "Hambantota District" },
+      { name: "Matugama", detail: "Kalutara District" },
+      { name: "Nikaweratiya", detail: "Kurunegala District" },
     ],
+  },
+  // Short section labels shown above headings.
+  eyebrows: {
+    heroTag: "Volunteer-run · Sri Lanka · Since 2021",
+    belief: "Why we exist",
+    story: "Our story",
+    projects: "Projects",
+    activities: "Activities",
+    voices: "Voices",
+    getInvolved: "Get involved",
+    newsletter: "Newsletter",
+    impactNumbers: "By the numbers",
+    process: "How it works",
+    districts: "Where we work",
+    journey: "Our journey",
+    featuredStory: "One story",
+    mission: "What we believe",
+    visionMission: "Vision & mission",
+    pillars: "Our pillars",
+    values: "Our values",
+    pages: {
+      impact: "Our impact",
+      about: "About us",
+      projects: "Projects",
+      activities: "Activities",
+      gallery: "Gallery",
+      volunteer: "Volunteer",
+      diary: "Diary",
+      recommend: "Refer a school",
+    },
+    since: "Since",
+    scroll: "Scroll",
   },
   logo: {
     title: "Sithuwillata Athwelak",

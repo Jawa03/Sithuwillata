@@ -10,9 +10,11 @@ export default function About() {
   return (
     <>
       <PageHeader
+        eyebrow={t.eyebrows.pages.about}
         title={t.pages.about.title}
+        accent={t.pages.about.accent}
         subtitle={t.pages.about.subtitle}
-        image="/images/prep/prep-packing-hall-new.jpg"
+        image="/images/prep/prep-sorting-supplies.jpg"
       />
       <AboutMission />
       <ImpactModel />

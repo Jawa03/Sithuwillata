@@ -1,14 +1,33 @@
 import { useEffect, useState, useCallback } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import PageHeader from "../components/PageHeader";
-import DonateBanner from "../components/DonateBanner";
+import SectionHeading from "./SectionHeading";
 import { useLanguage } from "../i18n";
-import { useContent } from "../content";
-import { ArrowRight, Close } from "../components/icons";
+import { useContent, type GalleryImage } from "../content";
+import { ArrowRight, Close } from "./icons";
 
-export default function Gallery() {
+/**
+ * Masonry photo grid with a lightbox. With no props it shows the site
+ * gallery on the Activities page (the old /gallery route redirects to
+ * #gallery); project pages pass their own photos and heading.
+ */
+export default function GallerySection({
+  images,
+  id = "gallery",
+  eyebrow,
+  title,
+  intro,
+  tone = "cream",
+}: {
+  images?: GalleryImage[];
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  tone?: "cream" | "white";
+} = {}) {
   const { t } = useLanguage();
-  const { gallery } = useContent();
+  const content = useContent();
+  const gallery = images ?? content.gallery;
   const shouldReduceMotion = useReducedMotion();
   const [index, setIndex] = useState<number | null>(null);
   // +1 when moving to the next image, -1 for the previous, drives the
@@ -43,14 +62,15 @@ export default function Gallery() {
 
   return (
     <>
-      <PageHeader
-        title={t.pages.gallery.title}
-        subtitle={t.pages.gallery.subtitle}
-        image="/images/prep/prep-shopping.jpg"
-      />
-
-      <section className="bg-white section-tight">
+      <section id={id} className={`scroll-mt-24 section ${tone === "white" ? "bg-white" : "bg-brand-cream"}`}>
         <div className="container-x">
+          <SectionHeading
+            eyebrow={eyebrow ?? t.eyebrows.pages.gallery}
+            title={title ?? t.pages.gallery.title}
+            intro={intro ?? (images ? undefined : t.pages.gallery.subtitle)}
+            align="left"
+            className="mb-14"
+          />
           {gallery.length === 0 ? (
             <div className="mx-auto max-w-md rounded-3xl border border-dashed border-brand-charcoal/15 bg-brand-cream/60 px-8 py-16 text-center">
               <p className="font-display text-xl font-semibold text-brand-charcoal">
@@ -65,18 +85,19 @@ export default function Gallery() {
               {gallery.map((img, i) => (
                 <motion.div
                   key={`${img.src}-${i}`}
+                  // Each photo unveils upward from a clip, staggered by column.
                   initial={
                     shouldReduceMotion
                       ? { opacity: 0 }
-                      : { opacity: 0, y: 32, scale: 0.97 }
+                      : { opacity: 0, y: 40, clipPath: "inset(18% 0% 0% 0%)" }
                   }
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  // Ends past the edges so the hover lift and shadow are never clipped.
+                  whileInView={{ opacity: 1, y: 0, clipPath: "inset(-12% -12% -12% -12%)" }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{
-                    type: "spring",
-                    stiffness: 90,
-                    damping: 16,
-                    delay: (i % 3) * 0.08,
+                    duration: 0.9,
+                    ease: [0.16, 1, 0.3, 1],
+                    delay: (i % 3) * 0.1,
                   }}
                 >
                   <motion.figure
@@ -93,10 +114,10 @@ export default function Gallery() {
                       alt={img.caption}
                       loading="lazy"
                       decoding="async"
-                      className="w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                      className="w-full object-cover"
                     />
                     <div className="absolute inset-0 bg-brand-ink/0 transition-colors duration-300 group-hover:bg-brand-ink/15" />
-                    {/* zoom cue */}
+                    {/* open-in-lightbox cue */}
                     <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-brand-charcoal opacity-0 shadow-soft backdrop-blur transition-all duration-300 group-hover:opacity-100">
                       <ExpandIcon />
                     </span>
@@ -112,8 +133,6 @@ export default function Gallery() {
           )}
         </div>
       </section>
-
-      <DonateBanner image="/images/prep/prep-pettah-street.jpg" />
 
       {/* Lightbox */}
       <AnimatePresence>
@@ -166,12 +185,12 @@ export default function Gallery() {
                   enter: (dir: number) =>
                     shouldReduceMotion
                       ? { opacity: 0 }
-                      : { opacity: 0, x: dir * 64, scale: 0.96 },
-                  center: { opacity: 1, x: 0, scale: 1 },
+                      : { opacity: 0, x: dir * 64 },
+                  center: { opacity: 1, x: 0 },
                   exit: (dir: number) =>
                     shouldReduceMotion
                       ? { opacity: 0 }
-                      : { opacity: 0, x: dir * -64, scale: 0.96 },
+                      : { opacity: 0, x: dir * -64 },
                 }}
                 initial="enter"
                 animate="center"

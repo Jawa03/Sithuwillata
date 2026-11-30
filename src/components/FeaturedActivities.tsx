@@ -1,16 +1,16 @@
 import { Link } from "react-router-dom";
 import Reveal, { RevealGroup, RevealItem } from "./Reveal";
-import ProjectCard from "./ProjectCard";
+import ActivityCard from "./ActivityCard";
 import { useLanguage } from "../i18n";
 import { useContent } from "../content";
 import { ArrowRight } from "./icons";
 
-/** Featured projects preview on the home page: first three, then a link out. */
-export default function FeaturedProjects() {
+/** Activities preview on the home page: first three, then a link out. */
+export default function FeaturedActivities() {
   const { t } = useLanguage();
-  const { projects } = useContent();
+  const { activities } = useContent();
   const p = t.homeProjects;
-  const featured = projects.slice(0, 3);
+  const featured = activities.slice(0, 3);
 
   if (featured.length === 0) return null;
 
@@ -20,31 +20,27 @@ export default function FeaturedProjects() {
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <Reveal>
-              <h2 className="h-display text-section text-brand-charcoal">
-                {p.title}
-              </h2>
+              <p className="eyebrow">{t.eyebrows.activities}</p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="h-display text-section mt-5 text-brand-charcoal">{p.title}</h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-5 text-pretty text-body-lg text-brand-charcoal/80">
-                {p.intro}
-              </p>
+              <p className="mt-5 text-pretty text-body-lg text-brand-charcoal/80">{p.intro}</p>
             </Reveal>
           </div>
           <Reveal delay={0.15}>
-            <Link
-              to="/projects"
-              className="btn-light shrink-0"
-            >
+            <Link to="/activities" className="btn-light shrink-0">
               {p.cta}
               <ArrowRight size={16} />
             </Link>
           </Reveal>
         </div>
 
-        <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {featured.map((project, i) => (
-            <RevealItem key={`${project.title}-${i}`} className="h-full">
-              <ProjectCard project={project} />
+        <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          {featured.map((activity, i) => (
+            <RevealItem key={`${activity.title}-${i}`} className="h-full">
+              <ActivityCard activity={activity} number={i + 1} />
             </RevealItem>
           ))}
         </RevealGroup>

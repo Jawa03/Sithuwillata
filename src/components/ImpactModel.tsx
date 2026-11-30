@@ -21,6 +21,7 @@ export default function ImpactModel() {
     <section id="vision-mission" className="scroll-mt-24 bg-white section">
       <div className="container-x">
         <SectionHeading
+          eyebrow={t.eyebrows.visionMission}
           title={t.impactModel.heading}
           align="left"
         />

@@ -11,9 +11,12 @@ import { ArrowRight } from "./icons";
  * donate / volunteer funnel present without feeling pushy.
  */
 export default function DonateBanner({
-  image = "/images/prep/prep-packing-hall-new.jpg",
+  image = "/images/prep/prep-wrapping-parcels.jpg",
+  secondary,
 }: {
   image?: string;
+  /** Replaces the default "Volunteer" link, e.g. on the Volunteer page itself. */
+  secondary?: { label: string; to: string };
 }) {
   const { t } = useLanguage();
   const c = t.donateBanner;
@@ -58,12 +61,12 @@ export default function DonateBanner({
               {c.intro}
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <button onClick={openDonateModal} className="btn-light text-base">
+              <button onClick={openDonateModal} className="btn-primary text-base focus-visible:ring-offset-brand-ink">
                 {c.donate}
                 <ArrowRight />
               </button>
-              <Link to="/volunteer" className="btn-ghost-light text-base">
-                {c.volunteer}
+              <Link to={secondary?.to ?? "/volunteer"} className="btn-ghost-light text-base">
+                {secondary?.label ?? c.volunteer}
               </Link>
             </div>
           </div>

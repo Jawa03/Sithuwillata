@@ -13,16 +13,18 @@ export default function Impact() {
   return (
     <>
       <PageHeader
+        eyebrow={t.eyebrows.pages.impact}
         title={t.pages.impact.title}
+        accent={t.pages.impact.accent}
         subtitle={t.pages.impact.subtitle}
-        image="/images/prep/prep-pettah-market-new.jpg"
+        image="/images/prep/prep-packing-green.jpg"
       />
       <ImpactNumbers />
       <CoreProcess />
       <Districts />
       <Journey />
       <FeaturedStory />
-      <DonateBanner image="/images/prep/prep-trolley-supplies.jpg" />
+      <DonateBanner image="/images/prep/hero-pettah-cart.jpg" />
     </>
   );
 }

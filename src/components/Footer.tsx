@@ -10,14 +10,15 @@ const DONATE_LINKS = new Set(["Donate", "Sponsor Supplies"]);
 /** Maps footer link labels to their route or in-page anchor. */
 const LINK_MAP: Record<string, string> = {
   "About Us": "/about",
-  Team: "/about",
+  Diary: "/diary",
   Contact: "/#contact",
   Impact: "/impact",
+  Activities: "/activities",
   Projects: "/projects",
-  Gallery: "/gallery",
-  Stories: "/impact",
+  Gallery: "/activities#gallery",
   Donate: "/#partner",
   Volunteer: "/volunteer",
+  "Refer a School": "/recommend",
   "Sponsor Supplies": "/#partner",
   "Partner With Us": "/#partner",
 };
@@ -36,7 +37,8 @@ const SOCIALS = [
   {
     name: "WhatsApp",
     icon: WhatsAppIcon,
-    href: "https://wa.me/94767788238",
+    // 071 184 5571, in international format for wa.me.
+    href: "https://wa.me/94711845571",
   },
 ];
 
@@ -49,26 +51,41 @@ export default function Footer() {
       className="scroll-mt-24 wash-dark text-white"
     >
       <div className="container-x py-16 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
-          <div className="max-w-xs">
+        {/* Closing sign-off: the brand line, set large, and where to follow along */}
+        <Reveal>
+          <div className="flex flex-col gap-8 border-b border-white/10 pb-14 sm:pb-16 lg:flex-row lg:items-end lg:justify-between">
+            <p className="h-display max-w-3xl text-[clamp(2.25rem,4.4vw,3.5rem)] text-white">
+              {t.footer.ctaPre}
+              <span className="font-serif italic text-brand-yellow">
+                {t.footer.ctaAccent}
+              </span>
+            </p>
+            <div className="flex items-center gap-4">
+              <span className="text-sm text-white/65">{t.footer.follow}</span>
+              <div className="flex items-center gap-3">
+                {SOCIALS.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={s.name}
+                    className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-white/80 transition-all duration-300 hover:border-brand-yellow hover:bg-brand-yellow hover:text-brand-ink focus-visible:ring-offset-brand-ink"
+                  >
+                    <s.icon />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-12 sm:mt-16 sm:grid-cols-3 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+          <div className="col-span-2 max-w-xs sm:col-span-3 lg:col-span-1">
             <Logo variant="light" />
             <p className="mt-6 text-sm leading-relaxed text-white/65">
               {t.footer.tagline}
             </p>
-            <div className="mt-7 flex items-center gap-3">
-              {SOCIALS.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  target={s.href.startsWith("http") ? "_blank" : undefined}
-                  rel={s.href.startsWith("http") ? "noreferrer" : undefined}
-                  aria-label={s.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 transition-all duration-300 hover:bg-brand-yellow hover:text-brand-ink focus-visible:ring-offset-brand-ink"
-                >
-                  <s.icon />
-                </a>
-              ))}
-            </div>
           </div>
 
           {t.footer.columns.map((col) => (
@@ -101,13 +118,12 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
           <p className="text-xs text-white/70">
-            &copy; {new Date().getFullYear()} Sithuwillata Athwalak.{" "}
-            {t.footer.madeWith}{" "}
-            <Link to="/admin" className="transition-colors hover:text-white/80">
-              Admin
-            </Link>
+            &copy; {new Date().getFullYear()} Sithuwillata Athwelak. {t.footer.credit}{" "}
+            <CreditLink href="https://www.linkedin.com/in/shabir-jawahir/">Shabir</CreditLink>{" "}
+            {t.footer.creditAnd}{" "}
+            <CreditLink href="https://www.linkedin.com/in/suha-munthasir-5ba182293/">Suha</CreditLink>.
           </p>
           <p className="text-xs text-white/60">
             {t.logo.sub}
@@ -115,6 +131,20 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function CreditLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${children} on LinkedIn`}
+      className="link-underline font-semibold text-white/85 transition-colors hover:text-brand-yellow focus-visible:ring-offset-brand-ink"
+    >
+      {children}
+    </a>
   );
 }
 
@@ -131,7 +161,7 @@ function InstagramIcon() {
 function FacebookIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v6h3v-6h2.5l.5-3H13v-2c0-.6.4-1 1-1z" />
+      <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z" />
     </svg>
   );
 }

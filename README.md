@@ -19,8 +19,9 @@ CMS server and the Vite proxy both follow the `PORT` variable.
 ## Content Manager (CMS)
 
 The site has a built-in admin dashboard at **`/admin`** where you can edit the
-hero text, projects, gallery photos, impact numbers, and featured story, upload
-images from your device, view newsletter subscribers, and change your password.
+hero text, projects, gallery photos, diary entries, impact numbers, and featured
+story, upload images from your device, read form submissions (Inbox), view
+newsletter subscribers, and change your password.
 Changes save to `server/data/content.json` and show on the website immediately
 (no rebuild needed).
 
@@ -33,6 +34,32 @@ Changes save to `server/data/content.json` and show on the website immediately
 - In production, run `npm run build` once, then keep `npm start` running
   (e.g. with pm2); it serves the prerendered site, the API, and uploads from
   one Node process.
+
+## Forms and email (SMTP)
+
+The **Volunteer** and **Refer a School** forms post to `/api/forms/:type`.
+Every field is required. Each submission is saved to
+`server/data/submissions.json` (shown in the dashboard's **Inbox** tab) and then
+emailed to the team, with Reply-To set to the sender so the team can answer
+directly. If email fails, the submission is still in the Inbox, marked
+"Not emailed".
+
+Mail goes to **sithuwillataathwelak@gmail.com**. Set these environment variables
+in Coolify (Application → Environment Variables). For local runs, copy
+`.env.example` to `.env` and fill in `SMTP_PASS`; the server reads it on start.
+
+| Variable      | Example                   | Notes                                            |
+| ------------- | ------------------------- | ------------------------------------------------ |
+| `SMTP_HOST`   | `smtp.gmail.com`          | Without it, forms are saved but not emailed      |
+| `SMTP_PORT`   | `587`                     | Defaults to 587                                  |
+| `SMTP_SECURE` | `false`                   | `true` only for port 465                         |
+| `SMTP_USER`   | `sithuwillataathwelak@gmail.com` | SMTP login                                |
+| `SMTP_PASS`   | (app password)            | For Gmail, use an App Password, not the login    |
+| `MAIL_FROM`   | `Sithuwillata <you@...>`  | Defaults to `SMTP_USER`                          |
+| `MAIL_TO`     | `team@..., other@...`     | Comma-separated; defaults to sithuwillataathwelak@gmail.com |
+
+In Coolify, also mount a persistent volume on `server/data` and
+`server/uploads`, or content, submissions and uploads reset on every deploy.
 
 ## Brand system (from the brand articulation)
 
@@ -58,17 +85,40 @@ never complicated.
 
 Every image on the site is the charity's own photography, served locally from
 `public/images/prep/` (or uploaded through the CMS to `server/uploads/`). No
-stock or hotlinked third-party images. To refresh a section's photo, either
-edit it in the `/admin` dashboard or swap the file path in the component.
+stock, hotlinked, AI-generated or AI-edited images. Earlier AI images are parked
+in `images/ai-generated-not-for-use/`, outside `public/`, so they are never
+served. Overlays such as camera timestamps are removed by cropping only. To
+refresh a section's photo, either edit it in the `/admin` dashboard or swap the
+file path in the component.
 
 ## Section structure
 
+Every page opens the same way: a full-bleed photo hero (`PageHeader`) with the
+nav resting on it. Home has no nav label; the logo links there.
+
 - **Home:** Hero (photo slideshow) · Belief statement + stats · Our Story ·
   Featured Projects · Testimonials · Get Involved (3 CTAs) · Newsletter.
-- **About:** Belief · Vision & Mission · Brand Pillars · Values · Closing quote.
-- **Impact:** Numbers · How We Work · Districts · Journey timeline · Featured story.
-- Every page closes with the Donate banner and Footer; each section appears on
-  exactly one page to keep the site calm.
+- **Our Impact:** Numbers · How We Work (animated kit route) · Districts
+  (animated map) · Journey timeline · Featured story.
+- **Activities:** the routine work (market runs, packing, deliveries) as
+  numbered rows, no status labels · Gallery (`/gallery` redirects to
+  `/activities#gallery`).
+- **Projects:** next-project teaser · numbered projects and seminar series,
+  each with a page and photos at `/projects/:slug`. Drafts stay hidden until
+  "Show on website" is ticked in `/admin` → Projects. Seminar Series 01
+  photos live in `public/images/projects/seminar-01/`.
+- **Arrival pop-up:** announces the next project and takes a short school
+  referral (emailed like the other forms). Edit or switch it off in `/admin`
+  → Pop-up.
+- **Diary:** Latest entry · Earlier entries · `/diary/:slug` entry pages.
+- **About Us:** Belief · Vision & Mission · Brand Pillars · Values · Closing quote.
+- **Refer a School** (`/recommend`) and **Volunteer:** form · next steps · ways to help.
+- Inner pages close with the Donate banner, and every page with the Footer.
+
+Shared motion lives in `src/components/Motion.tsx` (word reveals, drawn
+underline, clip-path image reveals). Pages switch with no transition, nothing
+zooms, and reading progress is a yellow rule along the navbar.
+Everything respects the reader's reduced-motion setting.
 
 > The newsletter form posts to the CMS (`/api/subscribe`); signups appear in
 > the dashboard's **Subscribers** tab.

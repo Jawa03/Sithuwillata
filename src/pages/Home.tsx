@@ -1,7 +1,7 @@
 import Hero from "../components/Hero";
 import TrustBand from "../components/TrustBand";
 import HomeStory from "../components/HomeStory";
-import FeaturedProjects from "../components/FeaturedProjects";
+import FeaturedActivities from "../components/FeaturedActivities";
 import Testimonials from "../components/Testimonials";
 import PartnerWithUs from "../components/PartnerWithUs";
 import Newsletter from "../components/Newsletter";
@@ -14,7 +14,7 @@ export default function Home() {
       <Hero />
       <TrustBand />
       <HomeStory />
-      <FeaturedProjects />
+      <FeaturedActivities />
       <Testimonials />
       <PartnerWithUs />
       <Newsletter />

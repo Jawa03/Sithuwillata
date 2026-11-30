@@ -1,5 +1,13 @@
 import type { SiteContent } from "../content";
 
+export type Submission = {
+  id: string;
+  type: "volunteer" | "recommend" | "refer";
+  date: string;
+  values: Record<string, string>;
+  emailed: boolean;
+};
+
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     headers: init?.body ? { "Content-Type": "application/json" } : undefined,
@@ -37,6 +45,8 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ current, next }),
     }),
+
+  submissions: () => request<Submission[]>("/api/submissions"),
 
   subscribers: () =>
     request<{ firstName: string; email: string; date: string }[]>("/api/subscribers"),

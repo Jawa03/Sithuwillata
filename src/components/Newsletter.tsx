@@ -43,6 +43,7 @@ export default function Newsletter() {
             />
             <div className="relative grid items-center gap-10 lg:grid-cols-2">
               <div>
+                <p className="eyebrow-light mb-5">{t.eyebrows.newsletter}</p>
                 <h2 className="text-balance font-display text-3xl font-semibold leading-[1.15] tracking-tight text-brand-cream sm:text-4xl">
                   {t.newsletter.heading}
                 </h2>

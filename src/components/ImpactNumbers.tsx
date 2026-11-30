@@ -17,6 +17,7 @@ export default function ImpactNumbers() {
     <section id="impact" className="scroll-mt-24 bg-white section">
       <div className="container-x">
         <SectionHeading
+          eyebrow={t.eyebrows.impactNumbers}
           title={t.impactNumbers.heading}
           align="left"
         />
@@ -31,7 +32,7 @@ export default function ImpactNumbers() {
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover opacity-20"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-ink via-brand-ink/60 to-transparent" />
                 <p className="relative text-sm font-semibold uppercase tracking-[0.16em] text-brand-cream/80">

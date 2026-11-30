@@ -62,8 +62,8 @@ export default {
         },
         // Slow drift for the soft blooms behind dark statement panels.
         drift: {
-          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
-          "50%": { transform: "translate3d(3%, -4%, 0) scale(1.08)" },
+          "0%, 100%": { transform: "translate3d(0, 0, 0)" },
+          "50%": { transform: "translate3d(3%, -4%, 0)" },
         },
         // Sheen that sweeps a button once on hover.
         sheen: {
