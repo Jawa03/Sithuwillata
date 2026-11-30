@@ -179,7 +179,7 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 12 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute right-0 top-[calc(100%+16px)] w-[640px] origin-top-right"
+                    className="absolute right-0 top-[calc(100%+16px)] w-[640px] origin-top-right whitespace-normal"
                   >
                     <div className="overflow-hidden rounded-3xl border border-brand-charcoal/5 bg-white/95 p-3 shadow-lift backdrop-blur-xl">
                       <div className="grid grid-cols-2 gap-2">
@@ -189,7 +189,7 @@ export default function Navbar() {
                               <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-yellow/20 text-brand-ochre transition-colors duration-300 group-hover:bg-brand-yellow group-hover:text-brand-ink">
                                 <card.Icon size={20} />
                               </span>
-                              <span>
+                              <span className="min-w-0">
                                 <span className="block text-sm font-semibold text-brand-charcoal">
                                   {card.title}
                                 </span>
